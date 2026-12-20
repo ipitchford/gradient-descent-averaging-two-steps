@@ -1,0 +1,7443 @@
+{
+  "info": {
+    "python": "3.13.5",
+    "numpy": "2.4.4",
+    "cvxpy": "1.8.2",
+    "clarabel": "0.11.1",
+    "threads": 1,
+    "seed": 3,
+    "tolerance": 1e-06,
+    "near": 0.001,
+    "generator": "default_rng / PCG64, uniform(0.2,3.0,2), 200 pairs"
+  },
+  "examples": [
+    {
+      "a": 1.8,
+      "b": 1.2,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.1882352934136906,
+      "status": "optimal",
+      "warnings": []
+    },
+    {
+      "a": 1.8,
+      "b": 1.2,
+      "weights": [
+        0.02564102564102564,
+        0.03205128205128205,
+        0.9423076923076923
+      ],
+      "metric": "A",
+      "value": 0.1742380231892342,
+      "status": "optimal",
+      "warnings": []
+    },
+    {
+      "a": 1.8,
+      "b": 1.2,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.1322314013038358,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ]
+    },
+    {
+      "a": 1.8,
+      "b": 1.2,
+      "weights": [
+        0.1111111111111111,
+        0.1388888888888889,
+        0.75
+      ],
+      "metric": "G",
+      "value": 0.09972299071249849,
+      "status": "optimal",
+      "warnings": []
+    },
+    {
+      "a": 1.8,
+      "b": 1.5,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.1599999959717191,
+      "status": "optimal",
+      "warnings": []
+    },
+    {
+      "a": 1.8,
+      "b": 1.5,
+      "weights": [
+        0.01606425702811245,
+        0.020080321285140562,
+        0.963855421686747
+      ],
+      "metric": "A",
+      "value": 0.1527845080403364,
+      "status": "optimal",
+      "warnings": []
+    },
+    {
+      "a": 1.8,
+      "b": 1.4142135623730951,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.10980662995831184,
+      "status": "optimal",
+      "warnings": []
+    },
+    {
+      "a": 1.8,
+      "b": 1.4142135623730951,
+      "weights": [
+        0.05555555555555555,
+        0.06944444444444445,
+        0.875
+      ],
+      "metric": "G",
+      "value": 0.09788012136758142,
+      "status": "optimal",
+      "warnings": []
+    }
+  ],
+  "random": [
+    {
+      "a": 0.4398176680021482,
+      "b": 0.8630694184690791,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.27733295278336517,
+      "status": "optimal",
+      "warnings": [],
+      "index": 0,
+      "H": 0.27733295321264123,
+      "K": 0.1151094143961495,
+      "excess": -1.5478724968431834e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 0.4398176680021482,
+      "b": 0.8630694184690791,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.18856222732302216,
+      "status": "optimal",
+      "warnings": [],
+      "index": 0,
+      "H": 0.1885622323480566,
+      "K": 0.09040672561515302,
+      "excess": -2.6649209505791305e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 2.4435685025779113,
+      "b": 1.8300537009802298,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.4357775977513978,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 1,
+      "H": 0.10474226461141234,
+      "K": 1.4357776074290625,
+      "excess": 12.707719639994881,
+      "decision": "agree"
+    },
+    {
+      "a": 2.4435685025779113,
+      "b": 1.8300537009802298,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.435777588194076,
+      "status": "optimal",
+      "warnings": [],
+      "index": 1,
+      "H": 0.03595687759086038,
+      "K": 1.4357776074290625,
+      "excess": 38.93054137045053,
+      "decision": "agree"
+    },
+    {
+      "a": 0.46356019827311773,
+      "b": 1.4127554326621266,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.2104097590292989,
+      "status": "optimal",
+      "warnings": [],
+      "index": 2,
+      "H": 0.2104097593311775,
+      "K": 0.07953612268728479,
+      "excess": -1.4347176779949677e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 0.46356019827311773,
+      "b": 1.4127554326621266,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.12087233081728069,
+      "status": "optimal",
+      "warnings": [],
+      "index": 2,
+      "H": 0.12087233649234796,
+      "K": 0.07953612268728479,
+      "excess": -4.6950918930477314e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 1.5413436347943352,
+      "b": 0.6472689609838199,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.18596952042789308,
+      "status": "optimal",
+      "warnings": [],
+      "index": 3,
+      "H": 0.1859695222677802,
+      "K": 0.12771762372139847,
+      "excess": -9.893487473711104e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 1.5413436347943352,
+      "b": 0.6472689609838199,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.10799832288930972,
+      "status": "optimal",
+      "warnings": [],
+      "index": 3,
+      "H": 0.09835500965107406,
+      "K": 0.107998329723016,
+      "excess": 0.09804597927900605,
+      "decision": "agree"
+    },
+    {
+      "a": 2.2568160239458006,
+      "b": 0.5182816557799296,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.7756137402134351,
+      "status": "optimal",
+      "warnings": [],
+      "index": 4,
+      "H": 0.152667202292993,
+      "K": 0.7756137553303379,
+      "excess": 4.080421521872833,
+      "decision": "agree"
+    },
+    {
+      "a": 2.2568160239458006,
+      "b": 0.5182816557799296,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.6852337042699537,
+      "status": "optimal",
+      "warnings": [],
+      "index": 4,
+      "H": 0.07016872952312439,
+      "K": 0.6852337238900191,
+      "excess": 8.76551391092427,
+      "decision": "agree"
+    },
+    {
+      "a": 1.2954389333878538,
+      "b": 1.6468725113398182,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.14525123745334315,
+      "status": "optimal",
+      "warnings": [],
+      "index": 5,
+      "H": 0.1452512383113423,
+      "K": 0.0794156153898659,
+      "excess": -5.907000555360753e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 1.2954389333878538,
+      "b": 1.6468725113398182,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.07941561089334584,
+      "status": "optimal",
+      "warnings": [],
+      "index": 5,
+      "H": 0.06434253069583665,
+      "K": 0.0794156153898659,
+      "excess": 0.23426309214916397,
+      "decision": "agree"
+    },
+    {
+      "a": 1.4057584571596977,
+      "b": 1.843036000026794,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.1333762100385532,
+      "status": "optimal",
+      "warnings": [],
+      "index": 6,
+      "H": 0.13337621086199938,
+      "K": 0.12279712498065262,
+      "excess": -6.173860866987013e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 1.4057584571596977,
+      "b": 1.843036000026794,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.12279712336052151,
+      "status": "optimal",
+      "warnings": [],
+      "index": 6,
+      "H": 0.05539474357041457,
+      "K": 0.12279712498065262,
+      "excess": 1.216764903053102,
+      "decision": "agree"
+    },
+    {
+      "a": 2.2659458044180485,
+      "b": 2.8775483135410758,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 5.649531951542067,
+      "status": "optimal",
+      "warnings": [],
+      "index": 7,
+      "H": 0.08859759389291554,
+      "K": 5.649531961480957,
+      "excess": 62.76620067549957,
+      "decision": "agree"
+    },
+    {
+      "a": 2.2659458044180485,
+      "b": 2.8775483135410758,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 5.649531627655023,
+      "status": "optimal",
+      "warnings": [],
+      "index": 7,
+      "H": 0.026495316173875984,
+      "K": 5.649531961480957,
+      "excess": 212.22756031971352,
+      "decision": "agree"
+    },
+    {
+      "a": 0.9957632584966161,
+      "b": 2.01593217982351,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.2591262402718902,
+      "status": "optimal",
+      "warnings": [],
+      "index": 8,
+      "H": 0.1423813678555173,
+      "K": 0.2591262365536618,
+      "excess": 0.8199448718236837,
+      "decision": "agree"
+    },
+    {
+      "a": 0.9957632584966161,
+      "b": 2.01593217982351,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.25912623024614456,
+      "status": "optimal",
+      "warnings": [],
+      "index": 8,
+      "H": 0.06213611425530245,
+      "K": 0.2591262365536618,
+      "excess": 3.170299886817138,
+      "decision": "agree"
+    },
+    {
+      "a": 2.149404790676435,
+      "b": 1.019618097234964,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.4346919017193671,
+      "status": "optimal",
+      "warnings": [],
+      "index": 9,
+      "H": 0.13627606457495453,
+      "K": 0.4346919055629231,
+      "excess": 2.189789073196181,
+      "decision": "agree"
+    },
+    {
+      "a": 2.149404790676435,
+      "b": 1.019618097234964,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.3238973768246342,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 9,
+      "H": 0.05753491041179718,
+      "K": 0.3238974274029427,
+      "excess": 4.629579928192971,
+      "decision": "agree"
+    },
+    {
+      "a": 0.20417223382474128,
+      "b": 2.9256887693459555,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 2.557378347066822,
+      "status": "optimal",
+      "warnings": [],
+      "index": 10,
+      "H": 0.13774632129529152,
+      "K": 2.5573783097532017,
+      "excess": 17.565855864741984,
+      "decision": "agree"
+    },
+    {
+      "a": 0.20417223382474128,
+      "b": 2.9256887693459555,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 2.557378325558986,
+      "status": "optimal",
+      "warnings": [],
+      "index": 10,
+      "H": 0.05863124683919316,
+      "K": 2.5573783097532017,
+      "excess": 42.61801024926283,
+      "decision": "agree"
+    },
+    {
+      "a": 1.0355234244472518,
+      "b": 1.079160805696143,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.19122767870578014,
+      "status": "optimal",
+      "warnings": [],
+      "index": 11,
+      "H": 0.191227680281905,
+      "K": 0.0015124053414845632,
+      "excess": -8.242137639058456e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 1.0355234244472518,
+      "b": 1.079160805696143,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.10307941392149343,
+      "status": "optimal",
+      "warnings": [],
+      "index": 11,
+      "H": 0.10307941661800225,
+      "K": 0.0015124053414845632,
+      "excess": -2.6159527433122776e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 2.69679099724644,
+      "b": 1.8384562316945425,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 2.024032280788756,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 12,
+      "H": 0.09929999010300045,
+      "K": 2.024032568036776,
+      "excess": 19.38300586625736,
+      "decision": "agree"
+    },
+    {
+      "a": 2.69679099724644,
+      "b": 1.8384562316945425,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 2.0240325597324924,
+      "status": "optimal",
+      "warnings": [],
+      "index": 12,
+      "H": 0.03263818153294847,
+      "K": 2.024032568036776,
+      "excess": 61.01425645265247,
+      "decision": "agree"
+    },
+    {
+      "a": 1.5196670625091278,
+      "b": 2.365175627016686,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.5033005845549798,
+      "status": "optimal",
+      "warnings": [],
+      "index": 13,
+      "H": 0.11402917627908588,
+      "K": 0.5033005844045019,
+      "excess": 3.4137877776399437,
+      "decision": "agree"
+    },
+    {
+      "a": 1.5196670625091278,
+      "b": 2.365175627016686,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.5033005832527092,
+      "status": "optimal",
+      "warnings": [],
+      "index": 13,
+      "H": 0.0419081833502279,
+      "K": 0.5033005844045019,
+      "excess": 11.009601538835787,
+      "decision": "agree"
+    },
+    {
+      "a": 0.28496882145491936,
+      "b": 2.179502267835746,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.8425823928635214,
+      "status": "optimal",
+      "warnings": [],
+      "index": 14,
+      "H": 0.1686641511891551,
+      "K": 0.842582394390851,
+      "excess": 3.9956222879785166,
+      "decision": "agree"
+    },
+    {
+      "a": 0.28496882145491936,
+      "b": 2.179502267835746,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.8425823967030849,
+      "status": "optimal",
+      "warnings": [],
+      "index": 14,
+      "H": 0.08331555984344109,
+      "K": 0.842582394390851,
+      "excess": 9.11314571115393,
+      "decision": "agree"
+    },
+    {
+      "a": 1.2478827337397183,
+      "b": 0.45438759781192195,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.2270384254335385,
+      "status": "optimal",
+      "warnings": [],
+      "index": 15,
+      "H": 0.22703843067609145,
+      "K": 0.05891436001171947,
+      "excess": -2.309103763753484e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 1.2478827337397183,
+      "b": 0.45438759781192195,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.1369438081918034,
+      "status": "optimal",
+      "warnings": [],
+      "index": 15,
+      "H": 0.1369438123050123,
+      "K": 0.05891436001171947,
+      "excess": -3.0035741005463024e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 2.0494001887981055,
+      "b": 2.8080987932757924,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 3.6001993667351337,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 16,
+      "H": 0.09332712925807204,
+      "K": 3.6001996775621894,
+      "excess": 37.576128885093134,
+      "decision": "agree"
+    },
+    {
+      "a": 2.0494001887981055,
+      "b": 2.8080987932757924,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 3.600199569596465,
+      "status": "optimal",
+      "warnings": [],
+      "index": 16,
+      "H": 0.029145771543890562,
+      "K": 3.6001996775621894,
+      "excess": 122.52390686158132,
+      "decision": "agree"
+    },
+    {
+      "a": 0.7801352706268034,
+      "b": 1.9642525593989602,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.2934104392142564,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 17,
+      "H": 0.15411227824634935,
+      "K": 0.2934104586514632,
+      "excess": 0.9038745163784949,
+      "decision": "agree"
+    },
+    {
+      "a": 0.7801352706268034,
+      "b": 1.9642525593989602,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.2934104505075726,
+      "status": "optimal",
+      "warnings": [],
+      "index": 17,
+      "H": 0.07132443662191001,
+      "K": 0.2934104586514632,
+      "excess": 3.113743681747364,
+      "decision": "agree"
+    },
+    {
+      "a": 1.0348566538407893,
+      "b": 2.276918704194125,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.39378470274096633,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 18,
+      "H": 0.13117247293863749,
+      "K": 0.39378471598681536,
+      "excess": 2.0020376525582386,
+      "decision": "agree"
+    },
+    {
+      "a": 1.0348566538407893,
+      "b": 2.276918704194125,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.39378471043331376,
+      "status": "optimal",
+      "warnings": [],
+      "index": 18,
+      "H": 0.05378829122960308,
+      "K": 0.39378471598681536,
+      "excess": 6.321011718933158,
+      "decision": "agree"
+    },
+    {
+      "a": 2.222061462797929,
+      "b": 0.8124031887926527,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.5689692731998116,
+      "status": "optimal",
+      "warnings": [],
+      "index": 19,
+      "H": 0.14146413934992666,
+      "K": 0.5689692891670359,
+      "excess": 3.0220035679318373,
+      "decision": "agree"
+    },
+    {
+      "a": 2.222061462797929,
+      "b": 0.8124031887926527,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.4546492324597478,
+      "status": "optimal",
+      "warnings": [],
+      "index": 19,
+      "H": 0.06143674110453685,
+      "K": 0.4546492330407105,
+      "excess": 6.400282376406418,
+      "decision": "agree"
+    },
+    {
+      "a": 2.523683247968074,
+      "b": 2.041426190445081,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 2.5179457142273383,
+      "status": "optimal",
+      "warnings": [],
+      "index": 20,
+      "H": 0.09871455021446579,
+      "K": 2.517945793111729,
+      "excess": 24.507341205089688,
+      "decision": "agree"
+    },
+    {
+      "a": 2.523683247968074,
+      "b": 2.041426190445081,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 2.517945717672961,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 20,
+      "H": 0.0322888503084617,
+      "K": 2.517945793111729,
+      "excess": 76.98189448117643,
+      "decision": "agree"
+    },
+    {
+      "a": 2.1118369420089804,
+      "b": 2.4962121004774978,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 2.7673782149584447,
+      "status": "optimal",
+      "warnings": [],
+      "index": 21,
+      "H": 0.09788472973560407,
+      "K": 2.767378261951316,
+      "excess": 27.271807282232842,
+      "decision": "agree"
+    },
+    {
+      "a": 2.1118369420089804,
+      "b": 2.4962121004774978,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 2.7673782026932687,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 21,
+      "H": 0.03179628596482518,
+      "K": 2.767378261951316,
+      "excess": 86.03463686779948,
+      "decision": "agree"
+    },
+    {
+      "a": 1.4000041320356935,
+      "b": 2.324375291233773,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.30450761285797445,
+      "status": "optimal",
+      "warnings": [],
+      "index": 22,
+      "H": 0.11836058031288867,
+      "K": 0.3045076167518929,
+      "excess": 1.572711387972264,
+      "decision": "agree"
+    },
+    {
+      "a": 1.4000041320356935,
+      "b": 2.324375291233773,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.3045076167911302,
+      "status": "optimal",
+      "warnings": [],
+      "index": 22,
+      "H": 0.04480334726306804,
+      "K": 0.3045076167518929,
+      "excess": 5.796537209668252,
+      "decision": "agree"
+    },
+    {
+      "a": 2.6597445170655107,
+      "b": 0.4864957813818083,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.396230937237601,
+      "status": "optimal",
+      "warnings": [],
+      "index": 23,
+      "H": 0.13712755031886278,
+      "K": 1.3962309388035998,
+      "excess": 9.18198701858922,
+      "decision": "agree"
+    },
+    {
+      "a": 2.6597445170655107,
+      "b": 0.4864957813818083,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.2466803373183075,
+      "status": "optimal",
+      "warnings": [],
+      "index": 23,
+      "H": 0.058168928412739906,
+      "K": 1.246680375747294,
+      "excess": 20.43206641993537,
+      "decision": "agree"
+    },
+    {
+      "a": 2.5793513449052305,
+      "b": 1.3029965313705383,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.6917236414036586,
+      "status": "optimal",
+      "warnings": [],
+      "index": 24,
+      "H": 0.1140940915956934,
+      "K": 0.6917236465113699,
+      "excess": 5.062747261750129,
+      "decision": "agree"
+    },
+    {
+      "a": 2.5793513449052305,
+      "b": 1.3029965313705383,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.47029561033795675,
+      "status": "optimal",
+      "warnings": [],
+      "index": 24,
+      "H": 0.041951023314261676,
+      "K": 0.4702956279778998,
+      "excess": 10.210587327391249,
+      "decision": "agree"
+    },
+    {
+      "a": 1.5431149858343698,
+      "b": 0.6097367953229557,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.18847641750609653,
+      "status": "optimal",
+      "warnings": [],
+      "index": 25,
+      "H": 0.18847641754861685,
+      "K": 0.1329026346972772,
+      "excess": -2.2560020518369583e-10,
+      "decision": "agree"
+    },
+    {
+      "a": 1.5431149858343698,
+      "b": 0.6097367953229557,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.11383447471870074,
+      "status": "optimal",
+      "warnings": [],
+      "index": 25,
+      "H": 0.10059882098110787,
+      "K": 0.11383448047671345,
+      "excess": 0.13156867653626358,
+      "decision": "agree"
+    },
+    {
+      "a": 2.155593765851862,
+      "b": 1.0175401247659828,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.4399873579404861,
+      "status": "optimal",
+      "warnings": [],
+      "index": 26,
+      "H": 0.1361235432438584,
+      "K": 0.43998736174492165,
+      "excess": 2.2322649517892077,
+      "decision": "agree"
+    },
+    {
+      "a": 2.155593765851862,
+      "b": 1.0175401247659828,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.3280696163015498,
+      "status": "optimal",
+      "warnings": [],
+      "index": 26,
+      "H": 0.057421609628130255,
+      "K": 0.32806962266047335,
+      "excess": 4.7133476129661105,
+      "decision": "agree"
+    },
+    {
+      "a": 2.639189619422049,
+      "b": 0.9710482554546158,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.9132747690349665,
+      "status": "optimal",
+      "warnings": [],
+      "index": 27,
+      "H": 0.12164746061443059,
+      "K": 0.9132748019848691,
+      "excess": 6.507553091713516,
+      "decision": "agree"
+    },
+    {
+      "a": 2.639189619422049,
+      "b": 0.9710482554546158,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.6916141005377806,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 27,
+      "H": 0.04704931787796981,
+      "K": 0.691614160241993,
+      "excess": 13.699768917619512,
+      "decision": "agree"
+    },
+    {
+      "a": 1.7730672124464917,
+      "b": 1.3190374191652676,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.16427174740600645,
+      "status": "optimal",
+      "warnings": [],
+      "index": 28,
+      "H": 0.13919416366656684,
+      "K": 0.16427174852566667,
+      "excess": 0.1801626094001456,
+      "decision": "agree"
+    },
+    {
+      "a": 1.7730672124464917,
+      "b": 1.3190374191652676,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.11112684076999683,
+      "status": "optimal",
+      "warnings": [],
+      "index": 28,
+      "H": 0.05971817684735603,
+      "K": 0.1111268479075027,
+      "excess": 0.8608545444052162,
+      "decision": "agree"
+    },
+    {
+      "a": 1.9161465773268296,
+      "b": 0.7505898713619464,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.3355714649076541,
+      "status": "optimal",
+      "warnings": [],
+      "index": 29,
+      "H": 0.15789125748277247,
+      "K": 0.33557146526127063,
+      "excess": 1.1253327781259097,
+      "decision": "agree"
+    },
+    {
+      "a": 1.9161465773268296,
+      "b": 0.7505898713619464,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.2738804904612632,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 29,
+      "H": 0.07437733424370828,
+      "K": 0.2738804950006024,
+      "excess": 2.682311193943218,
+      "decision": "agree"
+    },
+    {
+      "a": 0.7048051143606665,
+      "b": 2.291209079819546,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.5736455958831993,
+      "status": "optimal",
+      "warnings": [],
+      "index": 30,
+      "H": 0.14302001428722633,
+      "K": 0.5736455957398128,
+      "excess": 3.010946291273261,
+      "decision": "agree"
+    },
+    {
+      "a": 0.7048051143606665,
+      "b": 2.291209079819546,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.5736455969653742,
+      "status": "optimal",
+      "warnings": [],
+      "index": 30,
+      "H": 0.06262474285118148,
+      "K": 0.5736455957398128,
+      "excess": 8.160047145080641,
+      "decision": "agree"
+    },
+    {
+      "a": 2.3062255714339766,
+      "b": 1.7875380484681542,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.0582284924458487,
+      "status": "optimal",
+      "warnings": [],
+      "index": 31,
+      "H": 0.10884321470825972,
+      "K": 1.0582284989440647,
+      "excess": 8.722503100283232,
+      "decision": "agree"
+    },
+    {
+      "a": 2.3062255714339766,
+      "b": 1.7875380484681542,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.0582284482194375,
+      "status": "optimal",
+      "warnings": [],
+      "index": 31,
+      "H": 0.03854095088207045,
+      "K": 1.0582284989440647,
+      "excess": 26.457248043969088,
+      "decision": "agree"
+    },
+    {
+      "a": 2.7790230963922036,
+      "b": 0.7761701350412527,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.2400083082393583,
+      "status": "optimal",
+      "warnings": [],
+      "index": 32,
+      "H": 0.12329868676153237,
+      "K": 1.2400083227909875,
+      "excess": 9.056946596986993,
+      "decision": "agree"
+    },
+    {
+      "a": 2.7790230963922036,
+      "b": 0.7761701350412527,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.0032150288555377,
+      "status": "optimal",
+      "warnings": [],
+      "index": 32,
+      "H": 0.04819326956370511,
+      "K": 1.0032150665858253,
+      "excess": 19.816496534426257,
+      "decision": "agree"
+    },
+    {
+      "a": 2.582523148856624,
+      "b": 0.6731644717158414,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.0673607796619715,
+      "status": "optimal",
+      "warnings": [],
+      "index": 33,
+      "H": 0.13313141307630555,
+      "K": 1.0673607908549434,
+      "excess": 7.017347333722082,
+      "decision": "agree"
+    },
+    {
+      "a": 2.582523148856624,
+      "b": 0.6731644717158414,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.894587559737779,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 33,
+      "H": 0.05521543728440944,
+      "K": 0.8945876015098906,
+      "excess": 15.201765370974861,
+      "decision": "agree"
+    },
+    {
+      "a": 2.9002016185039827,
+      "b": 1.9463396386972247,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 3.233652800784441,
+      "status": "optimal",
+      "warnings": [],
+      "index": 34,
+      "H": 0.09351840300990001,
+      "K": 3.233653118481958,
+      "excess": 33.57771622171651,
+      "decision": "agree"
+    },
+    {
+      "a": 2.9002016185039827,
+      "b": 1.9463396386972247,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 3.233653105345032,
+      "status": "optimal",
+      "warnings": [],
+      "index": 34,
+      "H": 0.029255125303097606,
+      "K": 3.233653118481958,
+      "excess": 109.53287490115945,
+      "decision": "agree"
+    },
+    {
+      "a": 1.8992746064280412,
+      "b": 2.9175645367713465,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 2.97361407936781,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 35,
+      "H": 0.09404083639422028,
+      "K": 2.973614314442987,
+      "excess": 30.62045546790317,
+      "decision": "agree"
+    },
+    {
+      "a": 1.8992746064280412,
+      "b": 2.9175645367713465,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 2.973614201000667,
+      "status": "optimal",
+      "warnings": [],
+      "index": 35,
+      "H": 0.02955465484017808,
+      "K": 2.973614314442987,
+      "excess": 99.61407304808672,
+      "decision": "agree"
+    },
+    {
+      "a": 2.403691598608559,
+      "b": 2.411768933047952,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 3.927087846529345,
+      "status": "optimal",
+      "warnings": [],
+      "index": 36,
+      "H": 0.09406522671407738,
+      "K": 3.92708808435123,
+      "excess": 40.74856090514939,
+      "decision": "agree"
+    },
+    {
+      "a": 2.403691598608559,
+      "b": 2.411768933047952,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 3.927087877028656,
+      "status": "optimal",
+      "warnings": [],
+      "index": 36,
+      "H": 0.029568668938464392,
+      "K": 3.92708808435123,
+      "excess": 131.81246731807076,
+      "decision": "agree"
+    },
+    {
+      "a": 0.35146252203870276,
+      "b": 1.2340016570643757,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.23975477743079943,
+      "status": "optimal",
+      "warnings": [],
+      "index": 37,
+      "H": 0.2397547773824824,
+      "K": 0.12128040899120811,
+      "excess": 2.0152679525153872e-10,
+      "decision": "agree"
+    },
+    {
+      "a": 0.35146252203870276,
+      "b": 1.2340016570643757,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.14959701898533143,
+      "status": "optimal",
+      "warnings": [],
+      "index": 37,
+      "H": 0.14959702253976256,
+      "K": 0.08427585647578197,
+      "excess": -2.3760039269404842e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 0.4377053620633105,
+      "b": 0.7418772281034404,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.29769301175653223,
+      "status": "optimal",
+      "warnings": [],
+      "index": 38,
+      "H": 0.2976930118990811,
+      "K": 0.12729730954774277,
+      "excess": -4.78845185725163e-10,
+      "decision": "agree"
+    },
+    {
+      "a": 0.4377053620633105,
+      "b": 0.7418772281034404,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.2105005908441575,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 38,
+      "H": 0.21050060071001434,
+      "K": 0.10420601809063611,
+      "excess": -4.6868544711919924e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 0.7988275739380122,
+      "b": 2.604197410064532,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.7953102012303068,
+      "status": "optimal",
+      "warnings": [],
+      "index": 39,
+      "H": 0.12810576464392778,
+      "K": 0.7953101944059916,
+      "excess": 5.208231170867958,
+      "decision": "agree"
+    },
+    {
+      "a": 0.7988275739380122,
+      "b": 2.604197410064532,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.7953101925793579,
+      "status": "optimal",
+      "warnings": [],
+      "index": 39,
+      "H": 0.051581943384641275,
+      "K": 0.7953101944059916,
+      "excess": 14.418383651209322,
+      "decision": "agree"
+    },
+    {
+      "a": 0.5549139432112551,
+      "b": 1.0309217514904585,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.23971207301885622,
+      "status": "optimal",
+      "warnings": [],
+      "index": 40,
+      "H": 0.23971207380814474,
+      "K": 0.06470010559157847,
+      "excess": -3.292652372977045e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 0.5549139432112551,
+      "b": 1.0309217514904585,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.14955403498198655,
+      "status": "optimal",
+      "warnings": [],
+      "index": 40,
+      "H": 0.14955403942603607,
+      "K": 0.04802878460769318,
+      "excess": -2.971534263096487e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 1.5799715409881312,
+      "b": 2.578489151330703,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.8381014056301794,
+      "status": "optimal",
+      "warnings": [],
+      "index": 41,
+      "H": 0.10733159148995972,
+      "K": 0.8381014067560608,
+      "excess": 6.808524908610707,
+      "decision": "agree"
+    },
+    {
+      "a": 1.5799715409881312,
+      "b": 2.578489151330703,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.8381013960518092,
+      "status": "optimal",
+      "warnings": [],
+      "index": 41,
+      "H": 0.03758025726994743,
+      "K": 0.8381014067560608,
+      "excess": 21.30164072671293,
+      "decision": "agree"
+    },
+    {
+      "a": 2.902647978344651,
+      "b": 2.1828053579242765,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 5.0645800907614325,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 42,
+      "H": 0.08951824854632105,
+      "K": 5.064580217284437,
+      "excess": 55.57595152948926,
+      "decision": "agree"
+    },
+    {
+      "a": 2.902647978344651,
+      "b": 2.1828053579242765,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 5.064580104832644,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 42,
+      "H": 0.02700313122062517,
+      "K": 5.064580217284437,
+      "excess": 186.55528992001803,
+      "decision": "agree"
+    },
+    {
+      "a": 0.7983242144055348,
+      "b": 1.7259515080824115,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.16532884081860022,
+      "status": "optimal",
+      "warnings": [],
+      "index": 43,
+      "H": 0.1653288409790463,
+      "K": 0.16295933336648202,
+      "excess": -9.704663739285024e-10,
+      "decision": "agree"
+    },
+    {
+      "a": 0.7983242144055348,
+      "b": 1.7259515080824115,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.16295933548560088,
+      "status": "optimal",
+      "warnings": [],
+      "index": 43,
+      "H": 0.08051193113283867,
+      "K": 0.16295933336648202,
+      "excess": 1.024039582614534,
+      "decision": "agree"
+    },
+    {
+      "a": 2.1766853203632834,
+      "b": 0.34527107763455045,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.8190202958273953,
+      "status": "optimal",
+      "warnings": [],
+      "index": 44,
+      "H": 0.16545572938486797,
+      "K": 0.8190202999924862,
+      "excess": 3.9500872461313525,
+      "decision": "agree"
+    },
+    {
+      "a": 2.1766853203632834,
+      "b": 0.34527107763455045,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.7650697315414007,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 44,
+      "H": 0.08061800557416124,
+      "K": 0.7650698022021865,
+      "excess": 8.490060267462287,
+      "decision": "agree"
+    },
+    {
+      "a": 2.1036756682274,
+      "b": 1.231189138389427,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.35181019270500197,
+      "status": "optimal",
+      "warnings": [],
+      "index": 45,
+      "H": 0.130382692797222,
+      "K": 0.3518101961321309,
+      "excess": 1.6982890532269925,
+      "decision": "agree"
+    },
+    {
+      "a": 2.1036756682274,
+      "b": 1.231189138389427,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.24468656350847592,
+      "status": "optimal",
+      "warnings": [],
+      "index": 45,
+      "H": 0.053216815777503285,
+      "K": 0.24468658636351645,
+      "excess": 3.5979181567626597,
+      "decision": "agree"
+    },
+    {
+      "a": 1.851160802981783,
+      "b": 2.074693187196662,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.8367432009946216,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 46,
+      "H": 0.11297254746983658,
+      "K": 0.8367432599156267,
+      "excess": 6.406606469753461,
+      "decision": "agree"
+    },
+    {
+      "a": 1.851160802981783,
+      "b": 2.074693187196662,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.8367432436966039,
+      "status": "optimal",
+      "warnings": [],
+      "index": 46,
+      "H": 0.04121325639470446,
+      "K": 0.8367432599156267,
+      "excess": 19.302769470167807,
+      "decision": "agree"
+    },
+    {
+      "a": 2.0735569892086203,
+      "b": 1.664539371472398,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.5089693545154289,
+      "status": "optimal",
+      "warnings": [],
+      "index": 47,
+      "H": 0.11797749684003296,
+      "K": 0.5089693617916952,
+      "excess": 3.3141223381400122,
+      "decision": "agree"
+    },
+    {
+      "a": 2.0735569892086203,
+      "b": 1.664539371472398,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.5089693561425829,
+      "status": "optimal",
+      "warnings": [],
+      "index": 47,
+      "H": 0.04454430858108484,
+      "K": 0.5089693617916952,
+      "excess": 10.426136634629684,
+      "decision": "agree"
+    },
+    {
+      "a": 1.7532648109022497,
+      "b": 0.7548191981178922,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.22609147188413717,
+      "status": "optimal",
+      "warnings": [],
+      "index": 48,
+      "H": 0.1662187620095327,
+      "K": 0.22609148640483792,
+      "excess": 0.3602042823010001,
+      "decision": "agree"
+    },
+    {
+      "a": 1.7532648109022497,
+      "b": 0.7548191981178922,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.18425979464968115,
+      "status": "optimal",
+      "warnings": [],
+      "index": 48,
+      "H": 0.08125685889833759,
+      "K": 0.18425980415201965,
+      "excess": 1.2676214309516074,
+      "decision": "agree"
+    },
+    {
+      "a": 1.586524696299126,
+      "b": 0.5511465234067088,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.18956115340040025,
+      "status": "optimal",
+      "warnings": [],
+      "index": 49,
+      "H": 0.18956115389383604,
+      "K": 0.16363618758584686,
+      "excess": -2.60304278132395e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 1.586524696299126,
+      "b": 0.5511465234067088,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.1429772527836299,
+      "status": "optimal",
+      "warnings": [],
+      "index": 49,
+      "H": 0.10157460255150981,
+      "K": 0.14297725637154018,
+      "excess": 0.40760829175899826,
+      "decision": "agree"
+    },
+    {
+      "a": 1.5460916053929803,
+      "b": 1.7014857915954722,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.14674683816737555,
+      "status": "optimal",
+      "warnings": [],
+      "index": 50,
+      "H": 0.13341952601213766,
+      "K": 0.14674684030360255,
+      "excess": 0.09989026759115793,
+      "decision": "agree"
+    },
+    {
+      "a": 1.5460916053929803,
+      "b": 1.7014857915954722,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.14674684028053236,
+      "status": "optimal",
+      "warnings": [],
+      "index": 50,
+      "H": 0.05542649267821802,
+      "K": 0.14674684030360255,
+      "excess": 1.6475938344589176,
+      "decision": "agree"
+    },
+    {
+      "a": 2.3674934856688914,
+      "b": 1.3022614203837204,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.5188033115154831,
+      "status": "optimal",
+      "warnings": [],
+      "index": 51,
+      "H": 0.11991112457814355,
+      "K": 0.5188033245889222,
+      "excess": 3.326565306936054,
+      "decision": "agree"
+    },
+    {
+      "a": 2.3674934856688914,
+      "b": 1.3022614203837204,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.35281028720660323,
+      "status": "optimal",
+      "warnings": [],
+      "index": 51,
+      "H": 0.04585765323110394,
+      "K": 0.3528103039636074,
+      "excess": 6.693596648493606,
+      "decision": "agree"
+    },
+    {
+      "a": 0.2548811719445067,
+      "b": 1.6776998129978091,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.2916550603174264,
+      "status": "optimal",
+      "warnings": [],
+      "index": 52,
+      "H": 0.2055430027181013,
+      "K": 0.2916550664263453,
+      "excess": 0.41894910778075123,
+      "decision": "agree"
+    },
+    {
+      "a": 0.2548811719445067,
+      "b": 1.6776998129978091,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.2916550588395645,
+      "status": "optimal",
+      "warnings": [],
+      "index": 52,
+      "H": 0.11627864746982407,
+      "K": 0.2916550664263453,
+      "excess": 1.5082426153542339,
+      "decision": "agree"
+    },
+    {
+      "a": 0.7746509788602461,
+      "b": 2.2755210649442326,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.516593996886659,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 53,
+      "H": 0.14083824497254052,
+      "K": 0.5165940082053639,
+      "excess": 2.667995131488469,
+      "decision": "agree"
+    },
+    {
+      "a": 0.7746509788602461,
+      "b": 2.2755210649442326,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.5165940124106018,
+      "status": "optimal",
+      "warnings": [],
+      "index": 53,
+      "H": 0.06096113674804977,
+      "K": 0.5165940082053639,
+      "excess": 7.474153205929651,
+      "decision": "agree"
+    },
+    {
+      "a": 1.288352245166863,
+      "b": 1.2653248595718467,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.1637370209809177,
+      "status": "optimal",
+      "warnings": [],
+      "index": 54,
+      "H": 0.16373702354584177,
+      "K": 0.023550061293799694,
+      "excess": -1.566489982174346e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 1.288352245166863,
+      "b": 1.2653248595718467,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.0791852056216246,
+      "status": "optimal",
+      "warnings": [],
+      "index": 54,
+      "H": 0.07918520975423572,
+      "K": 0.016202636640340294,
+      "excess": -5.218917953353497e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 2.7464728233540314,
+      "b": 1.300317243074585,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.8471193806246423,
+      "status": "optimal",
+      "warnings": [],
+      "index": 55,
+      "H": 0.10996768988561127,
+      "K": 0.8471193992190844,
+      "excess": 6.703347969806572,
+      "decision": "agree"
+    },
+    {
+      "a": 2.7464728233540314,
+      "b": 1.300317243074585,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.5764321349346002,
+      "status": "optimal",
+      "warnings": [],
+      "index": 55,
+      "H": 0.03926173802280037,
+      "K": 0.5764321487348457,
+      "excess": 13.681778341036514,
+      "decision": "agree"
+    },
+    {
+      "a": 1.1767844160243586,
+      "b": 1.1744552590031172,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.17536231658257817,
+      "status": "optimal",
+      "warnings": [],
+      "index": 56,
+      "H": 0.17536231849578965,
+      "K": 0.009332208066186171,
+      "excess": -1.0910048975354414e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 1.1767844160243586,
+      "b": 1.1744552590031172,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.08904079014412732,
+      "status": "optimal",
+      "warnings": [],
+      "index": 56,
+      "H": 0.08904079359495452,
+      "K": 0.006609779992408597,
+      "excess": -3.8755575637594575e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 1.5461435968472292,
+      "b": 0.46121790450395866,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.19941280899812716,
+      "status": "optimal",
+      "warnings": [],
+      "index": 57,
+      "H": 0.19941280893503222,
+      "K": 0.15515359575576887,
+      "excess": 3.16403570010948e-10,
+      "decision": "agree"
+    },
+    {
+      "a": 1.5461435968472292,
+      "b": 0.46121790450395866,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.13969591201665918,
+      "status": "optimal",
+      "warnings": [],
+      "index": 57,
+      "H": 0.11056781526810266,
+      "K": 0.139695920060056,
+      "excess": 0.26344100837958395,
+      "decision": "agree"
+    },
+    {
+      "a": 1.730892742248001,
+      "b": 2.7799968936945887,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.6925666900270935,
+      "status": "optimal",
+      "warnings": [],
+      "index": 58,
+      "H": 0.09978268058700636,
+      "K": 1.6925666819415446,
+      "excess": 15.962529770396834,
+      "decision": "agree"
+    },
+    {
+      "a": 1.730892742248001,
+      "b": 2.7799968936945887,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.6925666527642307,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 58,
+      "H": 0.032927334275317785,
+      "K": 1.6925666819415446,
+      "excess": 50.403087738960174,
+      "decision": "agree"
+    },
+    {
+      "a": 1.7761817816632628,
+      "b": 2.282948580581532,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.9916202570187634,
+      "status": "optimal",
+      "warnings": [],
+      "index": 59,
+      "H": 0.10967003798369417,
+      "K": 0.9916202590714961,
+      "excess": 8.041852043182462,
+      "decision": "agree"
+    },
+    {
+      "a": 1.7761817816632628,
+      "b": 2.282948580581532,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.991620189403333,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 59,
+      "H": 0.03907043614848088,
+      "K": 0.9916202590714961,
+      "excess": 24.38032044574165,
+      "decision": "agree"
+    },
+    {
+      "a": 2.851993856863896,
+      "b": 2.5579230838769593,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 8.324748195838168,
+      "status": "optimal",
+      "warnings": [],
+      "index": 60,
+      "H": 0.08460355788643639,
+      "K": 8.324748238939861,
+      "excess": 97.39714077997172,
+      "decision": "agree"
+    },
+    {
+      "a": 2.851993856863896,
+      "b": 2.5579230838769593,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 8.324748183726273,
+      "status": "optimal",
+      "warnings": [],
+      "index": 60,
+      "H": 0.02433857773976392,
+      "K": 8.324748238939861,
+      "excess": 341.03922154931234,
+      "decision": "agree"
+    },
+    {
+      "a": 2.2832177621149468,
+      "b": 2.47685846974477,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 3.5915213267916424,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 61,
+      "H": 0.09505565660276057,
+      "K": 3.5915215848855864,
+      "excess": 36.78335193454799,
+      "decision": "agree"
+    },
+    {
+      "a": 2.2832177621149468,
+      "b": 2.47685846974477,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 3.5915215483876204,
+      "status": "optimal",
+      "warnings": [],
+      "index": 61,
+      "H": 0.03014002010783563,
+      "K": 3.5915215848855864,
+      "excess": 118.16121938664259,
+      "decision": "agree"
+    },
+    {
+      "a": 2.4963893165554785,
+      "b": 0.910514545333693,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.7937461353021898,
+      "status": "optimal",
+      "warnings": [],
+      "index": 62,
+      "H": 0.12797857783944203,
+      "K": 0.7937461524622693,
+      "excess": 5.202179682743461,
+      "decision": "agree"
+    },
+    {
+      "a": 2.4963893165554785,
+      "b": 0.910514545333693,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.6134631492843375,
+      "status": "optimal",
+      "warnings": [],
+      "index": 62,
+      "H": 0.051491180339942176,
+      "K": 0.6134631790929246,
+      "excess": 10.913946140567855,
+      "decision": "agree"
+    },
+    {
+      "a": 1.5494965321274712,
+      "b": 1.159606901843842,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.15580675711778263,
+      "status": "optimal",
+      "warnings": [],
+      "index": 63,
+      "H": 0.1558067573350986,
+      "K": 0.09096926461460575,
+      "excess": -1.3947788479740098e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 1.5494965321274712,
+      "b": 1.159606901843842,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.07268789318266392,
+      "status": "optimal",
+      "warnings": [],
+      "index": 63,
+      "H": 0.0726878981744337,
+      "K": 0.06474116324282282,
+      "excess": -6.86740146971232e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 0.9328532221602316,
+      "b": 1.8003444327433655,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.17145734881381033,
+      "status": "optimal",
+      "warnings": [],
+      "index": 64,
+      "H": 0.15464566456111334,
+      "K": 0.1714573492988113,
+      "excess": 0.1087109962015993,
+      "decision": "agree"
+    },
+    {
+      "a": 0.9328532221602316,
+      "b": 1.8003444327433655,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.17145734595065867,
+      "status": "optimal",
+      "warnings": [],
+      "index": 64,
+      "H": 0.07175266421811421,
+      "K": 0.1714573492988113,
+      "excess": 1.3895606918436019,
+      "decision": "agree"
+    },
+    {
+      "a": 1.0900805839545855,
+      "b": 1.9322383281634263,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.198942626708902,
+      "status": "optimal",
+      "warnings": [],
+      "index": 65,
+      "H": 0.1419519391841053,
+      "K": 0.19894262658493694,
+      "excess": 0.4014787529663988,
+      "decision": "agree"
+    },
+    {
+      "a": 1.0900805839545855,
+      "b": 1.9322383281634263,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.1989426252476862,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 65,
+      "H": 0.06180832837418755,
+      "K": 0.19894262658493694,
+      "excess": 2.218702567771899,
+      "decision": "agree"
+    },
+    {
+      "a": 1.8307662847609198,
+      "b": 0.4923171282695197,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.3477580880331379,
+      "status": "optimal",
+      "warnings": [],
+      "index": 66,
+      "H": 0.17711130946119472,
+      "K": 0.3477580907522169,
+      "excess": 0.9635001801470622,
+      "decision": "agree"
+    },
+    {
+      "a": 1.8307662847609198,
+      "b": 0.4923171282695197,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.30990992038587367,
+      "status": "optimal",
+      "warnings": [],
+      "index": 66,
+      "H": 0.09055605918291973,
+      "K": 0.30990992066549855,
+      "excess": 2.4222991060141834,
+      "decision": "agree"
+    },
+    {
+      "a": 1.4387694243654343,
+      "b": 1.291593647144615,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.15478136076686588,
+      "status": "optimal",
+      "warnings": [],
+      "index": 67,
+      "H": 0.15478136324975772,
+      "K": 0.05372831279704654,
+      "excess": -1.6041284189860505e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 1.4387694243654343,
+      "b": 1.291593647144615,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.07186174693827711,
+      "status": "optimal",
+      "warnings": [],
+      "index": 67,
+      "H": 0.07186175074985056,
+      "K": 0.03666042480743327,
+      "excess": -5.3040364433876164e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 2.178626751081077,
+      "b": 0.44677196266908015,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.7336302032059167,
+      "status": "optimal",
+      "warnings": [],
+      "index": 68,
+      "H": 0.15997958846026766,
+      "K": 0.7336302051275891,
+      "excess": 3.585773786936076,
+      "decision": "agree"
+    },
+    {
+      "a": 2.178626751081077,
+      "b": 0.44677196266908015,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.6636703417039452,
+      "status": "optimal",
+      "warnings": [],
+      "index": 68,
+      "H": 0.07608314340360461,
+      "K": 0.6636703569864622,
+      "excess": 7.722961644517206,
+      "decision": "agree"
+    },
+    {
+      "a": 0.6730828828879922,
+      "b": 1.6352728766753752,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.1780401212109795,
+      "status": "optimal",
+      "warnings": [],
+      "index": 69,
+      "H": 0.17804012126930033,
+      "K": 0.14417359059238805,
+      "excess": -3.2757119239335e-10,
+      "decision": "agree"
+    },
+    {
+      "a": 0.6730828828879922,
+      "b": 1.6352728766753752,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.14417358705302644,
+      "status": "optimal",
+      "warnings": [],
+      "index": 69,
+      "H": 0.09136410214617409,
+      "K": 0.14417359059238805,
+      "excess": 0.5780113158925599,
+      "decision": "agree"
+    },
+    {
+      "a": 1.3328624407738834,
+      "b": 2.0629707045088144,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.20761767609864748,
+      "status": "optimal",
+      "warnings": [],
+      "index": 70,
+      "H": 0.1283422521843445,
+      "K": 0.20761767774464263,
+      "excess": 0.6176876481833562,
+      "decision": "agree"
+    },
+    {
+      "a": 1.3328624407738834,
+      "b": 2.0629707045088144,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.2076176744760975,
+      "status": "optimal",
+      "warnings": [],
+      "index": 70,
+      "H": 0.051750863572852995,
+      "K": 0.20761767774464263,
+      "excess": 3.0118687910168074,
+      "decision": "agree"
+    },
+    {
+      "a": 1.1319987257163808,
+      "b": 0.7522125513659886,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.20971295634088416,
+      "status": "optimal",
+      "warnings": [],
+      "index": 71,
+      "H": 0.20971295824582498,
+      "K": 0.01350780325351221,
+      "excess": -9.083562790834776e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 1.1319987257163808,
+      "b": 0.7522125513659886,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.12021145221437257,
+      "status": "optimal",
+      "warnings": [],
+      "index": 71,
+      "H": 0.12021145641144514,
+      "K": 0.01350780325351221,
+      "excess": -3.491408129274731e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 2.809167185139746,
+      "b": 0.8829101813044976,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.1834050919667183,
+      "status": "optimal",
+      "warnings": [],
+      "index": 72,
+      "H": 0.11927260789657239,
+      "K": 1.183405093127225,
+      "excess": 8.921851402737095,
+      "decision": "agree"
+    },
+    {
+      "a": 2.809167185139746,
+      "b": 0.8829101813044976,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.9232050945913883,
+      "status": "optimal",
+      "warnings": [],
+      "index": 72,
+      "H": 0.04542235749408538,
+      "K": 0.9232051026241596,
+      "excess": 19.3249048601584,
+      "decision": "agree"
+    },
+    {
+      "a": 0.6117800608130569,
+      "b": 0.9837036320909972,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.23860839343804482,
+      "status": "optimal",
+      "warnings": [],
+      "index": 73,
+      "H": 0.23860839465997866,
+      "K": 0.05079003580044829,
+      "excess": -5.121084889481153e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 0.6117800608130569,
+      "b": 0.9837036320909972,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.14844424737243964,
+      "status": "optimal",
+      "warnings": [],
+      "index": 73,
+      "H": 0.1484442537467736,
+      "K": 0.03830029309528514,
+      "excess": -4.294092781353953e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 1.1512282565758878,
+      "b": 0.8303247794462123,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.20148672584315622,
+      "status": "optimal",
+      "warnings": [],
+      "index": 74,
+      "H": 0.2014867273606588,
+      "K": 0.008595639929560233,
+      "excess": -7.531526402537736e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 1.1512282565758878,
+      "b": 0.8303247794462123,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.11249025639640989,
+      "status": "optimal",
+      "warnings": [],
+      "index": 74,
+      "H": 0.11249026036896094,
+      "K": 0.006826680414828495,
+      "excess": -3.531462222650106e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 1.7016860629789592,
+      "b": 2.823414767869558,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.6370299540059718,
+      "status": "optimal",
+      "warnings": [],
+      "index": 75,
+      "H": 0.09950049100120686,
+      "K": 1.6370299944032058,
+      "excess": 15.452481163998637,
+      "decision": "agree"
+    },
+    {
+      "a": 1.7016860629789592,
+      "b": 2.823414767869558,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.6370299712391958,
+      "status": "optimal",
+      "warnings": [],
+      "index": 75,
+      "H": 0.03275816633220412,
+      "K": 1.6370299944032058,
+      "excess": 48.97318697993952,
+      "decision": "agree"
+    },
+    {
+      "a": 0.5528527842423097,
+      "b": 1.3624609160733898,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.20701244722962706,
+      "status": "optimal",
+      "warnings": [],
+      "index": 76,
+      "H": 0.20701244725877482,
+      "K": 0.05448309837698106,
+      "excess": -1.4080203669664115e-10,
+      "decision": "agree"
+    },
+    {
+      "a": 0.5528527842423097,
+      "b": 1.3624609160733898,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.11766015047066423,
+      "status": "optimal",
+      "warnings": [],
+      "index": 76,
+      "H": 0.11766015410455277,
+      "K": 0.05448309837698106,
+      "excess": -3.088461475453386e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 2.0708408348951166,
+      "b": 2.6772019509591445,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 3.2256745592157947,
+      "status": "optimal",
+      "warnings": [],
+      "index": 77,
+      "H": 0.095273613497915,
+      "K": 3.225674684397401,
+      "excess": 32.856956200012156,
+      "decision": "agree"
+    },
+    {
+      "a": 2.0708408348951166,
+      "b": 2.6772019509591445,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 3.225674493720208,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 77,
+      "H": 0.030266347610781136,
+      "K": 3.225674684397401,
+      "excess": 105.57627194406486,
+      "decision": "agree"
+    },
+    {
+      "a": 2.9994484791985547,
+      "b": 0.6021834497735195,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.813579273819852,
+      "status": "optimal",
+      "warnings": [],
+      "index": 78,
+      "H": 0.12190269840358567,
+      "K": 1.8135793192099257,
+      "excess": 13.877269310442983,
+      "decision": "agree"
+    },
+    {
+      "a": 2.9994484791985547,
+      "b": 0.6021834497735195,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.5573848756091015,
+      "status": "optimal",
+      "warnings": [],
+      "index": 78,
+      "H": 0.04722546517320517,
+      "K": 1.5573848776965529,
+      "excess": 31.977650297296215,
+      "decision": "agree"
+    },
+    {
+      "a": 1.7044336283964852,
+      "b": 2.667361480431377,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.379557106164494,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 79,
+      "H": 0.10263157395391745,
+      "K": 1.379557125718218,
+      "excess": 12.441839124321803,
+      "decision": "agree"
+    },
+    {
+      "a": 1.7044336283964852,
+      "b": 2.667361480431377,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.3795569980263314,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 79,
+      "H": 0.03465461841229703,
+      "K": 1.379557125718218,
+      "excess": 38.80874876800842,
+      "decision": "agree"
+    },
+    {
+      "a": 0.34848308960358104,
+      "b": 1.8472208363962173,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.39473191390336826,
+      "status": "optimal",
+      "warnings": [],
+      "index": 80,
+      "H": 0.18548031005094787,
+      "K": 0.39473192006200664,
+      "excess": 1.1281607400534481,
+      "decision": "agree"
+    },
+    {
+      "a": 0.34848308960358104,
+      "b": 1.8472208363962173,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.3947319028853324,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 80,
+      "H": 0.09791899053225624,
+      "K": 0.39473192006200664,
+      "excess": 3.0312088670409727,
+      "decision": "agree"
+    },
+    {
+      "a": 0.6869517782872222,
+      "b": 2.3499247340632006,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.6403446209350526,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 81,
+      "H": 0.14136767236686085,
+      "K": 0.6403446313912201,
+      "excess": 3.529639699190245,
+      "decision": "agree"
+    },
+    {
+      "a": 0.6869517782872222,
+      "b": 2.3499247340632006,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.6403446256181581,
+      "status": "optimal",
+      "warnings": [],
+      "index": 81,
+      "H": 0.06136335139347428,
+      "K": 0.6403446313912201,
+      "excess": 9.435294211884521,
+      "decision": "agree"
+    },
+    {
+      "a": 2.8253668972353543,
+      "b": 1.7072069394499017,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.6664540689581626,
+      "status": "optimal",
+      "warnings": [],
+      "index": 82,
+      "H": 0.09935274001450696,
+      "K": 1.6664541448522852,
+      "excess": 15.77310629495307,
+      "decision": "agree"
+    },
+    {
+      "a": 2.8253668972353543,
+      "b": 1.7072069394499017,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.6664538213322524,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 82,
+      "H": 0.03266973131265982,
+      "K": 1.6664541448522852,
+      "excess": 50.009107035002955,
+      "decision": "agree"
+    },
+    {
+      "a": 0.22510612510122013,
+      "b": 0.3799009006145179,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.45248580992400667,
+      "status": "optimal",
+      "warnings": [],
+      "index": 83,
+      "H": 0.4524858108265318,
+      "K": 0.34120917306499376,
+      "excess": -1.9945931573062126e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 0.22510612510122013,
+      "b": 0.3799009006145179,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.3881915852580959,
+      "status": "optimal",
+      "warnings": [],
+      "index": 83,
+      "H": 0.3881915918019111,
+      "K": 0.31534696816068825,
+      "excess": -1.6857179208074058e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 1.3639653869738224,
+      "b": 2.572451116648784,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.44245802618053254,
+      "status": "optimal",
+      "warnings": [],
+      "index": 84,
+      "H": 0.1127035749668047,
+      "K": 0.44245802844769727,
+      "excess": 2.925856179015195,
+      "decision": "agree"
+    },
+    {
+      "a": 1.3639653869738224,
+      "b": 2.572451116648784,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.44245803314247634,
+      "status": "optimal",
+      "warnings": [],
+      "index": 84,
+      "H": 0.041037076022047536,
+      "K": 0.44245802844769727,
+      "excess": 9.781909337418723,
+      "decision": "agree"
+    },
+    {
+      "a": 0.8629473834769269,
+      "b": 2.073585204770087,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.33210227960508065,
+      "status": "optimal",
+      "warnings": [],
+      "index": 85,
+      "H": 0.14549549208699677,
+      "K": 0.33210228031786226,
+      "excess": 1.2825606129879628,
+      "decision": "agree"
+    },
+    {
+      "a": 0.8629473834769269,
+      "b": 2.073585204770087,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.3321022768824055,
+      "status": "optimal",
+      "warnings": [],
+      "index": 85,
+      "H": 0.06453157989783262,
+      "K": 0.33210228031786226,
+      "excess": 4.146352799794998,
+      "decision": "agree"
+    },
+    {
+      "a": 1.3348619579470111,
+      "b": 0.942434532470483,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.18003119093336975,
+      "status": "optimal",
+      "warnings": [],
+      "index": 86,
+      "H": 0.18003119282552296,
+      "K": 0.03886919245064609,
+      "excess": -1.0510140979747007e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 1.3348619579470111,
+      "b": 0.942434532470483,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.09310403495053517,
+      "status": "optimal",
+      "warnings": [],
+      "index": 86,
+      "H": 0.09310404166170151,
+      "K": 0.029719318331062825,
+      "excess": -7.208243835155059e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 2.1708895024761232,
+      "b": 1.0631189160015504,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.4385406014954269,
+      "status": "optimal",
+      "warnings": [],
+      "index": 87,
+      "H": 0.13390435798852487,
+      "K": 0.43854060397264866,
+      "excess": 2.2750285956563734,
+      "decision": "agree"
+    },
+    {
+      "a": 2.1708895024761232,
+      "b": 1.0631189160015504,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.32209448641132604,
+      "status": "optimal",
+      "warnings": [],
+      "index": 87,
+      "H": 0.05578231908799065,
+      "K": 0.3220944954298514,
+      "excess": 4.7741322282290986,
+      "decision": "agree"
+    },
+    {
+      "a": 1.2412666577865694,
+      "b": 2.3428688645495526,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.3589881787137377,
+      "status": "optimal",
+      "warnings": [],
+      "index": 88,
+      "H": 0.12242492866984993,
+      "K": 0.35898817909678143,
+      "excess": 1.9323127455670486,
+      "decision": "agree"
+    },
+    {
+      "a": 1.2412666577865694,
+      "b": 2.3428688645495526,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.35898817412204626,
+      "status": "optimal",
+      "warnings": [],
+      "index": 88,
+      "H": 0.04758664680678159,
+      "K": 0.35898817909678143,
+      "excess": 6.543884644355456,
+      "decision": "agree"
+    },
+    {
+      "a": 1.5865597440773058,
+      "b": 2.394971970674167,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.669507536598262,
+      "status": "optimal",
+      "warnings": [],
+      "index": 89,
+      "H": 0.11156899734842732,
+      "K": 0.6695075368022892,
+      "excess": 5.000838517060487,
+      "decision": "agree"
+    },
+    {
+      "a": 1.5865597440773058,
+      "b": 2.394971970674167,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.669507537014422,
+      "status": "optimal",
+      "warnings": [],
+      "index": 89,
+      "H": 0.040297137836527726,
+      "K": 0.6695075368022892,
+      "excess": 15.614270217661478,
+      "decision": "agree"
+    },
+    {
+      "a": 1.6456414872763672,
+      "b": 0.6479206620559945,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.18156869053821859,
+      "status": "optimal",
+      "warnings": [],
+      "index": 90,
+      "H": 0.17898295197029923,
+      "K": 0.1815687023813261,
+      "excess": 0.014446842782816827,
+      "decision": "agree"
+    },
+    {
+      "a": 1.6456414872763672,
+      "b": 0.6479206620559945,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.15350065822133044,
+      "status": "optimal",
+      "warnings": [],
+      "index": 90,
+      "H": 0.0921867011072576,
+      "K": 0.1535006646855265,
+      "excess": 0.6651063155273897,
+      "decision": "agree"
+    },
+    {
+      "a": 1.4423539077564338,
+      "b": 2.6437421753723274,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.5286973508347218,
+      "status": "optimal",
+      "warnings": [],
+      "index": 91,
+      "H": 0.10902519069310171,
+      "K": 0.5286973497012577,
+      "excess": 3.8493136996473405,
+      "decision": "agree"
+    },
+    {
+      "a": 1.4423539077564338,
+      "b": 2.6437421753723274,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.5286973460745862,
+      "status": "optimal",
+      "warnings": [],
+      "index": 91,
+      "H": 0.03865724318339766,
+      "K": 0.5286973497012577,
+      "excess": 12.676540346303039,
+      "decision": "agree"
+    },
+    {
+      "a": 1.78176996609373,
+      "b": 2.901483538843114,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 2.2097497924999274,
+      "status": "optimal",
+      "warnings": [],
+      "index": 92,
+      "H": 0.09646450815569213,
+      "K": 2.2097498020981687,
+      "excess": 21.907386714017424,
+      "decision": "agree"
+    },
+    {
+      "a": 1.78176996609373,
+      "b": 2.901483538843114,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 2.209749799843582,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 92,
+      "H": 0.03096035580796863,
+      "K": 2.2097498020981687,
+      "excess": 70.37352727951637,
+      "decision": "agree"
+    },
+    {
+      "a": 0.20321555848291273,
+      "b": 1.1530261049449444,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.26936147751061307,
+      "status": "optimal",
+      "warnings": [],
+      "index": 93,
+      "H": 0.26936147908493085,
+      "K": 0.19203128261088215,
+      "excess": -5.844628558904219e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 0.20321555848291273,
+      "b": 1.1530261049449444,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.18011933016450168,
+      "status": "optimal",
+      "warnings": [],
+      "index": 93,
+      "H": 0.18011933630737095,
+      "K": 0.13695664204449057,
+      "excess": -3.410444093798759e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 2.3533404317360964,
+      "b": 2.1212226916918255,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 2.302490573956626,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 94,
+      "H": 0.10051133890436091,
+      "K": 2.3024906258128555,
+      "excess": 21.907769402490043,
+      "decision": "agree"
+    },
+    {
+      "a": 2.3533404317360964,
+      "b": 2.1212226916918255,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 2.3024905464880874,
+      "status": "optimal",
+      "warnings": [],
+      "index": 94,
+      "H": 0.03336576330665457,
+      "K": 2.3024906258128555,
+      "excess": 68.0075789762877,
+      "decision": "agree"
+    },
+    {
+      "a": 1.7707402041470053,
+      "b": 2.0584804844329043,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.665551601327889,
+      "status": "optimal",
+      "warnings": [],
+      "index": 95,
+      "H": 0.11549422770683751,
+      "K": 0.6655516091163723,
+      "excess": 4.762639523572371,
+      "decision": "agree"
+    },
+    {
+      "a": 1.7707402041470053,
+      "b": 2.0584804844329043,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.6655516075169255,
+      "status": "optimal",
+      "warnings": [],
+      "index": 95,
+      "H": 0.04287912307724134,
+      "K": 0.6655516091163723,
+      "excess": 14.521576929593875,
+      "decision": "agree"
+    },
+    {
+      "a": 2.6540065285616166,
+      "b": 2.1139440390871327,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 3.39469798276646,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 96,
+      "H": 0.09491357095690547,
+      "K": 3.3946983286401182,
+      "excess": 34.76620233062127,
+      "decision": "agree"
+    },
+    {
+      "a": 2.6540065285616166,
+      "b": 2.1139440390871327,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 3.39469795586737,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 96,
+      "H": 0.03005778270499276,
+      "K": 3.3946983286401182,
+      "excess": 111.93906770120779,
+      "decision": "agree"
+    },
+    {
+      "a": 1.7322399646212203,
+      "b": 1.7749117143677677,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.32196695678150256,
+      "status": "optimal",
+      "warnings": [],
+      "index": 97,
+      "H": 0.12477690890057622,
+      "K": 0.3219669615550576,
+      "excess": 1.580340862891946,
+      "decision": "agree"
+    },
+    {
+      "a": 1.7322399646212203,
+      "b": 1.7749117143677677,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.32196696192726265,
+      "status": "optimal",
+      "warnings": [],
+      "index": 97,
+      "H": 0.04922612529587574,
+      "K": 0.3219669615550576,
+      "excess": 5.540570885725138,
+      "decision": "agree"
+    },
+    {
+      "a": 2.0658553898888186,
+      "b": 1.1069541474116311,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.35347855961172603,
+      "status": "optimal",
+      "warnings": [],
+      "index": 98,
+      "H": 0.1361355645921963,
+      "K": 0.35347857124141074,
+      "excess": 1.5965188499463459,
+      "decision": "agree"
+    },
+    {
+      "a": 2.0658553898888186,
+      "b": 1.1069541474116311,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.2559094760435681,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 98,
+      "H": 0.0574305367614033,
+      "K": 0.2559094966894299,
+      "excess": 3.455982661397557,
+      "decision": "agree"
+    },
+    {
+      "a": 2.0744185774191712,
+      "b": 1.9220232966693576,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.9813655392428904,
+      "status": "optimal",
+      "warnings": [],
+      "index": 99,
+      "H": 0.1111990355933056,
+      "K": 0.9813655466028451,
+      "excess": 7.825306208878402,
+      "decision": "agree"
+    },
+    {
+      "a": 2.0744185774191712,
+      "b": 1.9220232966693576,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.9813655381102143,
+      "status": "optimal",
+      "warnings": [],
+      "index": 99,
+      "H": 0.04005699084154279,
+      "K": 0.9813655466028451,
+      "excess": 23.499232655600476,
+      "decision": "agree"
+    },
+    {
+      "a": 2.400550216385394,
+      "b": 1.544630381943948,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.5818366824409494,
+      "status": "optimal",
+      "warnings": [],
+      "index": 100,
+      "H": 0.11248136919069562,
+      "K": 0.5818366835409602,
+      "excess": 4.172738264365638,
+      "decision": "agree"
+    },
+    {
+      "a": 2.400550216385394,
+      "b": 1.544630381943948,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.5818366749436857,
+      "status": "optimal",
+      "warnings": [],
+      "index": 100,
+      "H": 0.04089174902486209,
+      "K": 0.5818366835409602,
+      "excess": 13.228706005945854,
+      "decision": "agree"
+    },
+    {
+      "a": 0.27562421907315543,
+      "b": 1.7033803839862107,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.3040429861053206,
+      "status": "optimal",
+      "warnings": [],
+      "index": 101,
+      "H": 0.20169385703557977,
+      "K": 0.30404298842211663,
+      "excess": 0.5074479241660095,
+      "decision": "agree"
+    },
+    {
+      "a": 0.27562421907315543,
+      "b": 1.7033803839862107,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.3040429761482569,
+      "status": "optimal",
+      "warnings": [],
+      "index": 101,
+      "H": 0.11268280556133599,
+      "K": 0.30404298842211663,
+      "excess": 1.6982197916855997,
+      "decision": "agree"
+    },
+    {
+      "a": 2.601527221624922,
+      "b": 1.9920531754278012,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 2.5242859592919342,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 102,
+      "H": 0.09816277765818968,
+      "K": 2.52428596667791,
+      "excess": 24.715306957609652,
+      "decision": "agree"
+    },
+    {
+      "a": 2.601527221624922,
+      "b": 1.9920531754278012,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 2.524285948007781,
+      "status": "optimal",
+      "warnings": [],
+      "index": 102,
+      "H": 0.0319609905542269,
+      "K": 2.52428596667791,
+      "excess": 77.98021632730465,
+      "decision": "agree"
+    },
+    {
+      "a": 2.0017228715808737,
+      "b": 1.2946566091524376,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.27956565516870013,
+      "status": "optimal",
+      "warnings": [],
+      "index": 103,
+      "H": 0.13170443116593278,
+      "K": 0.27956565794559723,
+      "excess": 1.1226746336004356,
+      "decision": "agree"
+    },
+    {
+      "a": 2.0017228715808737,
+      "b": 1.2946566091524376,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.1905722781796317,
+      "status": "optimal",
+      "warnings": [],
+      "index": 103,
+      "H": 0.05417447764396529,
+      "K": 0.19057229881601284,
+      "excess": 2.517750174391581,
+      "decision": "agree"
+    },
+    {
+      "a": 1.1984002110532495,
+      "b": 2.212939404635264,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.3044140524085166,
+      "status": "optimal",
+      "warnings": [],
+      "index": 104,
+      "H": 0.12783344049043538,
+      "K": 0.30441405216124784,
+      "excess": 1.381333485515421,
+      "decision": "agree"
+    },
+    {
+      "a": 1.1984002110532495,
+      "b": 2.212939404635264,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.3044140490705995,
+      "status": "optimal",
+      "warnings": [],
+      "index": 104,
+      "H": 0.051387680094856565,
+      "K": 0.30441405216124784,
+      "excess": 4.923872190935285,
+      "decision": "agree"
+    },
+    {
+      "a": 0.4177781994217049,
+      "b": 2.626029961005847,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.3153474897307766,
+      "status": "optimal",
+      "warnings": [],
+      "index": 105,
+      "H": 0.14109115882268194,
+      "K": 1.3153474856448826,
+      "excess": 8.322678335811643,
+      "decision": "agree"
+    },
+    {
+      "a": 0.4177781994217049,
+      "b": 2.626029961005847,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.3153475004513504,
+      "status": "optimal",
+      "warnings": [],
+      "index": 105,
+      "H": 0.0611531611044662,
+      "K": 1.3153474856448826,
+      "excess": 20.50906799739068,
+      "decision": "agree"
+    },
+    {
+      "a": 2.6536117542827906,
+      "b": 2.89484426777986,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 9.817799031819945,
+      "status": "optimal",
+      "warnings": [],
+      "index": 106,
+      "H": 0.08266572463719254,
+      "K": 9.817799212313759,
+      "excess": 117.7650513548244,
+      "decision": "agree"
+    },
+    {
+      "a": 2.6536117542827906,
+      "b": 2.89484426777986,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 9.81779914106501,
+      "status": "optimal",
+      "warnings": [],
+      "index": 106,
+      "H": 0.02331965760484195,
+      "K": 9.817799212313759,
+      "excess": 420.009575158878,
+      "decision": "agree"
+    },
+    {
+      "a": 0.5798972980031812,
+      "b": 0.523057035543232,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.31192404478122804,
+      "status": "optimal",
+      "warnings": [],
+      "index": 107,
+      "H": 0.31192404520582223,
+      "K": 0.09113289797318386,
+      "excess": -1.361210255623746e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 0.5798972980031812,
+      "b": 0.523057035543232,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.22612069660996442,
+      "status": "optimal",
+      "warnings": [],
+      "index": 107,
+      "H": 0.22612069736045276,
+      "K": 0.09113289797318386,
+      "excess": -3.3189723191995313e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 2.7032611985001993,
+      "b": 1.3231511196885266,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.795627602496379,
+      "status": "optimal",
+      "warnings": [],
+      "index": 108,
+      "H": 0.11046276053792606,
+      "K": 0.79562760294165,
+      "excess": 6.202677161261146,
+      "decision": "agree"
+    },
+    {
+      "a": 2.7032611985001993,
+      "b": 1.3231511196885266,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.5375360197578851,
+      "status": "optimal",
+      "warnings": [],
+      "index": 108,
+      "H": 0.03958072800972551,
+      "K": 0.5375360347518254,
+      "excess": 12.580751208664111,
+      "decision": "agree"
+    },
+    {
+      "a": 0.957010279609112,
+      "b": 1.2702010522563632,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.18333745833587603,
+      "status": "optimal",
+      "warnings": [],
+      "index": 109,
+      "H": 0.18333746056195377,
+      "K": 0.019062851213256727,
+      "excess": -1.2141968874779252e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 0.957010279609112,
+      "b": 1.2702010522563632,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.09601634620569904,
+      "status": "optimal",
+      "warnings": [],
+      "index": 109,
+      "H": 0.0960163490753394,
+      "K": 0.019062851213256727,
+      "excess": -2.988699721040433e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 2.0466108976257846,
+      "b": 0.6521822082918326,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.47535639189041146,
+      "status": "optimal",
+      "warnings": [],
+      "index": 110,
+      "H": 0.1563089526093524,
+      "K": 0.4753563989904979,
+      "excess": 2.0411334984658427,
+      "decision": "agree"
+    },
+    {
+      "a": 2.0466108976257846,
+      "b": 0.6521822082918326,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.4012865423680234,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 110,
+      "H": 0.07309369572779968,
+      "K": 0.40128656756700853,
+      "excess": 4.490029452914944,
+      "decision": "agree"
+    },
+    {
+      "a": 1.5640588959705344,
+      "b": 2.0481420931350662,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.34953384229434636,
+      "status": "optimal",
+      "warnings": [],
+      "index": 111,
+      "H": 0.1215893876113165,
+      "K": 0.3495338422962589,
+      "excess": 1.8747068240173843,
+      "decision": "agree"
+    },
+    {
+      "a": 1.5640588959705344,
+      "b": 2.0481420931350662,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.34953384182646835,
+      "status": "optimal",
+      "warnings": [],
+      "index": 111,
+      "H": 0.04700927472759398,
+      "K": 0.3495338422962589,
+      "excess": 6.435422985185845,
+      "decision": "agree"
+    },
+    {
+      "a": 2.218162074752972,
+      "b": 0.23433518975849937,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.0103824869714266,
+      "status": "optimal",
+      "warnings": [],
+      "index": 112,
+      "H": 0.1693481670618013,
+      "K": 1.0103824936228925,
+      "excess": 4.9663030577868685,
+      "decision": "agree"
+    },
+    {
+      "a": 2.218162074752972,
+      "b": 0.23433518975849937,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.9739662730706203,
+      "status": "optimal",
+      "warnings": [],
+      "index": 112,
+      "H": 0.08389446593289551,
+      "K": 0.9739662946357703,
+      "excess": 10.609422173921038,
+      "decision": "agree"
+    },
+    {
+      "a": 2.4705099899025886,
+      "b": 1.415702878546502,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.5643880438327236,
+      "status": "optimal",
+      "warnings": [],
+      "index": 113,
+      "H": 0.11399355548760534,
+      "K": 0.5643880516700965,
+      "excess": 3.951052201315803,
+      "decision": "agree"
+    },
+    {
+      "a": 2.4705099899025886,
+      "b": 1.415702878546502,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.37368185411761556,
+      "status": "optimal",
+      "warnings": [],
+      "index": 113,
+      "H": 0.04188468308117989,
+      "K": 0.37368186523095664,
+      "excess": 7.921682740044956,
+      "decision": "agree"
+    },
+    {
+      "a": 1.4202373016673497,
+      "b": 1.774610402957639,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.13532357154626182,
+      "status": "optimal",
+      "warnings": [],
+      "index": 114,
+      "H": 0.13532357487268826,
+      "K": 0.10596339122158496,
+      "excess": -2.4581278235125126e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 1.4202373016673497,
+      "b": 1.774610402957639,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.10596339115015808,
+      "status": "optimal",
+      "warnings": [],
+      "index": 114,
+      "H": 0.05682868458247076,
+      "K": 0.10596339122158496,
+      "excess": 0.8646110134114082,
+      "decision": "agree"
+    },
+    {
+      "a": 0.9843794493168418,
+      "b": 2.6828209242545924,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.7191613881405783,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 115,
+      "H": 0.11998463120972576,
+      "K": 0.7191613936427046,
+      "excess": 4.993779210635139,
+      "decision": "agree"
+    },
+    {
+      "a": 0.9843794493168418,
+      "b": 2.6828209242545924,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.7191613915647763,
+      "status": "optimal",
+      "warnings": [],
+      "index": 115,
+      "H": 0.04590786616998922,
+      "K": 0.7191613936427046,
+      "excess": 14.66531950977292,
+      "decision": "agree"
+    },
+    {
+      "a": 0.793979309142744,
+      "b": 1.7196082375935553,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.16591520662542644,
+      "status": "optimal",
+      "warnings": [],
+      "index": 116,
+      "H": 0.16591520645932373,
+      "K": 0.1609004996846186,
+      "excess": 1.0011300677348345e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 0.793979309142744,
+      "b": 1.7196082375935553,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.16090049867609166,
+      "status": "optimal",
+      "warnings": [],
+      "index": 116,
+      "H": 0.08100250351723932,
+      "K": 0.1609004996846186,
+      "excess": 0.9863645157812693,
+      "decision": "agree"
+    },
+    {
+      "a": 0.6705167707317222,
+      "b": 1.9251257156097876,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.30669015047192555,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 117,
+      "H": 0.1615173593869716,
+      "K": 0.3066901488812287,
+      "excess": 0.898806119886727,
+      "decision": "agree"
+    },
+    {
+      "a": 0.6705167707317222,
+      "b": 1.9251257156097876,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.3066901403142275,
+      "status": "optimal",
+      "warnings": [],
+      "index": 117,
+      "H": 0.07734762680392288,
+      "K": 0.3066901488812287,
+      "excess": 2.9650879152593848,
+      "decision": "agree"
+    },
+    {
+      "a": 2.725338596417044,
+      "b": 2.6713826232427533,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 8.315730837032746,
+      "status": "optimal",
+      "warnings": [],
+      "index": 118,
+      "H": 0.08479288427829844,
+      "K": 8.315731164771615,
+      "excess": 97.07109296742064,
+      "decision": "agree"
+    },
+    {
+      "a": 2.725338596417044,
+      "b": 2.6713826232427533,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 8.315730879795055,
+      "status": "optimal",
+      "warnings": [],
+      "index": 118,
+      "H": 0.02443909684515023,
+      "K": 8.315731164771615,
+      "excess": 339.26342841082743,
+      "decision": "agree"
+    },
+    {
+      "a": 0.5771044698005426,
+      "b": 1.9496324967714127,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.36256859877229336,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 119,
+      "H": 0.16519440094138532,
+      "K": 0.3625686175291809,
+      "excess": 1.1947995616445914,
+      "decision": "agree"
+    },
+    {
+      "a": 0.5771044698005426,
+      "b": 1.9496324967714127,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.36256861327253387,
+      "status": "optimal",
+      "warnings": [],
+      "index": 119,
+      "H": 0.08039959478898757,
+      "K": 0.3625686175291809,
+      "excess": 3.5095825945903316,
+      "decision": "agree"
+    },
+    {
+      "a": 2.6991465206695273,
+      "b": 0.7607710637694032,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.1449734876886322,
+      "status": "optimal",
+      "warnings": [],
+      "index": 120,
+      "H": 0.12626525409640402,
+      "K": 1.1449734934713791,
+      "excess": 8.068001295229172,
+      "decision": "agree"
+    },
+    {
+      "a": 2.6991465206695273,
+      "b": 0.7607710637694032,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.9312276377580176,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 120,
+      "H": 0.050274334828527126,
+      "K": 0.9312276790412183,
+      "excess": 17.5229230965302,
+      "decision": "agree"
+    },
+    {
+      "a": 1.3612754078122187,
+      "b": 2.1968345251780943,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.25690640097429956,
+      "status": "optimal",
+      "warnings": [],
+      "index": 121,
+      "H": 0.12321006780404378,
+      "K": 0.25690640360319245,
+      "excess": 1.0851088352851943,
+      "decision": "agree"
+    },
+    {
+      "a": 1.3612754078122187,
+      "b": 2.1968345251780943,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.25690640942866205,
+      "status": "optimal",
+      "warnings": [],
+      "index": 121,
+      "H": 0.04813161224826243,
+      "K": 0.25690640360319245,
+      "excess": 4.337581631455458,
+      "decision": "agree"
+    },
+    {
+      "a": 2.266687268532437,
+      "b": 1.4632979147020853,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.40862280042578586,
+      "status": "optimal",
+      "warnings": [],
+      "index": 122,
+      "H": 0.11820372373448067,
+      "K": 0.40862281374796733,
+      "excess": 2.4569367826657427,
+      "decision": "agree"
+    },
+    {
+      "a": 2.266687268532437,
+      "b": 1.4632979147020853,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.3443971122518327,
+      "status": "optimal",
+      "warnings": [],
+      "index": 122,
+      "H": 0.044697212477888576,
+      "K": 0.34439711272826856,
+      "excess": 6.705113879801873,
+      "decision": "agree"
+    },
+    {
+      "a": 1.9881320145023698,
+      "b": 2.0729728908039435,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.1241064528973783,
+      "status": "optimal",
+      "warnings": [],
+      "index": 123,
+      "H": 0.10962256084448053,
+      "K": 1.1241064489407042,
+      "excess": 9.254334912793425,
+      "decision": "agree"
+    },
+    {
+      "a": 1.9881320145023698,
+      "b": 2.0729728908039435,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.1241063275805419,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 123,
+      "H": 0.03903995615997932,
+      "K": 1.1241064489407042,
+      "excess": 27.79373949535545,
+      "decision": "agree"
+    },
+    {
+      "a": 1.1887438253334335,
+      "b": 2.025806006459258,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.21965475403689844,
+      "status": "optimal",
+      "warnings": [],
+      "index": 124,
+      "H": 0.13460581298991306,
+      "K": 0.21965475420216424,
+      "excess": 0.6318370593204521,
+      "decision": "agree"
+    },
+    {
+      "a": 1.1887438253334335,
+      "b": 2.025806006459258,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.21965473946948713,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 124,
+      "H": 0.0562986023856998,
+      "K": 0.21965475420216424,
+      "excess": 2.9016019965227557,
+      "decision": "agree"
+    },
+    {
+      "a": 1.816782889997326,
+      "b": 2.152680669990174,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.8864031271842304,
+      "status": "optimal",
+      "warnings": [],
+      "index": 125,
+      "H": 0.11187024869745182,
+      "K": 0.8864031355415025,
+      "excess": 6.923492952817766,
+      "decision": "agree"
+    },
+    {
+      "a": 1.816782889997326,
+      "b": 2.152680669990174,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.8864031353048948,
+      "status": "optimal",
+      "warnings": [],
+      "index": 125,
+      "H": 0.04049309564379098,
+      "K": 0.8864031355415025,
+      "excess": 20.890228968967744,
+      "decision": "agree"
+    },
+    {
+      "a": 1.632606076403857,
+      "b": 1.142007034813138,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.1526897945309076,
+      "status": "optimal",
+      "warnings": [],
+      "index": 126,
+      "H": 0.15268979357814189,
+      "K": 0.12186015023639185,
+      "excess": 6.239878391767206e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 1.632606076403857,
+      "b": 1.142007034813138,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.0872217748931515,
+      "status": "optimal",
+      "warnings": [],
+      "index": 126,
+      "H": 0.07018674659566101,
+      "K": 0.08722177744385194,
+      "excess": 0.24271004318846146,
+      "decision": "agree"
+    },
+    {
+      "a": 1.416326218131406,
+      "b": 2.7828917507889157,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.5509567073242351,
+      "status": "optimal",
+      "warnings": [],
+      "index": 127,
+      "H": 0.10640068268952386,
+      "K": 0.5509567066388942,
+      "excess": 4.178131318310441,
+      "decision": "agree"
+    },
+    {
+      "a": 1.416326218131406,
+      "b": 2.7828917507889157,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.5509567036309878,
+      "status": "optimal",
+      "warnings": [],
+      "index": 127,
+      "H": 0.03699337459504773,
+      "K": 0.5509567066388942,
+      "excess": 13.893388604367656,
+      "decision": "agree"
+    },
+    {
+      "a": 0.7251548297228554,
+      "b": 0.6152478813560123,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.271679667953222,
+      "status": "optimal",
+      "warnings": [],
+      "index": 128,
+      "H": 0.27167966934089854,
+      "K": 0.04974001171433533,
+      "excess": -5.107767320211565e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 0.7251548297228554,
+      "b": 0.6152478813560123,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.18256553770610887,
+      "status": "optimal",
+      "warnings": [],
+      "index": 128,
+      "H": 0.18256554374502348,
+      "K": 0.04974001171433533,
+      "excess": -3.3078063288449755e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 0.23402806988594085,
+      "b": 2.586009978652946,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.6518163307689315,
+      "status": "optimal",
+      "warnings": [],
+      "index": 129,
+      "H": 0.15060068369398497,
+      "K": 1.6518163245241693,
+      "excess": 9.968186134701496,
+      "decision": "agree"
+    },
+    {
+      "a": 0.23402806988594085,
+      "b": 2.586009978652946,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.6518163320267805,
+      "status": "optimal",
+      "warnings": [],
+      "index": 129,
+      "H": 0.0685274581012468,
+      "K": 1.6518163245241693,
+      "excess": 23.1044448137312,
+      "decision": "agree"
+    },
+    {
+      "a": 2.9682148413187224,
+      "b": 0.8621076301597421,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.4220130466125536,
+      "status": "optimal",
+      "warnings": [],
+      "index": 130,
+      "H": 0.11546484200500878,
+      "K": 1.422013053819019,
+      "excess": 11.315550100963787,
+      "decision": "agree"
+    },
+    {
+      "a": 2.9682148413187224,
+      "b": 0.8621076301597421,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.1172116293102152,
+      "status": "optimal",
+      "warnings": [],
+      "index": 130,
+      "H": 0.042859564094693985,
+      "K": 1.1172116228658027,
+      "excess": 25.066798692628936,
+      "decision": "agree"
+    },
+    {
+      "a": 0.9450745326509483,
+      "b": 0.7554421743342516,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.2272193583604627,
+      "status": "optimal",
+      "warnings": [],
+      "index": 131,
+      "H": 0.22721936098591178,
+      "K": 0.015808498917305527,
+      "excess": -1.155468909441737e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 0.9450745326509483,
+      "b": 0.7554421743342516,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.13712171869931578,
+      "status": "optimal",
+      "warnings": [],
+      "index": 131,
+      "H": 0.13712172344689097,
+      "K": 0.015808498917305527,
+      "excess": -3.46230711878448e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 1.880538881908792,
+      "b": 1.558303534815353,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.24167838959950666,
+      "status": "optimal",
+      "warnings": [],
+      "index": 132,
+      "H": 0.12694084888418558,
+      "K": 0.24167839647432104,
+      "excess": 0.9038661843202405,
+      "decision": "agree"
+    },
+    {
+      "a": 1.880538881908792,
+      "b": 1.558303534815353,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.2416783960773549,
+      "status": "optimal",
+      "warnings": [],
+      "index": 132,
+      "H": 0.05075286289155423,
+      "K": 0.24167839647432104,
+      "excess": 3.761867258478783,
+      "decision": "agree"
+    },
+    {
+      "a": 2.4976131427043335,
+      "b": 0.7871720669022474,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.8712297206405798,
+      "status": "optimal",
+      "warnings": [],
+      "index": 133,
+      "H": 0.13210789313245436,
+      "K": 0.8712297224560113,
+      "excess": 5.594834721700279,
+      "decision": "agree"
+    },
+    {
+      "a": 2.4976131427043335,
+      "b": 0.7871720669022474,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.7022092276044897,
+      "status": "optimal",
+      "warnings": [],
+      "index": 133,
+      "H": 0.054468057537774235,
+      "K": 0.7022092557467574,
+      "excess": 11.89212906330466,
+      "decision": "agree"
+    },
+    {
+      "a": 2.658220327936466,
+      "b": 1.4990642431115777,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.6877454357065884,
+      "status": "optimal",
+      "warnings": [],
+      "index": 134,
+      "H": 0.10735869633310456,
+      "K": 0.6877454452643739,
+      "excess": 5.406052413050016,
+      "decision": "agree"
+    },
+    {
+      "a": 2.658220327936466,
+      "b": 1.4990642431115777,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.6848530048371486,
+      "status": "optimal",
+      "warnings": [],
+      "index": 134,
+      "H": 0.03759739961651488,
+      "K": 0.6848530260252897,
+      "excess": 17.21543542432448,
+      "decision": "agree"
+    },
+    {
+      "a": 2.4620270733238856,
+      "b": 2.4458257223889848,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 4.468303925415456,
+      "status": "optimal",
+      "warnings": [],
+      "index": 135,
+      "H": 0.09245813798711017,
+      "K": 4.46830411221704,
+      "excess": 47.32785975030553,
+      "decision": "agree"
+    },
+    {
+      "a": 2.4620270733238856,
+      "b": 2.4458257223889848,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 4.468303956250258,
+      "status": "optimal",
+      "warnings": [],
+      "index": 135,
+      "H": 0.028651058330297702,
+      "K": 4.46830411221704,
+      "excess": 154.95598266347983,
+      "decision": "agree"
+    },
+    {
+      "a": 2.7501006385256703,
+      "b": 1.596677660960439,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.090449584428192,
+      "status": "optimal",
+      "warnings": [],
+      "index": 136,
+      "H": 0.10316131027759484,
+      "K": 1.0904496154546106,
+      "excess": 9.570334764980414,
+      "decision": "agree"
+    },
+    {
+      "a": 2.7501006385256703,
+      "b": 1.596677660960439,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.0904495991752867,
+      "status": "optimal",
+      "warnings": [],
+      "index": 136,
+      "H": 0.03497966504622646,
+      "K": 1.0904496154546106,
+      "excess": 30.173814778793098,
+      "decision": "agree"
+    },
+    {
+      "a": 1.906891374659852,
+      "b": 1.7708860924016991,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.4887547184553043,
+      "status": "optimal",
+      "warnings": [],
+      "index": 137,
+      "H": 0.11968085996492199,
+      "K": 0.4887547194545578,
+      "excess": 3.083816899365166,
+      "decision": "agree"
+    },
+    {
+      "a": 1.906891374659852,
+      "b": 1.7708860924016991,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.48875471846756674,
+      "status": "optimal",
+      "warnings": [],
+      "index": 137,
+      "H": 0.04570049297886623,
+      "K": 0.4887547194545578,
+      "excess": 9.69473624045121,
+      "decision": "agree"
+    },
+    {
+      "a": 0.7328474962541688,
+      "b": 1.60426076051495,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.176235784239916,
+      "status": "optimal",
+      "warnings": [],
+      "index": 138,
+      "H": 0.17623578473152693,
+      "K": 0.12159846692823548,
+      "excess": -2.7895068477334917e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 0.7328474962541688,
+      "b": 1.60426076051495,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.12159845687928625,
+      "status": "optimal",
+      "warnings": [],
+      "index": 138,
+      "H": 0.08979649988848118,
+      "K": 0.12159846692823548,
+      "excess": 0.3541558638733149,
+      "decision": "agree"
+    },
+    {
+      "a": 2.7945337810969435,
+      "b": 2.7449156521869744,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 9.805102186487465,
+      "status": "optimal",
+      "warnings": [],
+      "index": 139,
+      "H": 0.08278900345525829,
+      "K": 9.805102835987213,
+      "excess": 117.43483768694526,
+      "decision": "agree"
+    },
+    {
+      "a": 2.7945337810969435,
+      "b": 2.7449156521869744,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 9.80510251099378,
+      "status": "optimal",
+      "warnings": [],
+      "index": 139,
+      "H": 0.02338393677790422,
+      "K": 9.805102835987213,
+      "excess": 418.3093149421592,
+      "decision": "agree"
+    },
+    {
+      "a": 0.26021268176065687,
+      "b": 2.057396446508876,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.704024870241076,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 140,
+      "H": 0.17745541600622255,
+      "K": 0.7040248711616413,
+      "excess": 2.967333801840058,
+      "decision": "agree"
+    },
+    {
+      "a": 0.26021268176065687,
+      "b": 2.057396446508876,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.704024857317803,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 140,
+      "H": 0.09085515327733351,
+      "K": 0.7040248711616413,
+      "excess": 6.748870943718309,
+      "decision": "agree"
+    },
+    {
+      "a": 1.1149605744660744,
+      "b": 0.5806284330819146,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.22772931902730306,
+      "status": "optimal",
+      "warnings": [],
+      "index": 141,
+      "H": 0.22772932378559993,
+      "K": 0.039318180545695566,
+      "excess": -2.0894528551806957e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 1.1149605744660744,
+      "b": 0.5806284330819146,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.13762351076235613,
+      "status": "optimal",
+      "warnings": [],
+      "index": 141,
+      "H": 0.13762351525777985,
+      "K": 0.039318180545695566,
+      "excess": -3.266464831952476e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 0.5904315639834833,
+      "b": 2.425892043766972,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.8037913382820167,
+      "status": "optimal",
+      "warnings": [],
+      "index": 142,
+      "H": 0.14219396613495186,
+      "K": 0.8037913329674841,
+      "excess": 4.652780917012775,
+      "decision": "agree"
+    },
+    {
+      "a": 0.5904315639834833,
+      "b": 2.425892043766972,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.8037913467350999,
+      "status": "optimal",
+      "warnings": [],
+      "index": 142,
+      "H": 0.061992992933573104,
+      "K": 0.8037913329674841,
+      "excess": 11.965841923398996,
+      "decision": "agree"
+    },
+    {
+      "a": 2.8856647189103217,
+      "b": 1.6566739457006205,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.533304835084803,
+      "status": "optimal",
+      "warnings": [],
+      "index": 143,
+      "H": 0.09916033675191055,
+      "K": 1.5333048939295157,
+      "excess": 14.462884509166015,
+      "decision": "agree"
+    },
+    {
+      "a": 2.8856647189103217,
+      "b": 1.6566739457006205,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.5333046362562235,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 143,
+      "H": 0.03255471370201817,
+      "K": 1.5333048939295157,
+      "excess": 46.099312569324454,
+      "decision": "agree"
+    },
+    {
+      "a": 1.273857101324764,
+      "b": 1.6276835035925743,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.14699221783354363,
+      "status": "optimal",
+      "warnings": [],
+      "index": 144,
+      "H": 0.14699221854861574,
+      "K": 0.07620002138086364,
+      "excess": -4.864693647910201e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 1.273857101324764,
+      "b": 1.6276835035925743,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.07620001642164567,
+      "status": "optimal",
+      "warnings": [],
+      "index": 144,
+      "H": 0.06569430730365208,
+      "K": 0.07620002138086364,
+      "excess": 0.1599181047671927,
+      "decision": "agree"
+    },
+    {
+      "a": 2.522019374719079,
+      "b": 2.2908816897297912,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 3.860230478297748,
+      "status": "optimal",
+      "warnings": [],
+      "index": 145,
+      "H": 0.09411054223195235,
+      "K": 3.8602305470368914,
+      "excess": 40.018045234332156,
+      "decision": "agree"
+    },
+    {
+      "a": 2.522019374719079,
+      "b": 2.2908816897297912,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 3.860230254523386,
+      "status": "optimal",
+      "warnings": [],
+      "index": 145,
+      "H": 0.029594713317664348,
+      "K": 3.8602305470368914,
+      "excess": 129.43648076899296,
+      "decision": "agree"
+    },
+    {
+      "a": 0.37953403554640797,
+      "b": 0.795084510237644,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.29857545574688305,
+      "status": "optimal",
+      "warnings": [],
+      "index": 146,
+      "H": 0.2985754584282962,
+      "K": 0.14863046002097724,
+      "excess": -8.980688415149984e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 0.37953403554640797,
+      "b": 0.795084510237644,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.21146271476636727,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 146,
+      "H": 0.21146272528360488,
+      "K": 0.11947199831566767,
+      "excess": -4.9735657148275436e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 2.6295734867829075,
+      "b": 1.5806238401279635,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.8952361836838174,
+      "status": "optimal",
+      "warnings": [],
+      "index": 147,
+      "H": 0.10615266522770486,
+      "K": 0.8952361846751622,
+      "excess": 7.433478158682812,
+      "decision": "agree"
+    },
+    {
+      "a": 2.6295734867829075,
+      "b": 1.5806238401279635,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.8952361583264249,
+      "status": "optimal",
+      "warnings": [],
+      "index": 147,
+      "H": 0.03683762788264297,
+      "K": 0.8952361846751622,
+      "excess": 23.30222057670112,
+      "decision": "agree"
+    },
+    {
+      "a": 2.041637934718086,
+      "b": 2.3770628320207505,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 2.057505762569853,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 148,
+      "H": 0.1016528599139619,
+      "K": 2.0575058969469873,
+      "excess": 19.240510343843823,
+      "decision": "agree"
+    },
+    {
+      "a": 2.041637934718086,
+      "b": 2.3770628320207505,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 2.0575058285737144,
+      "status": "optimal",
+      "warnings": [],
+      "index": 148,
+      "H": 0.034057256651825824,
+      "K": 2.0575058969469873,
+      "excess": 59.41314042431573,
+      "decision": "agree"
+    },
+    {
+      "a": 1.9824731650484393,
+      "b": 2.254905844467412,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.5200702836196078,
+      "status": "optimal",
+      "warnings": [],
+      "index": 149,
+      "H": 0.10554359256366504,
+      "K": 1.5200703152209505,
+      "excess": 13.402298109216673,
+      "decision": "agree"
+    },
+    {
+      "a": 1.9824731650484393,
+      "b": 2.254905844467412,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.520070194186847,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 149,
+      "H": 0.03645624996778465,
+      "K": 1.5200703152209505,
+      "excess": 40.695736548056644,
+      "decision": "agree"
+    },
+    {
+      "a": 1.727798216015281,
+      "b": 0.8421172856239616,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.19733380283487423,
+      "status": "optimal",
+      "warnings": [],
+      "index": 150,
+      "H": 0.16287093235400618,
+      "K": 0.19733381311334802,
+      "excess": 0.21159620064040463,
+      "decision": "agree"
+    },
+    {
+      "a": 1.727798216015281,
+      "b": 0.8421172856239616,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.1560944249514548,
+      "status": "optimal",
+      "warnings": [],
+      "index": 150,
+      "H": 0.07846647205532802,
+      "K": 0.15609443417832544,
+      "excess": 0.9893136630558594,
+      "decision": "agree"
+    },
+    {
+      "a": 0.7238640446194676,
+      "b": 2.9819081845491193,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.3217856731256543,
+      "status": "optimal",
+      "warnings": [],
+      "index": 151,
+      "H": 0.11888423165960224,
+      "K": 1.3217856703330875,
+      "excess": 10.118258953889569,
+      "decision": "agree"
+    },
+    {
+      "a": 0.7238640446194676,
+      "b": 2.9819081845491193,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.3217857049738546,
+      "status": "optimal",
+      "warnings": [],
+      "index": 151,
+      "H": 0.04515836350424539,
+      "K": 1.3217856703330875,
+      "excess": 28.270008972968917,
+      "decision": "agree"
+    },
+    {
+      "a": 0.2294202019430468,
+      "b": 2.1345540421811022,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.8516275383782156,
+      "status": "optimal",
+      "warnings": [],
+      "index": 152,
+      "H": 0.1745825756030527,
+      "K": 0.85162751497679,
+      "excess": 3.8780786710041193,
+      "decision": "agree"
+    },
+    {
+      "a": 0.2294202019430468,
+      "b": 2.1345540421811022,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.8516275152783602,
+      "status": "optimal",
+      "warnings": [],
+      "index": 152,
+      "H": 0.08836792880278473,
+      "K": 0.85162751497679,
+      "excess": 8.637291795974775,
+      "decision": "agree"
+    },
+    {
+      "a": 2.665831831107314,
+      "b": 0.847942978200928,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.0293446118910639,
+      "status": "optimal",
+      "warnings": [],
+      "index": 153,
+      "H": 0.1245710145074564,
+      "K": 1.0293446141297744,
+      "excess": 7.263114946611042,
+      "decision": "agree"
+    },
+    {
+      "a": 2.665831831107314,
+      "b": 0.847942978200928,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.8126156432942072,
+      "status": "optimal",
+      "warnings": [],
+      "index": 153,
+      "H": 0.049081770798117194,
+      "K": 0.8126156473488735,
+      "excess": 15.556363596510248,
+      "decision": "agree"
+    },
+    {
+      "a": 0.3359125203981319,
+      "b": 1.3178910945644111,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.23214744177511584,
+      "status": "optimal",
+      "warnings": [],
+      "index": 154,
+      "H": 0.23214744210033075,
+      "K": 0.12129774492064209,
+      "excess": -1.4008980642188362e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 0.3359125203981319,
+      "b": 1.3178910945644111,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.14199152546969418,
+      "status": "optimal",
+      "warnings": [],
+      "index": 154,
+      "H": 0.14199152949474952,
+      "K": 0.08208513765815327,
+      "excess": -2.8347151070917675e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 1.1238843871287774,
+      "b": 1.4924501268156922,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.16044490641386386,
+      "status": "optimal",
+      "warnings": [],
+      "index": 155,
+      "H": 0.16044490659224192,
+      "K": 0.053760433555806876,
+      "excess": -1.1117714526776012e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 1.1238843871287774,
+      "b": 1.4924501268156922,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.07646501768618194,
+      "status": "optimal",
+      "warnings": [],
+      "index": 155,
+      "H": 0.07646502017950257,
+      "K": 0.053760433555806876,
+      "excess": -3.260733638654756e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 1.396764336397301,
+      "b": 2.837668373549122,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.5878731340999102,
+      "status": "optimal",
+      "warnings": [],
+      "index": 156,
+      "H": 0.10560927372556493,
+      "K": 0.5878731359369316,
+      "excess": 4.56649159076267,
+      "decision": "agree"
+    },
+    {
+      "a": 1.396764336397301,
+      "b": 2.837668373549122,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.5878731462555712,
+      "status": "optimal",
+      "warnings": [],
+      "index": 156,
+      "H": 0.03649730169915793,
+      "K": 0.5878731359369316,
+      "excess": 15.107304345436987,
+      "decision": "agree"
+    },
+    {
+      "a": 0.5341128003619204,
+      "b": 2.843268801635105,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.4436527995869184,
+      "status": "optimal",
+      "warnings": [],
+      "index": 157,
+      "H": 0.12895300265067478,
+      "K": 1.4436528005823843,
+      "excess": 10.195185609579632,
+      "decision": "agree"
+    },
+    {
+      "a": 0.5341128003619204,
+      "b": 2.843268801635105,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.4436528025345816,
+      "status": "optimal",
+      "warnings": [],
+      "index": 157,
+      "H": 0.05218806366131028,
+      "K": 1.4436528005823843,
+      "excess": 26.662509417931066,
+      "decision": "agree"
+    },
+    {
+      "a": 0.3280877331830868,
+      "b": 2.8270674170440975,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.8925860082711918,
+      "status": "optimal",
+      "warnings": [],
+      "index": 158,
+      "H": 0.1367930989109786,
+      "K": 1.892585962866307,
+      "excess": 12.83539099076071,
+      "decision": "agree"
+    },
+    {
+      "a": 0.3280877331830868,
+      "b": 2.8270674170440975,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.8925858725148468,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 158,
+      "H": 0.057919594240989594,
+      "K": 1.892585962866307,
+      "excess": 31.676089971215077,
+      "decision": "agree"
+    },
+    {
+      "a": 1.132401938138337,
+      "b": 2.235842044395376,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.33588282045186707,
+      "status": "optimal",
+      "warnings": [],
+      "index": 159,
+      "H": 0.12925761721795487,
+      "K": 0.3358828234457765,
+      "excess": 1.598553398098773,
+      "decision": "agree"
+    },
+    {
+      "a": 1.132401938138337,
+      "b": 2.235842044395376,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.33588282007076914,
+      "status": "optimal",
+      "warnings": [],
+      "index": 159,
+      "H": 0.052406629033712675,
+      "K": 0.3358828234457765,
+      "excess": 5.409166669634465,
+      "decision": "agree"
+    },
+    {
+      "a": 0.20866163553468167,
+      "b": 1.452372450363724,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.2313707141704016,
+      "status": "optimal",
+      "warnings": [],
+      "index": 160,
+      "H": 0.2313707142625357,
+      "K": 0.16037319287054624,
+      "excess": -3.982099094912428e-10,
+      "decision": "agree"
+    },
+    {
+      "a": 0.20866163553468167,
+      "b": 1.452372450363724,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.1412209449449549,
+      "status": "optimal",
+      "warnings": [],
+      "index": 160,
+      "H": 0.14122094874781774,
+      "K": 0.14008215757561146,
+      "excess": -2.692846112761771e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 2.0977359892449305,
+      "b": 1.9593099646501395,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.1089543219259708,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 161,
+      "H": 0.10972020143282342,
+      "K": 1.1089544725885654,
+      "excess": 9.10711161157439,
+      "decision": "agree"
+    },
+    {
+      "a": 2.0977359892449305,
+      "b": 1.9593099646501395,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.1089543697208109,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 161,
+      "H": 0.039102650815996044,
+      "K": 1.1089544725885654,
+      "excess": 27.360081646105733,
+      "decision": "agree"
+    },
+    {
+      "a": 2.457833075343109,
+      "b": 0.6295856822841067,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.9407330940162554,
+      "status": "optimal",
+      "warnings": [],
+      "index": 162,
+      "H": 0.13937597860214934,
+      "K": 0.9407330974959233,
+      "excess": 5.749607094789203,
+      "decision": "agree"
+    },
+    {
+      "a": 2.457833075343109,
+      "b": 0.6295856822841067,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.8003154098861694,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 162,
+      "H": 0.05985517883783884,
+      "K": 0.800315444634473,
+      "excess": 12.370863230638808,
+      "decision": "agree"
+    },
+    {
+      "a": 1.3233613868455134,
+      "b": 1.9183332528369867,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.15623095471501897,
+      "status": "optimal",
+      "warnings": [],
+      "index": 163,
+      "H": 0.13362929050843853,
+      "K": 0.15623095452048708,
+      "excess": 0.1691370516193318,
+      "decision": "agree"
+    },
+    {
+      "a": 1.3233613868455134,
+      "b": 1.9183332528369867,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.15623095050009292,
+      "status": "optimal",
+      "warnings": [],
+      "index": 163,
+      "H": 0.05558034001392061,
+      "K": 0.15623095452048708,
+      "excess": 1.8109031082027105,
+      "decision": "agree"
+    },
+    {
+      "a": 0.2804419201044171,
+      "b": 2.539845549327078,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.4462206569146108,
+      "status": "optimal",
+      "warnings": [],
+      "index": 164,
+      "H": 0.15058937052989896,
+      "K": 1.4462206430435065,
+      "excess": 8.603736650373135,
+      "decision": "agree"
+    },
+    {
+      "a": 0.2804419201044171,
+      "b": 2.539845549327078,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.4462205923057458,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 164,
+      "H": 0.06851851028151174,
+      "K": 1.4462206430435065,
+      "excess": 20.10700577645188,
+      "decision": "agree"
+    },
+    {
+      "a": 1.365465587267599,
+      "b": 0.8890202321848012,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.18152207997008898,
+      "status": "optimal",
+      "warnings": [],
+      "index": 165,
+      "H": 0.18152208171447456,
+      "K": 0.048078887687174054,
+      "excess": -9.60977064590196e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 1.365465587267599,
+      "b": 0.8890202321848012,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.09441374277339254,
+      "status": "optimal",
+      "warnings": [],
+      "index": 165,
+      "H": 0.09441374679380536,
+      "K": 0.03742999422355577,
+      "excess": -4.258291785852464e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 0.8228949330210609,
+      "b": 2.0225742202729036,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.31467801676470847,
+      "status": "optimal",
+      "warnings": [],
+      "index": 166,
+      "H": 0.1494558691440026,
+      "K": 0.31467801638778753,
+      "excess": 1.1054911966121068,
+      "decision": "agree"
+    },
+    {
+      "a": 0.8228949330210609,
+      "b": 2.0225742202729036,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.31467800892233255,
+      "status": "optimal",
+      "warnings": [],
+      "index": 166,
+      "H": 0.06762407475190599,
+      "K": 0.31467801638778753,
+      "excess": 3.6533429119259537,
+      "decision": "agree"
+    },
+    {
+      "a": 0.3339473235581206,
+      "b": 0.8844717347849927,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.29096511495792154,
+      "status": "optimal",
+      "warnings": [],
+      "index": 167,
+      "H": 0.2909651156232498,
+      "K": 0.16021496020801232,
+      "excess": -2.2866254445474965e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 0.3339473235581206,
+      "b": 0.8844717347849927,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.2031949010079462,
+      "status": "optimal",
+      "warnings": [],
+      "index": 167,
+      "H": 0.2031949100359939,
+      "K": 0.12492170408172501,
+      "excess": -4.443048151614448e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 1.0509683625436717,
+      "b": 0.9237770601943897,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.20204098233492304,
+      "status": "optimal",
+      "warnings": [],
+      "index": 168,
+      "H": 0.20204098385473498,
+      "K": 0.0013811901337270427,
+      "excess": -7.522295342177188e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 1.0509683625436717,
+      "b": 0.9237770601943897,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.11300570765898,
+      "status": "optimal",
+      "warnings": [],
+      "index": 168,
+      "H": 0.11300571048350586,
+      "K": 0.0013811901337270427,
+      "excess": -2.4994540881451144e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 2.245697816332556,
+      "b": 1.8588249556672922,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.1445497373136428,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 169,
+      "H": 0.10858888635332749,
+      "K": 1.1445498626115909,
+      "excess": 9.540210658294226,
+      "decision": "agree"
+    },
+    {
+      "a": 2.245697816332556,
+      "b": 1.8588249556672922,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.1445497898096222,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 169,
+      "H": 0.038378651306177715,
+      "K": 1.1445498626115909,
+      "excess": 28.822564130214417,
+      "decision": "agree"
+    },
+    {
+      "a": 2.731098127371082,
+      "b": 2.162736645913238,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 4.051408874807706,
+      "status": "optimal",
+      "warnings": [],
+      "index": 170,
+      "H": 0.092698427188853,
+      "K": 4.051409049088052,
+      "excess": 42.70526013946101,
+      "decision": "agree"
+    },
+    {
+      "a": 2.731098127371082,
+      "b": 2.162736645913238,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 4.051408999873251,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 170,
+      "H": 0.0287875089835064,
+      "K": 4.051409049088052,
+      "excess": 139.73496259070131,
+      "decision": "agree"
+    },
+    {
+      "a": 1.0244759823933314,
+      "b": 1.1078574688310234,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.18994553877524756,
+      "status": "optimal",
+      "warnings": [],
+      "index": 171,
+      "H": 0.18994554043578304,
+      "K": 0.002838410408215896,
+      "excess": -8.742166213160374e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 1.0244759823933314,
+      "b": 1.1078574688310234,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.10192107864532993,
+      "status": "optimal",
+      "warnings": [],
+      "index": 171,
+      "H": 0.10192108141964541,
+      "K": 0.002838410408215896,
+      "excess": -2.7220232068358996e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 0.5450855885276025,
+      "b": 0.8791218854880748,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.2598472361006485,
+      "status": "optimal",
+      "warnings": [],
+      "index": 172,
+      "H": 0.2598472393190207,
+      "K": 0.07502858302188375,
+      "excess": -1.2385631631417482e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 0.5450855885276025,
+      "b": 0.8791218854880748,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.17016115100182183,
+      "status": "optimal",
+      "warnings": [],
+      "index": 172,
+      "H": 0.17016115638070636,
+      "K": 0.058606999752305745,
+      "excess": -3.161053119260515e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 1.8929361392115944,
+      "b": 2.24678978833993,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.2394449939124372,
+      "status": "optimal",
+      "warnings": [],
+      "index": 173,
+      "H": 0.10776498608051618,
+      "K": 1.2394450393887626,
+      "excess": 10.501370148058951,
+      "decision": "agree"
+    },
+    {
+      "a": 1.8929361392115944,
+      "b": 2.24678978833993,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.2394449531608553,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 173,
+      "H": 0.03785472344419334,
+      "K": 1.2394450393887626,
+      "excess": 31.74214788514002,
+      "decision": "agree"
+    },
+    {
+      "a": 1.0285129803161588,
+      "b": 1.1638442166635874,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.1857108691175039,
+      "status": "optimal",
+      "warnings": [],
+      "index": 174,
+      "H": 0.18571087096500197,
+      "K": 0.006523890312975256,
+      "excess": -9.948249446445345e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 1.0285129803161588,
+      "b": 1.1638442166635874,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.09812440090538073,
+      "status": "optimal",
+      "warnings": [],
+      "index": 174,
+      "H": 0.09812440620763684,
+      "K": 0.006523890312975256,
+      "excess": -5.4036057961504014e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 2.4481006757582615,
+      "b": 2.8837421050626264,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 7.4411557016962195,
+      "status": "optimal",
+      "warnings": [],
+      "index": 175,
+      "H": 0.0857361933082874,
+      "K": 7.441155885690731,
+      "excess": 85.79130031980257,
+      "decision": "agree"
+    },
+    {
+      "a": 2.4481006757582615,
+      "b": 2.8837421050626264,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 7.441155455797568,
+      "status": "optimal",
+      "warnings": [],
+      "index": 175,
+      "H": 0.0249424869892934,
+      "K": 7.441155885690731,
+      "excess": 297.33253833074843,
+      "decision": "agree"
+    },
+    {
+      "a": 0.43720299048977307,
+      "b": 0.3995525986344488,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.3740399513838983,
+      "status": "optimal",
+      "warnings": [],
+      "index": 176,
+      "H": 0.37403995469925505,
+      "K": 0.1760544488418338,
+      "excess": -8.863643374823482e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 0.43720299048977307,
+      "b": 0.3995525986344488,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.29641300112683194,
+      "status": "optimal",
+      "warnings": [],
+      "index": 176,
+      "H": 0.29641300888085975,
+      "K": 0.17454753292395,
+      "excess": -2.6159539534553744e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 2.3257838593936553,
+      "b": 1.5879174147314568,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.6075444943589835,
+      "status": "optimal",
+      "warnings": [],
+      "index": 177,
+      "H": 0.11328360687462033,
+      "K": 0.6075445147485569,
+      "excess": 4.363039817679884,
+      "decision": "agree"
+    },
+    {
+      "a": 2.3257838593936553,
+      "b": 1.5879174147314568,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.6075444939709423,
+      "status": "optimal",
+      "warnings": [],
+      "index": 177,
+      "H": 0.04141736825950571,
+      "K": 0.6075445147485569,
+      "excess": 13.668833861299351,
+      "decision": "agree"
+    },
+    {
+      "a": 1.390033641501369,
+      "b": 1.9739838583953164,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.1660716396504217,
+      "status": "optimal",
+      "warnings": [],
+      "index": 178,
+      "H": 0.12939899987858977,
+      "K": 0.16607164630293364,
+      "excess": 0.2834074436915317,
+      "decision": "agree"
+    },
+    {
+      "a": 1.390033641501369,
+      "b": 1.9739838583953164,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.16607163897536012,
+      "status": "optimal",
+      "warnings": [],
+      "index": 178,
+      "H": 0.052508188188892156,
+      "K": 0.16607164630293364,
+      "excess": 2.1627760298629335,
+      "decision": "agree"
+    },
+    {
+      "a": 2.3290977900061347,
+      "b": 0.3955753067250086,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.9862380663709488,
+      "status": "optimal",
+      "warnings": [],
+      "index": 179,
+      "H": 0.15505447684196294,
+      "K": 0.9862380763148962,
+      "excess": 5.360590719197085,
+      "decision": "agree"
+    },
+    {
+      "a": 2.3290977900061347,
+      "b": 0.3955753067250086,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.9070000480706917,
+      "status": "optimal",
+      "warnings": [],
+      "index": 179,
+      "H": 0.07208147680853187,
+      "K": 0.9070000663757678,
+      "excess": 11.5829837043979,
+      "decision": "agree"
+    },
+    {
+      "a": 2.893069081469991,
+      "b": 2.8825876289195276,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 12.70115743344124,
+      "status": "optimal",
+      "warnings": [],
+      "index": 180,
+      "H": 0.0796729367258468,
+      "K": 12.701158211051538,
+      "excess": 158.41620775377848,
+      "decision": "agree"
+    },
+    {
+      "a": 2.893069081469991,
+      "b": 2.8825876289195276,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 12.70115738343846,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 180,
+      "H": 0.02178197280184846,
+      "K": 12.701158211051538,
+      "excess": 582.1040879070704,
+      "decision": "agree"
+    },
+    {
+      "a": 1.3666285323533536,
+      "b": 1.514777781647586,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.1478674707728449,
+      "status": "optimal",
+      "warnings": [],
+      "index": 181,
+      "H": 0.14786747097789357,
+      "K": 0.04731288118403607,
+      "excess": -1.3867057502281455e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 1.3666285323533536,
+      "b": 1.514777781647586,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.06637763181530229,
+      "status": "optimal",
+      "warnings": [],
+      "index": 181,
+      "H": 0.06637763642522579,
+      "K": 0.04731288118403607,
+      "excess": -6.944994945801142e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 0.9624403984967786,
+      "b": 1.8449570420418673,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.18538572479755677,
+      "status": "optimal",
+      "warnings": [],
+      "index": 182,
+      "H": 0.15117626743962453,
+      "K": 0.18538573296855004,
+      "excess": 0.22628854341568205,
+      "decision": "agree"
+    },
+    {
+      "a": 0.9624403984967786,
+      "b": 1.8449570420418673,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.18538572439419695,
+      "status": "optimal",
+      "warnings": [],
+      "index": 182,
+      "H": 0.06898323751165962,
+      "K": 0.18538573296855004,
+      "excess": 1.687402491987461,
+      "decision": "agree"
+    },
+    {
+      "a": 0.774414360816598,
+      "b": 1.696900488626364,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.16827567105697078,
+      "status": "optimal",
+      "warnings": [],
+      "index": 183,
+      "H": 0.16827567098577115,
+      "K": 0.1542522297878638,
+      "excess": 4.2311310011200476e-10,
+      "decision": "agree"
+    },
+    {
+      "a": 0.774414360816598,
+      "b": 1.696900488626364,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.15425222596443974,
+      "status": "optimal",
+      "warnings": [],
+      "index": 183,
+      "H": 0.08298736740824932,
+      "K": 0.1542522297878638,
+      "excess": 0.8587434543574446,
+      "decision": "agree"
+    },
+    {
+      "a": 2.732135902910648,
+      "b": 1.6173107738850887,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.143330067457277,
+      "status": "optimal",
+      "warnings": [],
+      "index": 184,
+      "H": 0.10310454642020606,
+      "K": 1.1433301095867512,
+      "excess": 10.089036392222674,
+      "decision": "agree"
+    },
+    {
+      "a": 2.732135902910648,
+      "b": 1.6173107738850887,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.1433300639225827,
+      "status": "optimal",
+      "warnings": [],
+      "index": 184,
+      "H": 0.03494477707714353,
+      "K": 1.1433301095867512,
+      "excess": 31.71819595239041,
+      "decision": "agree"
+    },
+    {
+      "a": 2.515848642796184,
+      "b": 0.7017398416859119,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.9560293413835526,
+      "status": "optimal",
+      "warnings": [],
+      "index": 185,
+      "H": 0.1344957899689793,
+      "K": 0.9560293451881691,
+      "excess": 6.108247340708995,
+      "decision": "agree"
+    },
+    {
+      "a": 2.515848642796184,
+      "b": 0.7017398416859119,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.7934605636635438,
+      "status": "optimal",
+      "warnings": [],
+      "index": 185,
+      "H": 0.05621750852177431,
+      "K": 0.7934605607059432,
+      "excess": 13.114118261861758,
+      "decision": "agree"
+    },
+    {
+      "a": 2.673849323826768,
+      "b": 0.5449365578802565,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.3406419428690712,
+      "status": "optimal",
+      "warnings": [],
+      "index": 186,
+      "H": 0.1344524841990866,
+      "K": 1.3406419450760547,
+      "excess": 8.971120659131556,
+      "decision": "agree"
+    },
+    {
+      "a": 2.673849323826768,
+      "b": 0.5449365578802565,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.1738467769712333,
+      "status": "optimal",
+      "warnings": [],
+      "index": 186,
+      "H": 0.0561856011731744,
+      "K": 1.17384680535777,
+      "excess": 19.892306079509957,
+      "decision": "agree"
+    },
+    {
+      "a": 0.7960124175689274,
+      "b": 2.216668115460539,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.4589079519628612,
+      "status": "optimal",
+      "warnings": [],
+      "index": 187,
+      "H": 0.1423414384822469,
+      "K": 0.4589079524716008,
+      "excess": 2.223994058624728,
+      "decision": "agree"
+    },
+    {
+      "a": 0.7960124175689274,
+      "b": 2.216668115460539,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.45890795901086034,
+      "status": "optimal",
+      "warnings": [],
+      "index": 187,
+      "H": 0.06210560973667665,
+      "K": 0.4589079524716008,
+      "excess": 6.389154714954048,
+      "decision": "agree"
+    },
+    {
+      "a": 1.045567049968992,
+      "b": 0.5329551726084365,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.24055552237347616,
+      "status": "optimal",
+      "warnings": [],
+      "index": 188,
+      "H": 0.24055552284641218,
+      "K": 0.052130236379474205,
+      "excess": -1.966016016652361e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 1.045567049968992,
+      "b": 0.5329551726084365,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.15040359941124135,
+      "status": "optimal",
+      "warnings": [],
+      "index": 188,
+      "H": 0.15040360388245172,
+      "K": 0.052130236379474205,
+      "excess": -2.972807999768179e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 0.44302936806291326,
+      "b": 2.4212358851346494,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.9700229013653203,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 189,
+      "H": 0.14862086142725384,
+      "K": 0.9700229054612494,
+      "excess": 5.526828683738468,
+      "decision": "agree"
+    },
+    {
+      "a": 0.44302936806291326,
+      "b": 2.4212358851346494,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.9700228903610053,
+      "status": "optimal",
+      "warnings": [],
+      "index": 189,
+      "H": 0.06696781671019832,
+      "K": 0.9700229054612494,
+      "excess": 13.484911380025379,
+      "decision": "agree"
+    },
+    {
+      "a": 0.25534419410209774,
+      "b": 0.3577611236158553,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.44919379302953943,
+      "status": "optimal",
+      "warnings": [],
+      "index": 190,
+      "H": 0.449193793292697,
+      "K": 0.3232323393953386,
+      "excess": -5.858441509687395e-10,
+      "decision": "agree"
+    },
+    {
+      "a": 0.25534419410209774,
+      "b": 0.3577611236158553,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.38430369094874184,
+      "status": "optimal",
+      "warnings": [],
+      "index": 190,
+      "H": 0.38430368977927976,
+      "K": 0.3007907114420723,
+      "excess": 3.0430675757031622e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 2.8474589840130067,
+      "b": 2.3900205087817765,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 6.594653741586253,
+      "status": "optimal",
+      "warnings": [],
+      "index": 191,
+      "H": 0.08714628098068286,
+      "K": 6.594654183850582,
+      "excess": 74.67338120886703,
+      "decision": "agree"
+    },
+    {
+      "a": 2.8474589840130067,
+      "b": 2.3900205087817765,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 6.594654098701696,
+      "status": "optimal",
+      "warnings": [],
+      "index": 191,
+      "H": 0.025702877029127054,
+      "K": 6.594654183850582,
+      "excess": 255.57260435197554,
+      "decision": "agree"
+    },
+    {
+      "a": 1.2372177570601766,
+      "b": 0.7386505457107365,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.20194935073889334,
+      "status": "optimal",
+      "warnings": [],
+      "index": 192,
+      "H": 0.20194935224963942,
+      "K": 0.022715149345198075,
+      "excess": -7.480816632821075e-09,
+      "decision": "agree"
+    },
+    {
+      "a": 1.2372177570601766,
+      "b": 0.7386505457107365,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.11292044062624146,
+      "status": "optimal",
+      "warnings": [],
+      "index": 192,
+      "H": 0.11292044601409179,
+      "K": 0.01861528922006702,
+      "excess": -4.7713682671535196e-08,
+      "decision": "agree"
+    },
+    {
+      "a": 2.6281007444931945,
+      "b": 2.4054070548704733,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 5.235603676691094,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 193,
+      "H": 0.09035859677608082,
+      "K": 5.235604211090882,
+      "excess": 56.94250755869452,
+      "decision": "agree"
+    },
+    {
+      "a": 2.6281007444931945,
+      "b": 2.4054070548704733,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 5.235604033849721,
+      "status": "optimal",
+      "warnings": [],
+      "index": 193,
+      "H": 0.027470100168454952,
+      "K": 5.235604211090882,
+      "excess": 189.59282644560506,
+      "decision": "agree"
+    },
+    {
+      "a": 2.0718551058499384,
+      "b": 1.6850752349425873,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.5391985225490806,
+      "status": "optimal",
+      "warnings": [],
+      "index": 194,
+      "H": 0.11745552780337803,
+      "K": 0.5391985291009781,
+      "excess": 3.590661100699368,
+      "decision": "agree"
+    },
+    {
+      "a": 2.0718551058499384,
+      "b": 1.6850752349425873,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.5391985066888545,
+      "status": "optimal",
+      "warnings": [],
+      "index": 194,
+      "H": 0.04419228080137585,
+      "K": 0.5391985291009781,
+      "excess": 11.201192084027207,
+      "decision": "agree"
+    },
+    {
+      "a": 1.6707503748154546,
+      "b": 2.938228256340197,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.6901750063045722,
+      "status": "optimal",
+      "warnings": [],
+      "index": 195,
+      "H": 0.09786691941729651,
+      "K": 1.6901750610202906,
+      "excess": 16.270135980246856,
+      "decision": "agree"
+    },
+    {
+      "a": 1.6707503748154546,
+      "b": 2.938228256340197,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.6901749784214612,
+      "status": "optimal",
+      "warnings": [],
+      "index": 195,
+      "H": 0.03178574749791867,
+      "K": 1.6901750610202906,
+      "excess": 52.17398870459579,
+      "decision": "agree"
+    },
+    {
+      "a": 1.6624134738480212,
+      "b": 0.4352874945047779,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.2345757905782357,
+      "status": "optimal",
+      "warnings": [],
+      "index": 196,
+      "H": 0.19247788952284595,
+      "K": 0.23457579242398469,
+      "excess": 0.21871551667441258,
+      "decision": "agree"
+    },
+    {
+      "a": 1.6624134738480212,
+      "b": 0.4352874945047779,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.21300044219425338,
+      "status": "optimal",
+      "warnings": [],
+      "index": 196,
+      "H": 0.10421278854023105,
+      "K": 0.21300044633115386,
+      "excess": 1.043899267814191,
+      "decision": "agree"
+    },
+    {
+      "a": 0.40942575457670183,
+      "b": 1.8675505741297145,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.37888306040458847,
+      "status": "optimal",
+      "warnings": [],
+      "index": 197,
+      "H": 0.18005194888820397,
+      "K": 0.3788830674510106,
+      "excess": 1.1042985801827712,
+      "decision": "agree"
+    },
+    {
+      "a": 0.40942575457670183,
+      "b": 1.8675505741297145,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.3788830626764258,
+      "status": "optimal",
+      "warnings": [],
+      "index": 197,
+      "H": 0.09312223514400927,
+      "K": 0.3788830674510106,
+      "excess": 3.068663752437863,
+      "decision": "agree"
+    },
+    {
+      "a": 2.25150136136494,
+      "b": 1.9590777626444948,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 1.440689096408733,
+      "status": "optimal_inaccurate",
+      "warnings": [
+        "Solution may be inaccurate. Try another solver, adjusting the solver settings, or solve with verbose=True for more information."
+      ],
+      "index": 198,
+      "H": 0.10614406144916261,
+      "K": 1.440689183891735,
+      "excess": 12.572959963461988,
+      "decision": "agree"
+    },
+    {
+      "a": 2.25150136136494,
+      "b": 1.9590777626444948,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 1.440689184866787,
+      "status": "optimal",
+      "warnings": [],
+      "index": 198,
+      "H": 0.03683222964040092,
+      "K": 1.440689183891735,
+      "excess": 38.114905584931215,
+      "decision": "agree"
+    },
+    {
+      "a": 2.2798930633614347,
+      "b": 1.0237495736891653,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "A",
+      "value": 0.5375313072499543,
+      "status": "optimal",
+      "warnings": [],
+      "index": 199,
+      "H": 0.1314529380677327,
+      "K": 0.53753132467648,
+      "excess": 3.0891539980109455,
+      "decision": "agree"
+    },
+    {
+      "a": 2.2798930633614347,
+      "b": 1.0237495736891653,
+      "weights": [
+        0,
+        0,
+        1
+      ],
+      "metric": "G",
+      "value": 0.39997590261505045,
+      "status": "optimal",
+      "warnings": [],
+      "index": 199,
+      "H": 0.05399177396656053,
+      "K": 0.39997590534486027,
+      "excess": 6.408089663117441,
+      "decision": "agree"
+    }
+  ]
+}

@@ -1,0 +1,223 @@
+{
+ "schemaVersion": "1.0",
+ "provenance": "Compiled 20 December 2026 for 0.1.0-candidate from the related-work section of the paper, the research record and a dated citation check of Luner and Grimmer. It records scrutiny performed, not historical priority; a negative search is not proof of novelty.",
+ "contributionMap": [
+  {
+   "claim": "Theorem 1, two steps: for both metrics and every positive pair (a, b), averaging strictly improves the worst case iff the last iterate is strictly above the Luner-Grimmer benchmark iff max{Q, M, m} > H; otherwise the last iterate is the unique best average",
+   "unit": "statement",
+   "paperLocation": "Section 3, Theorem 1, equations (1)-(2); proof in Sections 5-12",
+   "searches": [
+    {
+     "date": "2026-12-20",
+     "corpus": "Luoxiaogan/filtration progress record (commit 0d9e583) on this exact question; Fithian, Niazadeh and Nuti working draft, Appendix C (Problem 24); Luner and Grimmer, arXiv:2402.12493v4 and Math. Oper. Res. version; Eloi (UCLouvain thesis, 2022), Chapter 5; the Evidence Press catalogue (feed.json)",
+     "query": "converse of the Luner-Grimmer averaging theorem: when does a fixed convex combination of gradient-descent iterates beat the last iterate for one or two steps, objective gap and gradient norm"
+    },
+    {
+     "date": "2026-12-20",
+     "corpus": "Semantic Scholar citation list of Luner and Grimmer (paper 989758370963566f473e284cfbbe5f58ef0b15b1, 8 citing works on 20 December 2026), with arXiv abstracts of the two newest (2612.21818, 2611.36204)",
+     "query": "later work settling or overlapping the averaging question of Luner and Grimmer"
+    }
+   ],
+   "closestPriorWork": "Luner and Grimmer (benchmark direction and the question, Theorems 3.1-3.2, Conjecture 3.3); the filtration record states the question without settling it; Fithian, Niazadeh and Nuti refute the displayed strict-benchmark form at one step; Eloi's thesis (Conjecture 5.1) contains the four quantities for the gap on [0,2]^2, attributed to Daccache",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "no settlement of the converse for two steps was found; credits stated in the paper; no priority claim"
+  },
+  {
+   "claim": "Theorem 1, one step: the optimal output has effective step min(h, B); averaging helps iff h > B",
+   "unit": "statement",
+   "paperLocation": "Section 3, Theorem 1; Proposition 3 (Section 7)",
+   "searches": [
+    {
+     "date": "2026-12-20",
+     "corpus": "Kim (arXiv:2412.04427); Rotaru, Glineur and Patrinos (arXiv:2406.17506); Taylor, Hendrickx and Glineur (2017); Evidence Press release doi:10.5281/zenodo.25430945",
+     "query": "exact one-step worst case of gradient descent for the objective gap and the gradient norm, including steps above 2"
+    }
+   ],
+   "closestPriorWork": "for steps up to 2 the one-step curve is the N = 1 case of Kim (gap) and of the smooth convex Taylor-Hendrickx-Glineur conjecture (norm), including doi:10.5281/zenodo.25430945",
+   "verdict": "partially-known-cited",
+   "verdictNote": "extended here to steps above 2; described in the paper as known for steps up to 2"
+  },
+  {
+   "claim": "Proposition 6: at (9/5, B) every improving average has all three weights positive",
+   "unit": "statement",
+   "paperLocation": "Section 13, Proposition 6, Table 5",
+   "searches": [
+    {
+     "date": "2026-12-20",
+     "corpus": "Luoxiaogan/filtration progress record (commit 0d9e583) on this exact question; Fithian, Niazadeh and Nuti working draft, Appendix C (Problem 24); Luner and Grimmer, arXiv:2402.12493v4 and Math. Oper. Res. version; Eloi (UCLouvain thesis, 2022), Chapter 5; the Evidence Press catalogue (feed.json)",
+     "query": "converse of the Luner-Grimmer averaging theorem: when does a fixed convex combination of gradient-descent iterates beat the last iterate for one or two steps, objective gap and gradient norm"
+    },
+    {
+     "date": "2026-12-20",
+     "corpus": "Semantic Scholar citation list of Luner and Grimmer (paper 989758370963566f473e284cfbbe5f58ef0b15b1, 8 citing works on 20 December 2026), with arXiv abstracts of the two newest (2612.21818, 2611.36204)",
+     "query": "later work settling or overlapping the averaging question of Luner and Grimmer"
+    }
+   ],
+   "closestPriorWork": "none found; Luner and Grimmer discuss averages without this necessity statement",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "bounded search; no priority claim"
+  },
+  {
+   "claim": "Theorem 2: for the gradient norm and steps (2, 5/2, 1, 7/10) (and longer tails with b_1 >= 2/3, tail sum 7/10), on the real line the last iterate is strictly above the benchmark yet every other fixed average is strictly worse; in every d >= 2 the last iterate is worse and (7x_1 + 8x_2)/15 improves on it",
+   "unit": "statement",
+   "paperLocation": "Section 14, Theorem 2; Conjecture 1 and status paragraph (Section 15)",
+   "searches": [
+    {
+     "date": "2026-12-20",
+     "corpus": "Luoxiaogan/filtration progress record (commit 0d9e583) on this exact question; Fithian, Niazadeh and Nuti working draft, Appendix C (Problem 24); Luner and Grimmer, arXiv:2402.12493v4 and Math. Oper. Res. version; Eloi (UCLouvain thesis, 2022), Chapter 5; the Evidence Press catalogue (feed.json)",
+     "query": "converse of the Luner-Grimmer averaging theorem: when does a fixed convex combination of gradient-descent iterates beat the last iterate for one or two steps, objective gap and gradient norm"
+    },
+    {
+     "date": "2026-12-20",
+     "corpus": "Semantic Scholar citation list of Luner and Grimmer (paper 989758370963566f473e284cfbbe5f58ef0b15b1, 8 citing works on 20 December 2026), with arXiv abstracts of the two newest (2612.21818, 2611.36204)",
+     "query": "later work settling or overlapping the averaging question of Luner and Grimmer"
+    }
+   ],
+   "closestPriorWork": "Luner and Grimmer pose the question for the performance-estimation (dimension-free) worst case; no dimension-dependent obstruction was found in the sources searched",
+   "verdict": "new-in-bounded-search",
+   "verdictNote": "bounded search; no priority claim; minimality of four steps not claimed"
+  },
+  {
+   "claim": "Displacement coordinates, a common dual calculation, the slack-mixing principle for the gap (Proposition 2) and a perturbation argument at a degenerate dual certificate for the gradient norm",
+   "unit": "method",
+   "paperLocation": "Sections 4, 6, 9-11",
+   "searches": [
+    {
+     "date": "2026-12-20",
+     "corpus": "Luoxiaogan/filtration progress record (commit 0d9e583) on this exact question; Fithian, Niazadeh and Nuti working draft, Appendix C (Problem 24); Luner and Grimmer, arXiv:2402.12493v4 and Math. Oper. Res. version; Eloi (UCLouvain thesis, 2022), Chapter 5; the Evidence Press catalogue (feed.json)",
+     "query": "converse of the Luner-Grimmer averaging theorem: when does a fixed convex combination of gradient-descent iterates beat the last iterate for one or two steps, objective gap and gradient norm"
+    },
+    {
+     "date": "2026-12-20",
+     "corpus": "Semantic Scholar citation list of Luner and Grimmer (paper 989758370963566f473e284cfbbe5f58ef0b15b1, 8 citing works on 20 December 2026), with arXiv abstracts of the two newest (2612.21818, 2611.36204)",
+     "query": "later work settling or overlapping the averaging question of Luner and Grimmer"
+    },
+    {
+     "date": "2026-12-20",
+     "corpus": "Kim (arXiv:2412.04427); Rotaru, Glineur and Patrinos (arXiv:2406.17506); Taylor, Hendrickx and Glineur (2017); Evidence Press release doi:10.5281/zenodo.25430945",
+     "query": "exact one-step worst case of gradient descent for the objective gap and the gradient norm, including steps above 2"
+    }
+   ],
+   "closestPriorWork": "performance estimation (Drori and Teboulle 2014) and smooth convex interpolation (Taylor, Hendrickx and Glineur 2017); the lower-bound construction behind Luner and Grimmer, Theorems 3.1-3.2 (restated as Lemma 1)",
+   "verdict": "partially-known-cited",
+   "verdictNote": "standard performance-estimation framework, credited; the two-step dual constructions are developed in the paper"
+  },
+  {
+   "claim": "Proposition 1 (prefix and last-segment reductions and a sufficient condition for any N)",
+   "unit": "statement",
+   "paperLocation": "Section 4, Proposition 1",
+   "searches": [
+    {
+     "date": "2026-12-20",
+     "corpus": "Luoxiaogan/filtration progress record (commit 0d9e583) on this exact question; Fithian, Niazadeh and Nuti working draft, Appendix C (Problem 24); Luner and Grimmer, arXiv:2402.12493v4 and Math. Oper. Res. version; Eloi (UCLouvain thesis, 2022), Chapter 5; the Evidence Press catalogue (feed.json)",
+     "query": "converse of the Luner-Grimmer averaging theorem: when does a fixed convex combination of gradient-descent iterates beat the last iterate for one or two steps, objective gap and gradient norm"
+    }
+   ],
+   "closestPriorWork": "elementary consequences of the iterate formulas and Proposition 3",
+   "verdict": "partially-known-cited",
+   "verdictNote": "elementary; not claimed as new"
+  }
+ ],
+ "sourcesReadInFull": [
+  {
+   "citation": "A. Luner and B. Grimmer, On averaging and extrapolation for gradient descent, Math. Oper. Res. 51 (2026) 2158-2188",
+   "usedFor": "the question, the benchmark theorem and the lower-bound construction",
+   "readWhat": "Section 3, Theorems 3.1-3.2, Conjecture 3.3 and Section 3.2.1 (arXiv:2402.12493v4)",
+   "evidenceLocator": "https://doi.org/10.1287/moor.2024.0449",
+   "date": "2026-12-20"
+  },
+  {
+   "citation": "E. Fithian, R. Niazadeh and P. Nuti, Solving open problems in operations research using AI, working draft, 3 June 2026",
+   "usedFor": "refutation of the displayed form of the conjecture at one step",
+   "readWhat": "Appendix C (Problem 24), Theorem C.1 and Corollary 1",
+   "evidenceLocator": "https://ericfithian.com/papers/Solving_Open_Problems_in_Operations_Research_using_AI.pdf#page=33",
+   "date": "2026-12-20"
+  },
+  {
+   "citation": "Progress record \"When does averaging improve gradient descent?\", repository Luoxiaogan/filtration, commit 0d9e583",
+   "usedFor": "status of the question before this work",
+   "readWhat": "the problem README at that commit",
+   "evidenceLocator": "https://github.com/Luoxiaogan/filtration/blob/0d9e583b6d112d60c887fd0e4de3c2071e16e34c/candidates/theory/problems/gradient-descent-averaging-converse/README.md",
+   "date": "2026-12-20"
+  },
+  {
+   "citation": "D. Eloi, Worst-case functions for the gradient method with fixed variable step sizes, Master's thesis, UCLouvain, 2022",
+   "usedFor": "credit for the four quantities in the two-step test (gap, [0,2]^2)",
+   "readWhat": "Chapter 5, Conjecture 5.1 and (5.1)",
+   "evidenceLocator": "https://thesis.dial.uclouvain.be/server/api/core/bitstreams/45ccd8ef-71e0-4895-82fb-d978e7525a61/content",
+   "date": "2026-12-20"
+  },
+  {
+   "citation": "J. Kim, A proof of the exact convergence rate of gradient descent, arXiv:2412.04427v2",
+   "usedFor": "one-step gap curve for steps up to 2",
+   "readWhat": "main theorem",
+   "evidenceLocator": "https://arxiv.org/abs/2412.04427",
+   "date": "2026-12-20"
+  },
+  {
+   "citation": "A. B. Taylor, J. M. Hendrickx and F. Glineur, Math. Program. 161 (2017) 307-345",
+   "usedFor": "interpolation conditions and the final-gradient conjecture",
+   "readWhat": "smooth convex interpolation theorem; Section 4.1.3",
+   "evidenceLocator": "https://doi.org/10.1007/s10107-016-1009-3",
+   "date": "2026-12-20"
+  }
+ ],
+ "limitationTriage": [
+  {
+   "limitation": "Conjecture 1 (dimension-free form, forced by Theorem 2): the equivalence for three or more steps is not proved; fixed-dimension variants (gap in every d, norm in d >= 2, norm in d = 1 at N = 3) are open",
+   "closingQuestion": "Does the slack-mixing principle, with a substitute for convexity for the norm, give the converse for every N?",
+   "triedOrSearched": "numerical performance-estimation tests at N = 3 (random, near-boundary and on-boundary schedules, rechecked with a second solver): no counterexample",
+   "estimatedCost": "research problem",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs new dual constructions for general N",
+   "whyNotClosedNow": "stated in Sections 15 and 16"
+  },
+  {
+   "limitation": "The theorem decides whether averaging helps, not the optimal average or its value",
+   "closingQuestion": "Can the optimal average be described at N = 2?",
+   "triedOrSearched": "numerical best averages found at the examples (retune.json)",
+   "estimatedCost": "research problem",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "not needed for the threshold statement",
+   "whyNotClosedNow": "stated in Section 16"
+  },
+  {
+   "limitation": "Strongly convex classes and affine (extrapolated) outputs are not covered",
+   "closingQuestion": "Do the same thresholds govern them?",
+   "triedOrSearched": "none",
+   "estimatedCost": "research problem",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "separate questions",
+   "whyNotClosedNow": "stated in Section 16"
+  },
+  {
+   "limitation": "Not peer reviewed; not formalised in a proof assistant; checks internal and AI-assisted",
+   "closingQuestion": "Can a specialist referee or a formalisation confirm the argument?",
+   "triedOrSearched": "exact replay with negative controls; adversarial review by a separate AI model in two rounds; an independent AI-assisted review with a vacuity test of all 98 region queries",
+   "estimatedCost": "weeks of specialist reading",
+   "cheap": false,
+   "decision": "OPEN",
+   "reasonOpen": "needs external refereeing",
+   "whyNotClosedNow": "outside this release"
+  }
+ ],
+ "extensionScout": {
+  "by": "research lead, with the AI-assisted reviews",
+  "date": "2026-12-20",
+  "proposals": [
+   "test the conjecture at three steps numerically and look for counterexamples in fixed dimension",
+   "check whether the two-step mechanism generalises",
+   "compare averaging with re-tuning the steps",
+   "show that three points can be necessary"
+  ],
+  "actions": [
+   "Section 15 and the n3_*.json records; a follow-up AI-assisted run found the one-dimensional obstruction (Theorem 2, Section 14), which forced the dimension-free statement of Conjecture 1",
+   "Propositions 1 and 2 (Section 4)",
+   "Section 13 and retune.json",
+   "Proposition 6 (Section 13)"
+  ]
+ }
+}

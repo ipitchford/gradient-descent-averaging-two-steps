@@ -1,0 +1,37 @@
+name: verify
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13.5"
+      - name: Digests of every shipped file
+        run: sha256sum -c SHA256SUMS
+      - name: Z3 5.1.0 executable (release asset, digest checked)
+        run: |
+          set -euo pipefail
+          Z="$RUNNER_TEMP/z3.zip"
+          curl -fsSL -o "$Z" https://github.com/Z3Prover/z3/releases/download/z3-5.1.0/z3-5.1.0-x64-glibc-2.39.zip
+          echo "f47be8d27d3230e823bf1eeede2fe0abaca55bb78d0b59974370e6689a92284a  $Z" | sha256sum -c -
+          unzip -q "$Z" -d "$RUNNER_TEMP/z3"
+          echo "$RUNNER_TEMP/z3/z3-5.1.0-x64-glibc-2.39/bin" >> "$GITHUB_PATH"
+      - name: Exact verification, quick mode
+        run: |
+          set -euo pipefail
+          test -z "${PYTHONOPTIMIZE:-}"
+          python -m pip install --quiet -r verify/requirements.txt
+          z3 --version
+          cd verify
+          ./verify.sh quick

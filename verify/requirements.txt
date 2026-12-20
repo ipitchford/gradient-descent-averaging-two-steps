@@ -1,0 +1,4 @@
+# Exact verification, CPython 3.13.5
+sympy==1.14.0
+mpmath==1.3.0
+# External CLI dependency, installed separately: Z3 5.1.0 (z3 --version).

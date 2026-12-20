@@ -1,0 +1,42 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it using these metadata."
+type: software
+title: "When averaging beats the last gradient iterate: exact answers for two steps and a one-dimensional obstruction"
+abstract: "Unrefereed research candidate. Gradient descent with prescribed steps on an L-smooth convex function stores its iterates, and any fixed convex combination of them is a legitimate output that costs no further gradient evaluations. Luner and Grimmer proved that when the worst case of the last iterate equals an explicit benchmark (LR^2/(2+4s) for the objective gap, LR/(1+s) for the gradient norm, s the sum of the normalized steps), no such average does better, and asked when averaging helps otherwise. Results: Theorem 1, one step: the unique optimal output shortens the step to min(h, B), with cutoff B = 3/2 (gap) or sqrt(2) (norm); averaging helps exactly when h > B. Theorem 1, two steps (a, b), both metrics, all positive steps with no upper limit: some fixed average has a strictly smaller worst case than the last iterate if and only if the last iterate is strictly above the benchmark H, and this happens if and only if max{(a-1)^2(b-1)^2, (b-1)^2/(1+a)^2, (a-1)^2 H(b)} > H(a+b). Otherwise the last iterate is the unique best average. The improving weights depend only on the steps and are given explicitly. Proposition 6: at (a, b) = (9/5, B) every improving average puts positive weight on all three points, so the gain is not merely a shortened step. Theorem 1 holds in every fixed dimension and in the dimension-free sense, with the same test and the same weights. Theorem 2 (four steps, gradient norm): for the steps (2, 5/2, 1, 7/10), and every longer schedule (2, 5/2, 1, b_1, ..., b_m) with b_1 >= 2/3 and tail sum 7/10, the worst final gradient norm on the real line is 5LR/26, above the benchmark 5LR/36, yet every other fixed average is strictly worse on the line; in every dimension d >= 2 the last iterate is worse (at least LR sqrt(5/23), with equality at four steps) and the fixed average (7x_1 + 8x_2)/15 improves on it (at most 3LR/7). So the fixed-dimension converse is false for d = 1 and every N >= 4. Propositions 1 and 2 (any number of steps, written proofs only): prefix and last-segment reductions, a sufficient condition, and a slack-mixing principle for the gap. Conjecture 1 states the equivalence in the dimension-free sense for every N; numerical performance-estimation tests at three steps found no counterexample. Scope: The exact answer is proved for one and two steps; the one-dimensional obstruction is proved for the gradient norm at four or more steps (the four-step case is also replayed exactly; longer tails are written proof only). The dimension-free question for three or more steps is conjectured, with numerical support at three steps. The theorem decides whether averaging helps, not the optimal average or its value. Strongly convex classes and affine (extrapolated) outputs are not covered. In the examples tested, choosing shorter steps in advance did better than the best average found. Assurance: Written proofs; AI-assisted; internally checked by exact replay (SymPy identities, 96 Z3 real-arithmetic implications and 2 SymPy-decided identities, exact finite Gram tests, 98 false alternatives that must be satisfiable and 24 negative runs) and by adversarial review from a separate AI model; not peer reviewed; not formalised in a proof assistant. Theorem 2 at four steps is replayed by an exact rational verifier with 17 negative controls. Propositions 1 and 2 are written proofs only. The three-step evidence is numerical."
+authors:
+  - name: "Anonymous"
+version: "0.1.0-candidate"
+date-released: "2026-12-20"
+doi: "10.5281/zenodo.25459872"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25459872"
+    description: "This version"
+  - type: doi
+    value: "10.5281/zenodo.25459871"
+    description: "All versions (concept DOI)"
+repository-code: "https://github.com/ipitchford/gradient-descent-averaging-two-steps"
+url: "https://evidencepress.org/releases/gradient-descent-averaging-two-steps/"
+license:
+  - CC0-1.0
+  - MIT
+keywords:
+  - "gradient descent"
+  - "iterate averaging"
+  - "worst-case analysis"
+  - "performance estimation"
+  - "long steps"
+  - "smooth convex optimization"
+  - "Luner-Grimmer conjecture"
+  - "dimension dependence"
+  - "exact real arithmetic"
+preferred-citation:
+  type: article
+  title: "When averaging beats the last gradient iterate: exact answers for two steps and a one-dimensional obstruction"
+  authors:
+    - name: "Anonymous"
+  year: 2026
+  doi: "10.5281/zenodo.25459872"
+  publisher:
+    name: "Zenodo"
+  notes: "Version 0.1.0-candidate; unrefereed"

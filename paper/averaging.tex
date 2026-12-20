@@ -1,0 +1,1466 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,mathtools,graphicx,tabularx}
+\usepackage[width=154mm,height=233mm,headheight=15pt,headsep=7mm,footskip=11mm]{geometry}
+\usepackage{microtype,xcolor,fancyhdr,titlesec,needspace}
+\graphicspath{{./}{paper/}}
+\definecolor{sea}{HTML}{125660}
+\definecolor{slate}{HTML}{465B67}
+\usepackage[colorlinks=true,allcolors=sea,bookmarksnumbered=true,
+ pdftitle={When averaging beats the last gradient iterate: exact answers for two steps and a one-dimensional obstruction},pdfauthor={Anonymous},
+ pdfsubject={Smooth convex minimization. CC0 1.0 Universal}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\sffamily\small\color{slate}When averaging beats the last gradient iterate}
+\fancyhead[R]{\sffamily\small\color{sea}Smooth convex minimization}
+\fancyfoot[R]{\sffamily\small\color{sea}\thepage}
+\fancyfoot[L]{\sffamily\footnotesize\color{slate}20 December 2026\qquad CC0 1.0 Universal}
+\renewcommand{\headrulewidth}{.35pt}
+\titleformat{\section}{\color{sea}\Large\sffamily\bfseries}{\thesection}{.7em}{}
+\titleformat{\subsection}{\color{sea}\large\sffamily\bfseries}{\thesubsection}{.6em}{}
+\titlespacing*{\section}{0pt}{2.6ex}{1.4ex}
+\titlespacing*{\subsection}{0pt}{1.8ex}{.9ex}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\newtheorem{conjecture}{Conjecture}
+\theoremstyle{remark}
+\newtheorem*{remark}{Remark}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\partitle}[1]{\par\medskip\noindent{\bfseries\color{sea}#1}\enspace}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Ps}{\mathcal P}
+\newcommand{\half}{\tfrac12}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\tr}{^{\mathsf T}}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.3em}
+\linespread{1.09}
+\setlength{\parskip}{1.4pt}
+\renewcommand{\arraystretch}{1.3}
+\raggedbottom
+\clubpenalty=10000 \widowpenalty=10000
+\newcommand{\FULLTIME}{about 55}
+\begin{document}
+\thispagestyle{empty}
+\begingroup
+\noindent{\color{sea}\sffamily\bfseries\small SMOOTH CONVEX MINIMIZATION}
+\hfill{\sffamily\small 20 December 2026}\par
+\noindent{\color{sea}\rule{\linewidth}{.85pt}}\par\bigskip
+\noindent{\sffamily\bfseries\fontsize{21}{25}\selectfont
+When averaging beats the last\\gradient iterate: exact answers for\\two steps and a one-dimensional\\obstruction\par}
+\medskip\noindent Anonymous\hfill
+\href{https://creativecommons.org/publicdomain/zero/1.0/}{CC0 1.0 Universal}\par
+\smallskip\noindent{\small Version 0.1.0-candidate, unrefereed\hfill
+\href{https://doi.org/10.5281/zenodo.25459872}{doi:10.5281/zenodo.25459872}}\par
+\endgroup
+\bigskip
+\noindent\textbf{Abstract.}
+Gradient descent with prescribed step sizes stores its iterates, and any
+fixed convex combination of them is a legitimate output. Luner and Grimmer
+showed that when the worst case of the last iterate equals a simple
+benchmark, no such average can do better, and asked when averaging helps
+otherwise. We answer this question completely for one and two steps, for
+both the objective gap and the gradient norm, and for every ordered pair of
+positive steps with no upper limit on their size. Averaging strictly
+improves the worst case exactly when the worst case of the last iterate is
+strictly above the benchmark, and for two steps this happens exactly when one of three
+explicit scalar quantities exceeds it. The improving weights depend only on
+the steps, and their worst case over the whole class of smooth convex
+functions, in every dimension, is strictly smaller than that of the last
+point.
+For some step pairs every improving average must use all three stored
+points, so the improvement is not merely a shortened step. For any number
+of steps we give two reductions, a sufficient condition and a slack-mixing
+principle. The equivalence can depend on the dimension: for the steps
+$(2,5/2,1,7/10)$, and for every longer schedule of a related family, the
+worst final gradient norm on the line is $5LR/26$, above the benchmark
+$5LR/36$, yet every other fixed average is strictly worse on the line,
+whereas in every dimension $d\ge2$ the same last iterate is worse (at
+least $LR\sqrt{5/23}$, with equality for the four-step schedule) and a
+fixed average improves on it. The
+dimension-free equivalence remains open for three or more steps; numerical
+performance-estimation results at three steps are consistent with it.
+
+\section{Introduction}
+\subsection*{The question in plain words}
+Gradient descent moves against the gradient by a step proportional to its
+size. With a fixed budget of $N$ steps, the method produces the points
+$x_0,x_1,\dots,x_N$, and the usual output is the last one. Nothing forces
+that choice. Any weighted average of the stored points needs no further
+gradient evaluations (observing the gradient at the average, for the
+gradient-norm criterion, would cost one), and classical analyses of subgradient and
+stochastic methods often return averages. For smooth convex problems,
+recent schedules use steps much longer than the textbook value
+\cite{grimmer,ap}, and long steps make the last point erratic. It is then
+natural to ask whether a fixed average of the stored points can carry a
+better worst-case guarantee than the last point.
+
+Luner and Grimmer \cite{lg} studied exactly this. They proved that
+whenever the worst case of the last point equals an explicit benchmark,
+the last point is the unique best average, and they asked whether
+averaging helps in all remaining cases. This paper settles that question
+for one and two steps. The answer is yes: as soon as the worst case of the
+last point is strictly above the benchmark, some fixed average has a
+strictly smaller worst case over the whole problem class. For two steps we can also
+tell from three closed-form numbers which case occurs, and the answer is
+the same in every dimension.
+
+At four steps, the dimension can change the answer to the averaging
+question. On the real line,
+gradient descent with steps $(2,5/2,1,7/10)$ has a last point that is
+strictly worse than the benchmark for the gradient norm, yet every other
+fixed average is strictly worse still (Theorem~\ref{obstruction}). Two
+one-dimensional functions, whose first steps overshoot the minimizer in
+different ways, meet at the same third point and pull every average in
+opposite directions. In the plane and beyond, the last point of the same
+schedule is worse again, and a fixed average beats it. So the converse
+to the Luner--Grimmer theorem, if true for every number of steps, can only
+hold in the dimension-free sense that performance estimation computes;
+we state that version as Conjecture~\ref{conj}.
+
+\subsection*{Two readings of the question}
+The prose discussion in \cite[\S3.2.1]{lg} compares an average with the
+\emph{actual} worst case of the last point. The displayed Conjecture~3.3
+of \cite{lg} instead asks for an average whose worst case is strictly
+\emph{below the benchmark}. Fithian, Niazadeh and Nuti
+\cite[Appendix~C]{fnn} refuted the displayed form at one step, with
+$h=7/4$; see also the progress record \cite{filtration}. At that step the
+two readings visibly separate. Shortening the step to the cutoff
+improves the actual worst case, yet stays above the benchmark at $7/4$
+(\S\ref{sec:one}). This paper treats the first reading, comparison
+with the actual last-iterate worst case.
+
+\subsection*{What is proved here}
+Table~\ref{tab:claims} lists every claim and its status. The proofs are
+written in full in the text. Exact symbolic and real-algebraic checks
+replay the algebra and the sign conditions (\S\ref{sec:verify}), and the
+numerical evidence is labelled as such.
+
+\begin{table}[ht]
+\centering\small
+\caption{Claims of this paper and their status. ``Proved'' means a written
+proof in this paper; ``replayed'' means that its algebra and sign
+conditions are also checked by the exact programs of \S\ref{sec:verify}.
+Nothing here has been formalized in a proof assistant or peer reviewed.}\label{tab:claims}
+\begin{tabularx}{\linewidth}{@{}p{3.2cm}Xp{2.7cm}@{}}
+\toprule
+Claim & Statement in words & Status\\
+\midrule
+Theorem~\ref{main}, one step & The best output shortens the step to $\min(h,B)$; averaging helps iff $h>B$. & Proved, replayed (known rate formulas, extended here to $h>2$)\\
+Theorem~\ref{main}, two steps & Averaging helps iff the last point is above the benchmark iff $\max\{Q,M,m\}>H$; otherwise the last point is the unique best average. & Proved, replayed; all positive step pairs, both metrics, every dimension\\
+Proposition~\ref{edges} & At $(9/5,B)$ every improving average puts positive weight on all three points. & Proved, replayed\\
+Proposition~\ref{reduce} & Prefix and last-segment reductions, and an explicit sufficient condition, for any $N$. & Proved (written proof only)\\
+Proposition~\ref{slack} & A dual certificate with slack yields an improving average for the gap, for any $N$. & Proved (written proof only)\\
+Theorem~\ref{obstruction}(i) & Gradient norm, $d=1$, steps $(2,5/2,1,7/10)$ and longer relatives: last point above the benchmark, yet the unique best average. & Proved; $N=4$ replayed exactly, longer tails written proof only\\
+Theorem~\ref{obstruction}(ii) & Same steps, every $d\ge2$: worse last point, and a fixed average improves. & Proved; $N=4$ values replayed exactly\\
+Conjecture~\ref{conj} & The two-step equivalence holds for every $N$ in the dimension-free sense. The fixed-dimension norm version is false for $d=1$, $N\ge4$. & Open; consistent with numerical tests at $N=3$ (\S\ref{sec:three})\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection*{Why it matters}
+For practitioners, the result says when post-processing the stored iterates
+can improve a worst-case guarantee with no additional gradient evaluations, and gives the
+weights. For two steps the test is a closed-form inequality
+(Figure~\ref{fig:regions}). For theorists, it shows that the Luner--Grimmer
+benchmark is the exact dividing line in the first nontrivial cases, that the
+improvement can be genuinely two-dimensional in the weights, and that the
+gradient norm, which is not convex along segments, needs a perturbation
+argument at a degenerate dual certificate. The general-$N$ statements in
+\S\ref{sec:anyN} isolate which parts of the argument extend, and
+Theorem~\ref{obstruction} shows that any extension must use more than one
+dimension: performance estimation over unrestricted Gram matrices and the
+one-dimensional problem can give opposite answers to the averaging
+question for the same steps.
+
+\subsection*{Related work and credits}
+Worst-case analysis of first-order methods by performance estimation began
+with Drori and Teboulle \cite{dt} and was made exact through smooth convex
+interpolation by Taylor, Hendrickx and Glineur \cite{thg}. The one-step
+curve in Proposition~\ref{one} is not new for steps up to two: for the
+objective gap it is the one-step case of the constant-step rate conjectured
+in \cite{dt,thg} and proved by Kim \cite{kim}; for the gradient norm it is
+the one-step case of Conjecture~3 of \cite{thg}, whose smooth convex case
+has since been proved in unrefereed work, including \cite{epfg}, which also
+reports other recent proofs. Rotaru, Glineur and Patrinos \cite{rgp}
+analyse all constant steps for the smallest gradient norm among the
+iterates. We give a
+short self-contained certificate, extend it to steps above two, and derive
+the averaging consequence. Lemma~\ref{clip} is a restatement, for every
+average, of the lower-bound construction behind \cite[Theorems 3.1 and
+3.2]{lg}. The four quantities in \eqref{four} occur, for the objective gap
+on $[0,2]^2$, in Eloi's thesis \cite[Conjecture 5.1, (5.1)]{el}, which
+attributes them to Daccache. The displacement coordinates and dual
+constructions for two steps are developed here for both metrics and all
+positive steps. Long-step schedules \cite{grimmer,ap} and the exact rates
+of a related final-gradient question \cite{epfg} motivate the setting.
+No priority claim is made.
+
+\subsection*{How the paper is organized}
+Section~\ref{sec:setting} fixes notation and the main theorem is stated in
+\S\ref{sec:main}. Section~\ref{sec:anyN} gives the reductions valid for
+every $N$. Sections~\ref{sec:witness}--\ref{sec:cover} prove the theorem:
+lower bounds (\S\ref{sec:witness}), a common dual calculation
+(\S\ref{sec:interp}), the one-step curve (\S\ref{sec:one}), the benchmark
+certificate (\S\ref{sec:slow}), the mixed cell where the first step
+overshoots (\S\ref{sec:mix}--\ref{sec:pd}) and the final case analysis
+(\S\ref{sec:cover}). Section~\ref{sec:three-points} shows that three points
+can be necessary, \S\ref{sec:four} proves the one-dimensional obstruction at four steps,
+\S\ref{sec:three} states the dimension-free conjecture with the
+three-step evidence and \S\ref{sec:discussion} discusses open problems.
+Section~\ref{sec:verify} explains what the computer checks establish. A
+summary in plain words closes the paper.
+
+\section{Setting and notation}\label{sec:setting}
+Let $f\colon\R^d\to\R$ be differentiable and convex, with $L$-Lipschitz
+gradient and a minimizer $x_*$. Fix any $d\ge1$ and $L,R>0$.
+Write $f_*=f(x_*)$ and suppose $\norm{x_0-x_*}\le R$. For prescribed
+$h_i>0$ form
+\[
+ x_{i+1}=x_i-\frac{h_i}{L}\nabla f(x_i)\quad(0\le i<N),\qquad
+ z_\sigma=\sum_{j=0}^N\sigma_j x_j,\qquad
+ \sigma\in\Delta_N=\{\sigma\ge0:\textstyle\sum_j\sigma_j=1\}.
+\]
+The weights $\sigma$ are chosen before the instance is seen. The suprema
+of $f(z_\sigma)-f_*$ and $\norm{\nabla f(z_\sigma)}$ over all such
+instances in dimension $d$ are $A_d(\sigma)$ and $G_d(\sigma)$, and
+$A_\infty$, $G_\infty$ denote their suprema over all $d$, the quantities
+computed by performance estimation with an unrestricted Gram matrix
+\cite{dt,thg}. Every $d$-dimensional instance embeds isometrically in
+$\R^{d+1}$, so these values are nondecreasing in $d$. We drop the
+subscript in statements that hold for each fixed $d$, including
+$d=\infty$. We compare each score with its value at the last vertex $e_N$. For $s=\sum_i h_i$, use the normalized scores in
+Table~\ref{tab:scores}.
+\begin{table}[ht]
+\centering
+\caption{Normalized scores, benchmarks and cutoffs for the two metrics.}
+\label{tab:scores}
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Metric& Score $W(\sigma)$ & Benchmark $H(s)$ & Cutoff $B$\\
+\midrule
+Gap & $2A(\sigma)/(LR^2)$ & $1/(1+2s)$ & $3/2$\\
+Norm & $G(\sigma)^2/(L^2R^2)$ & $1/(1+s)^2$ & $\sqrt2$\\
+\bottomrule
+\end{tabular}
+\end{table}
+The benchmark for $A$ is $LR^2/(2+4s)$. For $G$ it is $LR/(1+s)$, so
+the benchmark for $G^2$ is $L^2R^2/(1+s)^2$. Squaring the norm preserves
+strict comparisons. Throughout, an \emph{improvement} means a strict
+decrease of the worst case for the chosen metric. Table~\ref{tab:notation}
+collects the symbols used for two steps.
+
+\begin{table}[ht]
+\centering\small
+\caption{Notation for two steps. Symbols introduced inside a single proof
+are defined there.}\label{tab:notation}
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+Symbol & Meaning\\
+\midrule
+$a=h_0,\ b=h_1$ & the two normalized steps; $s=a+b$\\
+$c=a-1,\ w=b-1$ & overshoot of each step beyond the unit step\\
+$C=1+a,\ D=1+b,\ T=1+s$ & recurring positive constants\\
+$H=H(s)$ & benchmark; $H(\cdot)$ is the function in Table~\ref{tab:scores}\\
+$Q=c^2w^2$ & score of the quadratic $\half x^2$ (both steps oscillate)\\
+$M=w^2/C^2$ & score of a Huber function saturated during the first step\\
+$m=c^2H(b)$ & score of a reflected Huber function after an overshooting first step\\
+$B$ & cutoff, $3/2$ (gap) or $\sqrt2$ (norm); the one-step optimum is at step $B$\\
+$\phi_\tau$ & one-sided Huber function, $\phi_\tau(0)=0$, $\phi_\tau'(x)=\min(x,\tau)$\\
+$\ell,n,r,\chi,\nu$ & dual multipliers in \S\ref{sec:interp}\\
+$\eps$ & weight moved off the last point in the improving averages\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\section{The main result}\label{sec:main}
+\begin{theorem}\label{main}
+For one step $h>0$, the unique optimal output has
+$\sigma_1=\min(1,B/h)$. It improves on the last iterate exactly when
+$h>B$, equivalently $W(e_1)>H(h)$.
+
+For two steps, with the notation of Table~\ref{tab:notation}, put
+\begin{equation}\label{four}
+ H=H(s),\qquad Q=c^2w^2,\qquad M=w^2/C^2,\qquad m=c^2 H(b).
+\end{equation}
+For either metric,
+\begin{equation}\label{test}
+ \boxed{\quad\inf_{\sigma\in\Delta_2}W(\sigma)< W(e_2)
+ \quad\Longleftrightarrow\quad W(e_2)>H
+ \quad\Longleftrightarrow\quad\max\{Q,M,m\}>H.\quad}
+\end{equation}
+If $\max\{Q,M,m\}\le H$, the last vertex is the unique optimal average,
+including at equality. Otherwise a choice of weights depending only on the
+steps and the metric gives a strict improvement.
+\end{theorem}
+
+The theorem is a threshold characterization. It decides whether $W(e_2)$
+exceeds $H$ without computing $W(e_2)$ everywhere, and it does not compute
+the optimal average in the improvement region.
+
+\partitle{Dimension.} The theorem holds for $W=W_d$ with every fixed
+$d\ge1$, and also for $W_\infty$, and its right-hand test does not
+involve $d$. Indeed every lower bound in the proof comes from a scalar
+function (Lemmas~\ref{clip} and~\ref{valid}, the unit quadratic). The
+upper bounds come from certificate residuals that are positive
+semidefinite forms applied coordinatewise (\S\ref{sec:interp}), together
+with Lipschitz, convexity and segment arguments that do not depend on the
+dimension. Each improving
+average constructed in \S\ref{sec:cover} is certified below one of the
+scalar scores $Q,M,m$, so the same weights improve on the last iterate in
+every dimension. For four steps this dimension independence fails
+(\S\ref{sec:four}).
+
+Figure~\ref{fig:regions} draws the regions, coloured by the largest of $Q,M,m$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{regions.pdf}
+\caption{Where averaging helps for two steps, from the exact test
+\eqref{test}. Grey: the last iterate is the unique best average. Coloured:
+some fixed average is strictly better; the colour shows which of $Q,M,m$
+is largest. Dotted lines mark $a=1$ and $a=2$, the dashed line the cutoff
+$b=B$. The triangle is the example $(9/5,6/5)$ of Table~\ref{tab:example};
+the circle is the pair $(9/5,B)$ of Proposition~\ref{edges}, where every
+improving average uses all three points.}\label{fig:regions}
+\end{figure}
+
+\partitle{An example.}
+For $(a,b)=(9/5,6/5)$ the last point is above the benchmark, and the
+averages in Table~\ref{tab:example} improve on it. These are certified
+upper bounds for the stated weights, not optimal values; the lowest scores
+found numerically are lower still (\S\ref{sec:three-points}).
+\begin{table}[ht]
+\centering
+\caption{Certified improvement at $(a,b)=(9/5,6/5)$.}\label{tab:example}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Metric & Benchmark $H$ & $W(e_2)$ & weights $(\sigma_0,\sigma_1,\sigma_2)$ & certified bound on $W(\sigma)$\\
+\midrule
+Gap & $1/7$ & $16/85$ & $(4,5,147)/156$ & $196/1105$\\
+Norm & $1/16$ & $16/121$ & $(4,5,27)/36$ & $78/605$\\
+\bottomrule
+\end{tabular}
+\end{table}
+Both choices mix $x_2$ with $u=x_0-\nabla f(x_0)/L$, which lies on the
+first segment because $a>1$. The stored iterates suffice to form the output.
+
+\partitle{How the proof works.}
+The last point is hard to improve when the gradient stays constant along
+the whole trajectory. A clipped quadratic (Huber function) turns this
+observation into a lower bound for every average at once
+(Lemma~\ref{clip}). When the last point is above the benchmark, one of
+three simple functions shows it (Lemma~\ref{valid}). If a step is longer
+than the cutoff, an average along that segment acts like a shorter step.
+The difficult case is when the first step overshoots but the second does
+not: then the improving average mixes the last point with a point of the
+first segment, and for the gradient norm this needs a perturbation of a
+degenerate dual certificate (\S\ref{sec:mix}--\ref{sec:pd}).
+
+\section{Reductions valid for any number of steps}\label{sec:anyN}
+Three elementary facts hold for every $N$. Write $W^{(h)}$ for the score
+function of a schedule $h=(h_0,\dots,h_{N-1})$.
+
+\begin{proposition}\label{reduce}
+Let $h$ be any positive schedule of length $N$, with either metric.
+\begin{enumerate}
+\item[(i)] For $k<N$, the averages supported on $x_0,\dots,x_k$ have the
+same worst case as for the prefix schedule $(h_0,\dots,h_{k-1})$. Hence
+\[\inf_{\Delta_N}W^{(h)}\le\inf_{\Delta_k}W^{(h_0,\dots,h_{k-1})}.\]
+\item[(ii)] The averages of $x_{N-1}$ and $x_N$ other than $x_{N-1}$ are
+exactly the last iterates of the schedules $(h_0,\dots,h_{N-2},q)$ with
+$0<q\le h_{N-1}$.
+\item[(iii)] $W^{(h)}(e_N)\ge\prod_i(h_i-1)^2$. If $h_0>B$ and
+$\prod_i(h_i-1)^2>H(B)$, then averaging strictly improves on the last
+iterate, using the weights $(1-B/h_0,B/h_0,0,\dots,0)$.
+\end{enumerate}
+\end{proposition}
+\begin{proof}
+For (i), the points $x_0,\dots,x_k$ depend only on the first $k$ steps.
+For (ii), $(1-\theta)x_{N-1}+\theta x_N=x_{N-1}-\theta h_{N-1}\nabla
+f(x_{N-1})/L$. For (iii), the quadratic $\half\norm x^2$ started at a unit
+vector gives $x_N=\prod_i(1-h_i)x_0$ and score $\prod_i(h_i-1)^2$ for both
+metrics. By (i) and Proposition~\ref{one} below, the first-edge average with
+effective step $B$ has score $H(B)$.
+\end{proof}
+
+Part (iii) already shows that the improvement region is large for every
+$N$: it contains all schedules whose first step exceeds the cutoff and whose
+steps oscillate strongly in total. The next statement isolates the
+mechanism used for the objective gap in \S\ref{sec:mix}.
+
+\begin{proposition}[Slack mixing for the gap]\label{slack}
+Normalize $L=R=1$, $x_*=0$, $f_*=0$. Suppose $\zeta\in\Delta_N$, the point
+$p=\sum_j\zeta_jx_j$, and constants $t,\kappa>0$ satisfy
+\begin{equation}\label{slackineq}
+ 2f(x_N)+\kappa\norm p^2\le t\norm{x_0}^2
+\end{equation}
+for every admissible instance. Then
+$\sigma=(1-\eps)e_N+\eps\zeta$ with $\eps=\kappa/(1+\kappa)$ has gap score
+at most $t/(1+\kappa)$. In particular, if $t=W(e_N)$, averaging strictly
+improves on the last iterate.
+\end{proposition}
+\begin{proof}
+Smoothness at the minimizer gives $2f(p)\le\norm p^2$. By convexity
+$2f(z_\sigma)\le(1-\eps)(t\norm{x_0}^2-\kappa\norm p^2)+\eps\norm p^2$,
+and the choice of $\eps$ cancels the last two terms.
+\end{proof}
+
+A dual certificate of the performance-estimation problem takes the form
+\eqref{slackineq} whenever a positive square of a point of the convex hull
+can be split off from its residual; \S\ref{sec:mix} does this at two steps. The gradient norm is not
+convex along segments, so no such shortcut is available for it.
+Part~(ii) explains why long final steps are easy to improve, provided the
+last-iterate worst case decreases as the last step shrinks. The sufficient
+conditions above do not by themselves give the converse to the
+Luner--Grimmer theorem for $N\ge3$; that remains Conjecture~\ref{conj}.
+
+\section{Lower bounds: scalar witnesses and the whole simplex}\label{sec:witness}
+Replace $f$ by $(f(x_*+R\,\cdot)-f_*)/(LR^2)$. This gives $L=R=1$,
+$x_*=0$ and $f_*=0$ with the same normalized scores. Every scalar example
+embeds in any fixed dimension by using one coordinate. For $\tau>0$ let
+$\phi_\tau(0)=0$ and $\phi_\tau'(x)=\min(x,\tau)$ for all real $x$.
+The derivative is nondecreasing and 1-Lipschitz, so $\phi_\tau$ is
+admissible (a one-sided Huber function), with $2\phi_\tau(x)=x^2$ for
+$x\le\tau$ and $2\tau x-\tau^2$ for $x>\tau$.
+
+\begin{lemma}[after {\cite[Theorems 3.1 and 3.2]{lg}}]\label{clip}
+For any positive schedule and any $N\ge1$, $W(e_N)\ge H(s)$ and every
+$\sigma\ne e_N$ has $W(\sigma)>H(s)$.
+\end{lemma}
+\begin{proof}
+Take $d=1$, $x_*=0$ and $x_0=1$. Write $s_j=\sum_{i<j}h_i$ and
+$\bar s=\sum_j\sigma_j s_j$. If $\tau\le1/(1+s_{N-1})$, then by induction
+$x_j=1-s_j\tau\ge\tau$ for $j<N$, so every update gradient equals $\tau$
+and $z_\sigma=1-\bar s\tau$.
+For the gap take $\tau=1/(1+2s)$, which satisfies the trajectory condition
+because $2s\ge s_{N-1}$. The endpoint is $1-s\tau>\tau$ and its score is
+$2\tau(1-s\tau)-\tau^2=\tau=H(s)$. Any weight on an earlier point increases
+$z_\sigma$ and hence the score strictly.
+For the norm, $\tau=1/(1+s)$ lands exactly at $\tau$ at the endpoint,
+with squared gradient $H(s)$. For each other $\sigma$ choose
+\[
+ \frac1{1+s}<\tau<\frac1{1+\max\{\bar s,s_{N-1}\}} .
+\]
+Both $\bar s$ and $s_{N-1}$ are strictly smaller than $s$, so this is
+possible. Then $z_\sigma>\tau$ and the squared gradient is
+$\tau^2>H(s)$. The witness may depend on $\sigma$, as the supremum is
+taken after the weights are chosen.
+\end{proof}
+
+\begin{lemma}\label{valid}
+At two steps $W(e_2)\ge\max\{H,Q,M,m\}$. If $b\le B$ then
+$M\le H$ and $Q\le m$. If $b\ge B$ then $m\le Q$. Also $a\le1$
+implies $m\le H$.
+\end{lemma}
+\begin{proof}
+The bound $H$ is Lemma~\ref{clip}. The quadratic $\half x^2$ from $x_0=1$
+gives $Q$. For $M$ use $\phi_{1/C}$ from $x_0=1$. Then $x_1=1/C$ and
+$x_2=-w/C<1/C$ for every $b>0$, so $x_2$ is on the quadratic piece and
+both scores equal $M$. For $a>1$ use $\phi_\tau(-x)$ from
+$x_0=1$, with $\tau=c/(1+2b)$ for the gap or $c/D$ for the norm. Then
+$x_1=-c$ and $-x_2=c-b\tau\ge\tau$, and substitution gives $m$. For
+$a\le1$ the bound $m\le H\le W(e_2)$ below suffices.
+
+For the comparisons, direct subtraction gives
+\[
+\begin{array}{c|cc}
+ & H-M&H-m\\ \midrule
+ \text{gap}&\dfrac{s(a+b(3-2b))}{C^2(1+2s)}&
+ \dfrac{a[a(3-2a)+2b(2-a)]}{(1+2b)(1+2s)}\\[6pt]
+ \text{norm}&\dfrac{bs[2-b^2+a(2-b)]}{C^2T^2}&
+ \dfrac{as(2D-as)}{D^2T^2}
+\end{array}
+\]
+The first column is nonnegative for $b\le B$, the second for $a\le1$.
+Moreover $Q-m$ equals $c^2 b^2$ times $(2b-3)/(1+2b)$ or
+$(b^2-2)/D^2$, which gives the remaining comparisons.
+\end{proof}
+
+\section{A common dual calculation}\label{sec:interp}
+For any two sites $i,p$ at positions $X_i,X_p$ write
+$f_i=f(X_i)$, $g_i=\nabla f(X_i)$ and
+\begin{equation}\label{interp}
+ I_{ip}=f_i-f_p-\ip{g_p}{X_i-X_p}-\half\norm{g_i-g_p}^2\ge0.
+\end{equation}
+This is the smooth convex interpolation inequality \cite{thg}. Indeed,
+subtract the supporting affine function at $X_p$; the result is
+nonnegative with 1-Lipschitz gradient, and a gradient step from $X_i$
+decreases it by at least $\norm{g_i-g_p}^2/2$.
+
+Use sites $0,1,2,*$ at $x_0,x_1,z,0$. \emph{Site 2 always denotes
+the output being scored}, even when it differs from $x_2$. Set
+\[
+ x=x_0,\quad g=g_0,\quad j=g_1,\quad k=\nabla f(z),\qquad
+ u=x-g,\quad v=x-ag-j,\quad y=z-k.
+\]
+For a target $t$, write $\mathcal E=2f(z)$ or $\norm k^2$ according
+to the metric. Our certificate is
+\begin{equation}\label{raw}
+ S=t\norm x^2-\mathcal E-2\sum_{i,p}\lambda_{ip}I_{ip}\ge0,
+ \qquad \lambda_{ip}\ge0 .
+\end{equation}
+It proves $\mathcal E\le t\norm x^2$. Use four common multipliers
+$\lambda_{01}=\ell$, $\lambda_{02}=n$, $\lambda_{12}=r$ and
+$\lambda_{10}=\chi$, and complete the list as follows, with all unlisted
+multipliers zero:
+\begin{align*}
+ \text{gap:}\quad &(\lambda_{*0},\lambda_{*1},\lambda_{*2})
+       =(\ell+n-\chi,\ r+\chi-\ell,\ 1-n-r),\\
+ \text{norm:}\quad &(\lambda_{*0},\lambda_{*1},\lambda_{*2})=(\nu_0,\nu_1,\nu_2),\\[-2pt]
+ &\lambda_{20}=\ell+n-\chi-\nu_0,\quad\lambda_{21}=r+\chi-\ell-\nu_1,\quad
+ \lambda_{2*}=\nu_0+\nu_1+\nu_2 .
+\end{align*}
+These choices cancel all function values in \eqref{raw}. The remaining
+form is a sum of identical scalar quadratic forms over coordinates, so we
+henceforth use ordinary products.
+
+\partitle{At the endpoint.} For $z=x-ag-bj$, write $\iota=1$ for the gap
+and $0$ for the norm. With $g=x-u$ and $j=x-ag-v$ define
+\begin{equation}\label{P}
+\begin{aligned}
+ \Ps_t(x,u,v)={}&t x^2-z^2-2((\ell+n)u-\chi v)(g-j)\\
+ &-2(nu+rv)(j-z)-\iota(nu+rv)^2 .
+\end{aligned}
+\end{equation}
+Completing the square for the gap and translating by $y$ for the norm
+gives, for $(X,U',V')=(x-y,u-y,v-y)$,
+\begin{equation}\label{translated}
+\begin{aligned}
+ S_{\mathrm{gap}}&=\Ps_t(x,u,v)+(y-nu-rv)^2,\\
+ S_{\mathrm{norm}}&=\Ps_t(X,U',V')+t y^2+2y(tX-\nu_0g-\nu_1j-\nu_2k).
+\end{aligned}
+\end{equation}
+The translation preserves $g,j$ and replaces $z$ by $k=X-ag-bj$.
+Thus $\nu=(at,bt,t)$ cancels the cross term whenever this choice is
+feasible.
+
+\section{The exact one-step curve}\label{sec:one}
+For a prescribed step $h$, the output is $x-h\sigma_1g$, so the
+effective step $a=h\sigma_1$ ranges over $[0,h]$. We first determine the
+worst score for each such $a$.
+
+\begin{proposition}\label{one}
+For $a\ge0$ the worst score at $x-ag$ is
+$\max\{H(a),(a-1)^2\}$. The two terms agree at $a=0$ and $a=B$.
+\end{proposition}
+\begin{proof}
+For $0\le a\le B$, use sites $0,2,*$ in \eqref{raw} with
+$z=x-ag$, $\ell=r=\chi=0$ and $t=H(a)$.
+For the gap take $n=1/2$; the two multipliers from the minimizer are
+$1/2,1/2$ to sites $0,2$. Expansion gives
+\[
+ S_{\mathrm{gap}}=\frac{(3-2a)(1+2a)}4
+       \left(u-\frac{2ax}{1+2a}\right)^2+(y-u/2)^2.
+\]
+For the norm take $n=1/(1+a)$ and $\nu=(at,0,t)$.
+Here $\lambda_{20}=n-at=t$ and $\lambda_{2*}=(1+a)t$.
+The residual is
+\[
+ S_{\mathrm{norm}}=(2-a^2)\left(u-y-\frac{a(x-y)}{1+a}\right)^2+t y^2.
+\]
+Both choices are feasible and nonnegative up to their cutoffs.
+Lemma~\ref{clip} attains $H(a)$ for $a>0$, and the unit quadratic gives
+1 at zero.
+
+To continue past $B$, note that the square root of either instance score
+is 1-Lipschitz as a function of the output. For $\norm{\nabla f}$ this
+follows from the triangle inequality. For $\sqrt{2f}$, the descent step
+of \S\ref{sec:interp} yields $\norm{\nabla f}^2\le 2f$, so for $\eta>0$,
+\[
+ \left\|\nabla\sqrt{2f+\eta}\right\|
+    =\frac{\norm{\nabla f}}{\sqrt{2f+\eta}}\le1 ,
+\]
+and we pass to the limit $\eta\downarrow0$ in the Lipschitz inequality.
+Since $\norm g\le\norm x\le1$, moving from $x-Bg$ to $x-ag$ with $a>B$
+adds at most $a-B$ to the square root of the score. At the cutoff
+$\sqrt{H(B)}=B-1$. This gives $(a-1)^2$ as an upper bound, attained by
+the unit quadratic. The comparison of the two terms follows from the
+formula for $Q-m$ in Lemma~\ref{valid} with the factor $c^2$ removed.
+\end{proof}
+
+The curve decreases strictly up to $B$ and increases strictly thereafter.
+This proves the one-step part of Theorem~\ref{main}. In particular, the
+entire edge between $x_0$ and $x_1$ of a two-step output simplex has
+best score $H(B)$ whenever the first step is at least $B$.
+
+\partitle{The two readings at $h=7/4$.}
+The last score is $9/16$ for either metric. Shortening the step to
+$3/2$ for the gap gives $1/4$, above the benchmark $2/9$ at the
+prescribed step. For the norm the squared score falls to
+$(\sqrt2-1)^2$, above $16/121$. Strict improvements over the actual
+worst case therefore coexist with the impossibility of beating the
+benchmark, which is why the displayed form of
+\cite[Conjecture~3.3]{lg} fails while the prose question has a positive
+answer.
+
+\section{The benchmark certificate}\label{sec:slow}
+\begin{proposition}\label{slow}
+If $H\ge\max\{Q,M,m\}$ then $W(e_2)=H$, and $e_2$ is the
+unique minimizer over $\Delta_2$.
+\end{proposition}
+\noindent
+We prove the proposition in two stages: the multipliers are nonnegative
+(Stage 1) and the residual form is positive semidefinite (Stage 2).
+Take $t=H$ and, for the norm, $\nu=(aH,bH,H)$. Define the constants
+\begin{center}
+\begin{tabular}{@{}ccccccc@{}}
+\toprule
+ & $U$&$V$&$L_0$&$\beta$&$R_0$&$\iota$\\
+\midrule
+gap&$2s$&$a+2b$&$a/(2s)$&$s/(a+2b)$&$1/2$&1\\
+norm&$s$&$b$&$a/(sT)$&$s/(bT)$&$1/D$&0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Put $X_0=1+U$, $\rho=V/U$ and
+\[
+ \delta=\frac{H-Q}{a^2},\qquad \xi=-\frac{bc}{a},\qquad
+ Y=\beta-w,\qquad Z=\frac{CU}{aV}.
+\]
+Choose $n=\rho(\beta-r)$ and $\ell=L_0+\rho\chi-n$, using
+\begin{equation}\label{rule}
+\begin{array}{c|cc}
+ \text{condition}& r&\chi\\ \hline
+ Y\ge0 & \max\{w,R_0\}&0\\
+ Y<0,\ a^2\le2&\beta&H\\
+ Y<0,\ a^2>2&\beta&\xi Y+\delta .
+\end{array}
+\end{equation}
+
+\subsection*{Stage 1. Nonnegative multipliers}
+We have $0<\rho<1$, $\delta\ge0$ and
+$\beta-R_0=a/(2V)$ for the gap or $a/(bDT)$ for the norm.
+Hence $R_0\le r\le\beta$. Also $0\le n\le\rho(\beta-R_0)\le L_0$,
+since $L_0-\rho(\beta-R_0)$ equals $L_0/2$ or $L_0 b/D$.
+The last row of \eqref{rule} has $a>\sqrt2>1$, so $c>0$, $\xi<0$ and
+$\xi Y>0$. Substitution gives
+\[
+ H-\xi Y-\delta=\frac{cC}{a} Z(H-M)\ge0
+ \qquad\text{in that row}.
+\]
+Consequently $0\le\chi\le H<1$ throughout and $\ell\ge0$.
+
+For the gap, $L_0=1-\rho<1/2$ and $\chi\le H<1$ give
+$\ell+n-\chi=L_0(1-\chi)\ge0$ and
+$r+\chi-\ell=r-L_0+(1-\rho)\chi+n>0$.
+Also $n+r=\rho\beta+(1-\rho)r\le\beta<1$.
+For the norm the two reverse multipliers satisfy
+\begin{align*}
+ \ell+n-\chi-aH&=(1-\rho)(H-\chi)\ge0,\\
+ r+\chi-\ell-bH&\ge R_0-L_0-bH\\
+ &=\frac{a^3+2a^2b+a^2+ab^2+ab+b^2+b}{sDT^2}>0.
+\end{align*}
+The multipliers involving the minimizer are positive for the norm, and
+this metric imposes no upper bound of 1 on $\beta$.
+
+\subsection*{Stage 2. Positivity at all benchmark ties}
+The clipped trajectory of Lemma~\ref{clip} suggests a null direction.
+In the variables of \eqref{P}, change basis to the three columns
+\[
+ (X_0,U,V)\tr,\qquad \frac{U}{aX_0}(0,1,\rho)\tr,\qquad (0,0,1)\tr .
+\]
+Their determinant is $U/a>0$. Substituting $n,\ell$ into
+\eqref{P} and evaluating the three diagonal and three mixed
+coefficients gives a zero first row and column; the first column is the
+clipped trajectory itself. The other block is
+\begin{equation}\label{block}
+ \begin{pmatrix}
+ \delta & \xi(r-w)-\chi\\
+ \xi(r-w)-\chi & F(r)+2\chi
+ \end{pmatrix},
+ \qquad F(r)=2Dr-b^2-\iota r^2 .
+\end{equation}
+For $\delta>0$ a nonnegative determinant suffices, by completing a
+square. For $\delta=0$ a nonnegative determinant forces the off-diagonal
+entry to vanish, and the lower diagonal entry must still be checked.
+
+\partitle{When $Y\ge0$.}
+If $w\ge R_0$ then $b\ge B$ and $r=w$. The off-diagonal vanishes,
+and $F(w)=2b-3$ or $b^2-2$ is nonnegative. If $w\le R_0$ then
+$b\le B$ and $r=R_0$. Here
+\[
+ F(R_0)=
+ \begin{cases}
+  (3-2b)(1+2b)/4 & \text{(gap)},\\
+  2-b^2 & \text{(norm)},
+ \end{cases}
+ \qquad
+ \delta F(R_0)-\xi^2(R_0-w)^2=F(R_0)\frac{H-m}{a^2}.
+\]
+Both quantities are nonnegative. The formulas agree at $w=R_0$.
+
+\partitle{When $Y<0$.}
+Now $r=\beta$. Inserting the constants above yields
+\begin{align}
+ \delta(F(\beta)+2H)-(\xi Y-H)^2
+     &=Z^2(2-a^2)H(H-M),\label{det}\\
+ F(\beta)+2\xi Y+\delta&=Z^2(H-M).\label{zz}
+\end{align}
+If $a^2\le2$ take $\chi=H$. Equation~\eqref{det} gives a nonnegative
+determinant. At $\delta=0$ this forces $H=\xi Y$, and
+\eqref{zz} gives $F(\beta)+2H=Z^2(H-M)\ge0$.
+If $a^2>2$ take $\chi=\xi Y+\delta$. The off-diagonal entry is $-\delta$
+and the lower diagonal entry is $\delta+Z^2(H-M)$. The block form is then
+$\delta(\alpha-\gamma)^2+Z^2(H-M)\gamma^2$ on $(\alpha,\gamma)$.
+
+This proves positivity of \eqref{P} and hence of \eqref{translated}.
+The certificate concerns only the last vertex: it gives $W(e_2)\le H$,
+whereas Lemma~\ref{clip} gives equality there and strict excess at every
+other average, including interior ones. This proves
+Proposition~\ref{slow}.\hfill$\square$
+
+\section{A large first step followed by a short step}\label{sec:mix}
+This is the one case where neither the benchmark certificate nor a
+shortened step suffices: the first step overshoots ($a>1$), the second is
+below the cutoff, and the reflected Huber witness $m$ is the binding lower
+bound.
+
+\begin{proposition}\label{mix}
+Suppose $1<a\le2$, $0<b\le B$ and $m>H$. Then $W(e_2)=m$.
+A strictly improving output can be chosen in the form
+\begin{equation}\label{mixing}
+ z_\eps=(1-\eps)x_2+\eps u,\qquad
+ \sigma=\left(\frac{\eps c}{a},\frac{\eps}{a},1-\eps\right),
+ \qquad 0<\eps<1.
+\end{equation}
+\end{proposition}
+\noindent
+Indeed $u=x-g=(c/a)x_0+x_1/a$, and all three weights in
+\eqref{mixing} are positive. For the endpoint set $t=m$, $\chi=0$
+and $\ell=N_0-n$. The lower bound comes from Lemma~\ref{valid}.
+We prove the upper bound and the improvement separately for each metric.
+
+\subsection*{Gap: using the slack at the endpoint}
+Let $V=a+2b$, $N_0=ca/V$, $n=N_0/2$ and $r=1/2$.
+Since $0<c\le1$ and $a<V$, we have $0<N_0\le1$.
+The three multipliers from $*$ are $N_0,(1-N_0)/2,(1-N_0)/2$.
+In \eqref{P}, collecting the terms in $v$ into a square gives
+\begin{align*}
+ \Ps_m&=L_Au^2+\frac{(3-2b)(1+2b)}4
+  \left(v-\frac{a(V-1)}{V}u+\frac{2bc}{1+2b}x\right)^2,\\
+ L_A&=\frac{a(2a^2+2ab-3a-4b)}{V^2}
+     =\frac{(1+2b)(1+2s)}{V^2}(m-H)>0.
+\end{align*}
+The second square has a nonnegative coefficient, including at $b=3/2$.
+Using \eqref{translated} and summing over coordinates proves
+\[
+ 2f(x_2)+L_A\norm u^2\le m\norm x^2 .
+\]
+This is \eqref{slackineq} with $p=u$, $t=m$ and $\kappa=L_A$, so
+Proposition~\ref{slack} with $\eps=L_A/(1+L_A)$ gives the uniform bound
+$m/(1+L_A)<m$.
+
+\subsection*{Norm: a different choice of reverse multipliers}
+The gradient norm need not be convex in position, so we will move site 2
+in \eqref{raw}. First, at the endpoint, take
+\[
+ N_0=\frac{ca}{sD},\qquad n=N_0/D,\qquad r=1/D,\qquad
+ \lambda_0=\frac{am-N_0}{c}=\frac{a(cs-D)}{sD^2},
+\]
+and put $\lambda=\max\{0,\lambda_0\}$. This scalar determines
+$\nu=(am-c\lambda,b(m-\lambda),m-\lambda)$.
+
+\section{The norm residual and its kernel}\label{sec:kernel}
+Since $m-\lambda_0=[a(2-a)+b]/(sD^2)>0$ and $m>0$, we have
+$\lambda<m$. In particular $\nu_0=m+c(m-\lambda)>0$ and
+$\nu_1,\nu_2>0$. Also $\nu_0\le N_0$ because $\lambda\ge\lambda_0$.
+Thus $\lambda_{20}\ge0$ and, using $\ell=N_0 b/D$,
+\begin{equation}\label{room}
+ \lambda_{21}=r-\ell-\nu_1\ge r-\ell-b(m-\lambda_0)=1/D^2 .
+\end{equation}
+All other multipliers are plainly nonnegative.
+
+Use $X=x-y$, $U'=u-y$, $V'=v-y$ as before. Define
+\[
+ \omega=V'-\frac{ab}{D}U'+\frac{bc}{D}X,\qquad
+ L_G=\frac{T^2}{s^2}(m-H)>0,\qquad E=2-b^2 .
+\]
+Expansion gives $\Ps_m(X,U',V')=L_G(U')^2+E\omega^2$ and
+$mX-\nu_0g-\nu_1j-\nu_2k=\lambda U'$. Hence
+\begin{equation}\label{kernel}
+ S_{\mathrm{norm}}=L_G(U')^2+2\lambda U'y+m y^2+E\omega^2.
+\end{equation}
+The first two variables have a positive definite block with determinant
+$\Delta=L_Gm-\lambda^2$. For $\lambda=0$ this follows from $L_G,m>0$.
+For $\lambda_0>0$ one has $cs>D$ and
+\[
+ L_G-\lambda_0^2/m=\frac{a(cs-D+c^2)}{c^2s^2D}>0 .
+\]
+Since $E\ge0$, this proves the endpoint bound. In the original
+coordinates the kernel is given by $u=y=0$ with
+\begin{equation}\label{null}
+ v=-bcx/D\quad(b<\sqrt2),\qquad v\ \text{arbitrary}\quad(b=\sqrt2).
+\end{equation}
+The kernel is one-dimensional below the cutoff and two-dimensional at it,
+so a whole plane must be tested at $b=\sqrt2$.
+
+\subsection*{Moving site 2}
+Use $z_\eps$ from \eqref{mixing} at site 2, keeping $\ell,n,\chi,\nu$
+fixed. Recompute all multipliers from \S\ref{sec:interp} with
+\begin{equation}\label{tilt}
+ r_\eps=\frac1D-\frac{\eps}{bD^2},\qquad t_\eps=m(1-\eps/10).
+\end{equation}
+Only $\lambda_{12}$ and $\lambda_{21}$ decrease. Both stay positive
+for $0<\eps<\min\{1,b\}$ by \eqref{room}. In the residual
+\eqref{raw}, keep $x,u,v,y$ fixed, so $g,j$ are fixed and
+$k=z_\eps-y$ varies. The form is polynomial in $\eps$. On the
+plane $u=y=0$ we have $z_0=cw x+bv$ and $j=-cx-v$, and the
+restriction simplifies to
+\begin{equation}\label{restricted}
+ t_\eps x^2-(1-\eps)^2z_0^2
+ -2r_\eps v\bigl(j-(1-\eps)z_0\bigr).
+\end{equation}
+
+\section{Strict improvement of the norm}\label{sec:pd}
+\begin{lemma}[Perturbation at a singular certificate]\label{pert}
+Let $\mathcal A(e)$ be a real symmetric polynomial matrix with
+$\mathcal A(0)\succeq0$. If $\mathcal A'(0)$ is positive definite on
+$\ker\mathcal A(0)$, then $\mathcal A(e)\succ0$ for every sufficiently
+small $e>0$.
+\end{lemma}
+\begin{proof}
+Use orthonormal coordinates on the orthogonal complement of the kernel
+followed by those on the kernel. The blocks are
+\[
+ \mathcal A(e)=
+ \begin{pmatrix}
+ \mathcal C(e)&e\mathcal F(e)\\e\mathcal F(e)\tr&e\mathcal D_0+e^2\mathcal G(e)
+ \end{pmatrix},
+ \qquad \mathcal C(0)\succ0,\quad \mathcal D_0\succ0 .
+\]
+For small $|e|$, $\mathcal C(e)\succeq\alpha I$ for some $\alpha>0$.
+Choose $\beta>0$ with $\mathcal D_0\succeq\beta I$ and a common bound $K$
+for the operator norms of $\mathcal G(e),\mathcal F(e)$ there. The Schur
+complement is bounded below by $e[\beta-e(K+K^2/\alpha)]I$ for $e>0$,
+which is positive for small $e$. If the kernel is trivial use continuity,
+and if the complement is trivial omit the $\mathcal F$ term.
+\end{proof}
+
+Differentiating \eqref{restricted} at zero gives
+\[
+ -m x^2/10+2z_0^2+\frac{2v(j-z_0)}{bD^2}-\frac{2vz_0}{D} .
+\]
+When $b<\sqrt2$, substitution of \eqref{null} gives $\eta x^2$ with
+$\eta=m(2/D-1/10)>0$. At $b=\sqrt2$ use $w=1/D$; the derivative on the
+entire plane is
+\[
+ 2\bigl((z_0-wv)^2+(w/b-w^2)v^2\bigr)-m x^2/10.
+\]
+Its pivot on $v$ is $\pi_0=3\sqrt2-2>0$, and completing the square leaves
+the coefficient $\theta=m[2(5-3\sqrt2)/7-1/10]>0$ on $x^2$.
+Thus Lemma~\ref{pert} applies in both cases.
+
+\partitle{Choosing the weights.}
+Starting at $\eps=1/2$, halve until the two varying multipliers are
+nonnegative and the four leading principal minors of the residual in
+$(x,g,j,k)$ are positive. Sylvester's criterion applies since the matrix
+is symmetric. The change to $(x,u,v,y)$ is invertible for every $\eps$ by
+the definitions in \S\ref{sec:interp}. The lemma and the multiplier bounds
+guarantee termination for each fixed pair, with no dependence on the
+instance.
+
+More explicitly, in coordinates $(U',y,\omega,x)$ the first nonzero
+terms of the four leading minors are
+\[
+\begin{array}{c|cccc}
+ b<\sqrt2 & L_G&\Delta&\Delta E&\eps\Delta E\eta\\
+ b=\sqrt2 & L_G&\Delta&\eps\Delta\pi_0&
+                      \eps^2\Delta\pi_0\theta .
+\end{array}
+\]
+Indeed each kernel row in a leading submatrix has a factor $\eps$.
+After dividing these out, the constant matrix is block lower triangular
+by \eqref{kernel}, with the restricted derivative on the lower block.
+All displayed coefficients are positive. Thus \eqref{raw} gives
+$W(\sigma)\le t_\eps<m$, completing Proposition~\ref{mix}.\hfill$\square$
+
+\partitle{A finite alternative to halving.}
+For a direct rule use the four minor polynomials above and the two
+decreasing multipliers. Each has a positive first nonzero coefficient; in
+particular the two multipliers at $\eps=0$ are $1/D$ and at least $1/D^2$,
+so none of the six polynomials vanishes identically. For each write
+$p(\eps)=\eps^i(p_i+\sum_{j>i}p_j\eps^{j-i})$ and
+$Q_p=\sum_{j>i}|p_j|$. Choose the smallest of the six numbers
+$p_i/[2(p_i+Q_p)]$. It lies in $(0,1/2]$, and each parenthesis is then
+at least $p_i-\eps Q_p\ge p_i/2$, which gives all required strict signs.
+
+\section{Covering every positive pair}\label{sec:cover}
+\begin{proof}[Proof of Theorem~\ref{main} for two steps]
+Lemma~\ref{valid} and Proposition~\ref{slow} give the exact threshold
+\[
+ W(e_2)>H\quad\Longleftrightarrow\quad\max\{Q,M,m\}>H.
+\]
+At or below the threshold, Proposition~\ref{slow} gives uniqueness.
+Assume henceforth that the right side holds. Three cases cover the
+quadrant (Figure~\ref{fig:regions}).
+
+\partitle{First step above two.}
+If $a>2$, take $(1-B/a,B/a,0)$, scoring $H(B)$ by
+Proposition~\ref{one}. Here $c^2>1$. For $b\le B$ the last score
+is at least $m\ge c^2 H(B)>H(B)$. For $b>B$ it is at least
+$Q>c^2(B-1)^2>H(B)$.
+
+\partitle{First step at most two, second at most $B$.}
+By Lemma~\ref{valid}, $M\le H$ and $Q\le m$. Thus $m>H$ and
+$a>1$, and Proposition~\ref{mix} supplies the improvement.
+
+\partitle{First step at most two, second above $B$.}
+Here $m\le Q$. Put
+\[
+ P=\max\{c^2,C^{-2}\},\qquad J=P(b-1)^2=\max\{Q,M\}.
+\]
+If $J\le H$, Proposition~\ref{slow} would apply. Thus $J>H$ and
+$W(e_2)\ge J$. For $B\le q<b$ the weights $(0,1-q/b,q/b)$ give
+$x_1-qj$, exactly the endpoint of the schedule $(a,q)$
+(Proposition~\ref{reduce}(ii)).
+
+If $J>H(a+B)$, take $q=B$. There the new $M$ is at most
+$H(a+B)$, and the new $m$ and $Q$ coincide at $c^2H(B)<J$,
+since $P>0$ and $b>B>1$. Proposition~\ref{slow} applies if
+$c^2H(B)\le H(a+B)$. Otherwise $a>1$ by Lemma~\ref{valid}, and
+Proposition~\ref{mix} gives the endpoint score $c^2H(B)$. Either
+way the new score is strictly below $J$.
+
+Finally suppose $H(a+b)<J\le H(a+B)$. Solve $H(a+p)=J$, so
+$p=(1/J-1)/2-a$ for the gap and $p=1/\sqrt J-1-a$ for the norm.
+Strict monotonicity of $H$ gives $B\le p<b$. Set
+\[
+ \mu=J-P(p-1)^2=P(b-p)(b+p-2)>0,\qquad
+ q=p+\min\left\{\frac{b-p}{2},\frac{\mu}{4+4P(b-1)}\right\}.
+\]
+Then $p<q<b$. The increase of $P(t-1)^2$ from $p$ to $q$ is
+at most $2P(b-1)(q-p)$, and the drop of $H(a+t)$ is at most $2(q-p)$
+since $|H'|\le2$. Their sum is at most $\mu/2$, so
+$P(q-1)^2<H(a+q)<J$. The new $Q,M$ are bounded by the left side,
+and the new $m$ is at most the new $Q$ since $q\ge B$. Proposition~\ref{slow}
+at $(a,q)$ gives a score $H(a+q)<J$. This completes the proof.
+\end{proof}
+
+\section{When improvement requires all three points}\label{sec:three-points}
+\begin{proposition}\label{edges}
+For either metric, take $(a,b)=(9/5,B)$ with the corresponding cutoff.
+Every strictly improving average lies in the interior of $\Delta_2$.
+\end{proposition}
+\begin{proof}
+At these steps $a>B$ and $H<m=Q=c^2H(B)$. Indeed the gap
+comparison is $5/38<4/25$, and for the norm it reduces to
+$4(14/5+\sqrt2)>5(1+\sqrt2)$ after taking square roots.
+Proposition~\ref{mix} makes $m$ the exact last score and supplies
+a strict improvement. Consider the three edges of the weight simplex.
+
+\partitle{Between $x_2$ and $x_0$.}
+On the quadratic $\half x^2$ from $x_0=1$, the last point $c(B-1)$ is in
+$(0,1)$, with score $Q=m$. Any move toward 1 increases its square.
+
+\partitle{Between $x_2$ and $x_1$.}
+For the reflected witness of Lemma~\ref{valid}, $x_1=-c$ and
+$x_2=-c+b\tau$. In the reflected coordinate every point of the
+segment is at least $c-b\tau\ge\tau$, on the linear piece. Moving toward
+$x_1$ increases the gap and keeps the gradient norm at its saturated value
+$\tau$, so the norm score stays equal to $m$.
+
+\partitle{Between $x_0$ and $x_1$.}
+Only the effective first step matters. Proposition~\ref{one} gives
+$H(B)$ as the minimum on this whole edge. Since $c^2=16/25<1$,
+this is strictly greater than $m$.
+
+Each edge therefore has score at least $m$ at every point, and the
+boundary of $\Delta_2$ is their union.
+\end{proof}
+
+The certified interior weights are listed in Table~\ref{tab:interior}.
+For the gap $L_A=3/80$ in \S\ref{sec:mix}, giving $\eps=3/83$; for the
+norm the halving test of \S\ref{sec:pd} succeeds at $\eps=1/8$. For the
+example of Table~\ref{tab:example}, $L_A=3/49$ for the gap and $\eps=1/4$
+for the norm. An interior witness alone would not establish the necessity
+of three points; that conclusion uses all three edge bounds above.
+\begin{table}[ht]
+\centering
+\caption{Certified interior averages at $(a,b)=(9/5,B)$. The bounds hold
+for every admissible instance in every dimension.}\label{tab:interior}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Metric & $b$ & $W(e_2)$ & $\sigma$ & certified bound\\
+\midrule
+Gap & $3/2$ & $4/25$ & $(4,5,240)/249$ & $64/415$\\
+Norm & $\sqrt2$ & $16(\sqrt2-1)^2/25$ & $(4,5,63)/72$ & $79m/80$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\partitle{How large is the gain, and does re-tuning do better?}
+The certified bounds come from convenient choices of $\eps$ and are not
+optimal. A numerical performance-estimation search (\S\ref{sec:replay};
+file \texttt{retune.json}, a grid and Nelder--Mead local search without a
+global certificate, solver statuses not recorded) found the following
+lowest scores. At $(9/5,6/5)$ the best average found scores about $0.1500$
+for the gap and $0.0817$ for the norm, against last-iterate scores
+$16/85\approx0.1882$ and $16/121\approx0.1322$; the weights found there put
+less than $2\times10^{-9}$ on $x_1$, consistent with an optimum on the
+edge between $x_0$ and $x_2$. At $(9/5,B)$ the best averages found score
+about $0.1393$ (gap) and $0.0815$ (norm), against $0.16$ and $0.1098$, with
+all three weights positive, as Proposition~\ref{edges} requires.
+A different question is whether choosing shorter steps in advance would
+have done better. Over schedules $(q_0,q_1)$ with $q_0\le a$, $q_1\le b$,
+the best last iterate found scores about $0.1468$ and $0.0699$ at
+$(9/5,6/5)$ and about $0.1340$ and $0.0620$ at $(9/5,B)$, so in these four
+cases re-tuning the steps beforehand beats the best average found. Averaging is the
+remedy when the steps have already been run; it is not a substitute for
+choosing good steps.
+
+\section{Four steps: an obstruction on the line}\label{sec:four}
+For the gradient norm and four or more steps, the equivalence of
+Theorem~\ref{main} can fail in dimension one.
+
+\begin{theorem}\label{obstruction}
+Use the gradient norm. Let $m\ge1$, $N=m+3$ and
+\[
+ h=(2,\tfrac52,1,b_1,\dots,b_m),\qquad b_j>0,\quad
+ \textstyle\sum_j b_j=\tfrac7{10},\quad b_1\ge\tfrac23 ;
+\]
+the simplest case is $h=(2,5/2,1,7/10)$. Then $s=31/5$ and the benchmark
+for $G$ is $LR/(1+s)=5LR/36$.
+\begin{enumerate}
+\item[(i)] In dimension one, $G_1(e_N)=5LR/26>5LR/36$, and
+$G_1(\sigma)>G_1(e_N)$ for every $\sigma\in\Delta_N$ other than $e_N$.
+For $N=4$, moreover, $G_1(\sigma)\ge LR\bigl(5/26+7(1-\sigma_4)/13572\bigr)$.
+\item[(ii)] In every dimension $d\ge2$, $G_d(e_N)\ge LR\sqrt{5/23}$, with
+equality when $N=4$, while the fixed average $z=(7x_1+8x_2)/15$ satisfies
+$G_d\le 3LR/7<LR\sqrt{5/23}$.
+\end{enumerate}
+\end{theorem}
+
+Part (i) says that on the line the last point is strictly above the
+benchmark and still the unique best average: the fixed-dimension form of
+the converse is false for $d=1$ and every $N\ge4$. Part (ii) shows that
+the obstruction is invisible to performance estimation over unrestricted
+Gram matrices, which computes $G_\infty$: there the last point is worse
+and averaging helps, as Conjecture~\ref{conj} predicts.
+Minimality of four steps is not claimed.
+
+\partitle{Setup.} Normalize as in \S\ref{sec:witness}, so $L=R=1$,
+$x_*=0$, $f_*=0$ and $|x_0|\le1$. On the line write $g=f'$. Then $g$ is
+nondecreasing and 1-Lipschitz with $g(0)=0$, so $y(x)=x-g(x)$ is also
+nondecreasing, $0\le g(x)\le x$ for $x\ge0$, and conversely every such
+$g$ is the derivative of an admissible function. Put $v=5/26$.
+
+\begin{proof}[Proof of the upper bound in (i)]
+Reflect the instance if necessary so that $x_2\ge0$. All later steps are
+at most one, so from $x_2$ on the points decrease weakly and stay
+nonnegative, and every gradient met there is at least $u=g(x_N)\ge0$. Since
+$x_N\ge u$, summing the updates gives
+\begin{equation}\label{tailsum}
+ x_3=y(x_2)\ge\tfrac{17}{10}u,\qquad x_2\ge\tfrac{27}{10}u .
+\end{equation}
+The first step satisfies $|x_1|\le|x_0|\le1$, because $g(x_0)$ lies
+between $0$ and $x_0$.
+
+\emph{If $x_1\ge0$}, then $x_2\le x_1$ and $g(x_1)\ge u$, so
+$1\ge x_1=x_2+\tfrac52 g(x_1)\ge(\tfrac{27}{10}+\tfrac52)u=\tfrac{26}5u$.
+
+\emph{If $x_1=-q<0$}, then $-g(x_1)\le q$, so $x_2\le\tfrac32q$ and
+$q\ge\tfrac23x_2\ge\tfrac95u$. Three cases remain.
+If $x_0\le0$, then $x_0\le x_1$ and
+$-g(x_0)\ge-g(x_1)=\tfrac25(x_2+q)\ge\tfrac95u$, so
+$1\ge-x_0=q-2g(x_0)\ge\tfrac{27}5u$.
+If $x_0>0$ and $x_2\le x_0$, then $g(x_0)=(x_0+q)/2$ and monotonicity of
+$y$ gives $(x_0-q)/2=y(x_0)\ge y(x_2)=x_3$, so
+$1\ge x_0\ge q+2x_3\ge\tfrac{26}5u$.
+If $x_0>0$ and $x_2>x_0$, then $q\le x_0$, and monotonicity of $g$ gives
+$x_3\le\tfrac32q-(x_0+q)/2=q-x_0/2\le x_0/2$, hence
+$y(x_3)\le y(x_0)=(x_0-q)/2$. As $b_1\ge2/3$ and $y(x_3)\le x_3$,
+\[
+ u\le x_N\le x_4=(1-b_1)x_3+b_1y(x_3)\le\tfrac13x_3+\tfrac23y(x_3)
+ \le\tfrac13\bigl(q-\tfrac{x_0}2\bigr)+\tfrac13(x_0-q)=\tfrac{x_0}6 .
+\]
+In every case $u\le v$, ties and zero gradients included. Hence
+$G_1(e_N)\le v$.
+\end{proof}
+
+\begin{proof}[Proof of the rest of (i)]
+Put $c=27/52$ and, for $0<t<c$,
+\[
+ g_{A,t}(x)=\min(x,t),\qquad g_{B,t}(x)=\min(x,t)+(x-c)_+ .
+\]
+Both are nondecreasing, vanish at zero and have slopes $0$ or $1$, so
+their integrals from $0$ are admissible. At $t=v$, run $A$ starts at
+$x_0=-1$ and run $B$ at $x_0=1$:
+\begin{center}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Run & $x_0$ & $x_1$ & $x_2$ & $x_3$ & $x_N$\\
+\midrule
+$A$ & $-1$ & $1$ & $27/52$ & $17/52$ & $5/26$\\
+$B$ & $1$ & $-9/26$ & $27/52$ & $17/52$ & $5/26$\\
+$(35A+52B)/87$ & $17/87$ & $17/87$ & $27/52$ & $17/52$ & $5/26$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The first two gradients are $(-1,v)$ in run $A$ and $(35/52,-9/26)$ in run
+$B$. From $x_2=c$ on, both runs descend the plateau $[v,c]$ of total
+length $c-v=\tfrac{17}{10}v$ with gradient $v$, through $x_3=17/52$ and
+the tail steps, ending at $x_N=v$ with $g(x_N)=v$. Both attain the upper
+bound, so $G_1(e_N)=v$, and $v>5/36$.
+
+The last row is a weighted mean of positions, used only to compare the
+two runs. Its first two entries exceed $v$ by $7/2262$, and every later
+entry before $x_N$ exceeds $v$ because the remaining steps are positive.
+Hence for $\sigma\ne e_N$ the outputs $z^A_\sigma,z^B_\sigma$ of the two
+runs satisfy $(35z^A_\sigma+52z^B_\sigma)/87>v$, so at least one run has
+$z_\sigma>v$. Fix that run. Its iterates and output are continuous in $t$,
+so some $t\in(v,c)$ still has $z_\sigma(t)>t$, and both derivatives are at
+least $t$ there. The witness may depend on $\sigma$, since the supremum is
+taken after the weights are fixed. Thus $G_1(\sigma)\ge t>v$.
+
+For the explicit margin at $N=4$, let
+$\mu=(35z^A_\sigma+52z^B_\sigma)/87-v$ at $t=v$, so $0<\mu\le c-v$
+and the chosen run has $z_\sigma\ge v+\mu$. Take $t=v+\mu/6$. In run $A$,
+$x_1=1$ is unchanged and $x_2$ moves by $-\tfrac52(t-v)$; in run $B$,
+$x_1$ moves by $-2(t-v)$ and stays negative, and $x_2$ moves by
+$3(t-v)$. Each later update has step at most one, is 1-Lipschitz in its
+input, and its derivative changes by at most $t-v$ at each point. So every
+stored point, and hence $z_\sigma$, moves by at most
+$(3+\tfrac{17}{10})(t-v)=\tfrac{47}{60}\mu$. Therefore
+$z_\sigma(t)\ge v+\mu-\tfrac{47}{60}\mu>v+\tfrac16\mu=t$, and
+$t\le v+(c-v)/6<c$. Since $\mu\ge
+(1-\sigma_4)\,7/2262$, this gives the stated bound.
+\end{proof}
+
+\begin{proof}[Proof of (ii)]
+\emph{Lower bound.} Let $\alpha=\sum_{i\ge2}h_i=17/10$, $k=(3/2)/(1+\alpha)=5/9$
+and $D=(1-k)(3/2-k)=34/81$. In $\R^2$ take orthogonal $p,r$ with
+$\norm p^2=1/(1+D)$ and $\norm r^2=D/(1+D)$, put $e=p+r$, so
+$\norm e=1$, and let $K=\mathrm{conv}\{0,e,-p,kp\}$. The function
+$f(x)=\tfrac12(\norm x^2-\operatorname{dist}(x,K)^2)$ is convex with
+gradient the metric projection $P_K$, which is firmly nonexpansive and
+hence 1-Lipschitz, and $f$ is minimized at $0\in K$. From $x_0=e$:
+$g_0=e$ and $x_1=-e$; $g_1=-p$ because the residual $-r$ has nonpositive
+inner product with $w+p$ for each vertex $w$; and $x_2=\tfrac32p-r$. For
+$x=\beta p-r$ with $k\le\beta\le3/2$ the projection is $kp$: the only
+vertex test that can be positive is at $e$, where
+$\ip{x-kp}{e-kp}=(\beta-k)(1-k)\norm p^2-\norm r^2\le0$ by the choice of
+$D$. The remaining steps therefore move $\beta$ from $3/2$ down to
+$3/2-\alpha k=k$, and the final gradient $kp$ has
+$\norm{kp}^2=k^2/(1+D)=5/23$. The same function in a plane of $\R^d$
+works for every $d\ge2$ and every admissible tail.
+
+\emph{Upper bound for $N=4$.} A nonnegative rational multiplier vector in
+\eqref{raw}, with sites $0,\dots,4,*$ and $t=5/23$, cancels all function
+values and leaves a positive semidefinite form; the multipliers are listed
+in \texttt{verify/obstruction.json} and checked exactly
+(\S\ref{sec:verify}). As in \S\ref{sec:interp} this proves
+$G_d(e_4)^2\le5/23$ in every dimension.
+
+\emph{The improving average.} Adding $I_{0*}$ and $I_{*0}$ gives
+$\ip{x_0}{g_0}\ge\norm{g_0}^2$, so $\norm{x_1}^2=\norm{x_0}^2-4\ip{x_0}{g_0}
++4\norm{g_0}^2\le1$. The point $z=(7x_1+8x_2)/15=x_1-\tfrac43g_1$ is
+one step of length $4/3\le\sqrt2$ from $x_1$, so Proposition~\ref{one},
+applied to the instance started at $x_1$, gives
+$\norm{\nabla f(z)}^2\le H(4/3)=9/49<5/23$.
+\end{proof}
+
+\partitle{The three-step prefix.} For $h=(2,5/2,1)$ the same methods give
+$G_1(e_3)^2=1/4$ and $G_d(e_3)^2=9/19$ for every $d\ge2$, both above the
+benchmark $4/169$, and the average $z$ above improves on both. Already
+at three steps, then, the worst case on the line differs from the
+dimension-free one, although here both lead to the same answer to the
+averaging question. The scalar value $1/4$ is attained by
+$g(x)=\min(x,1)$ from $x_0=1$, through the points $1,-1,3/2,1/2$; the
+matching upper bound and the value $9/19$ are replayed exactly
+(\S\ref{sec:verify}).
+
+\section{The dimension-free conjecture and three-step evidence}\label{sec:three}
+Lemma~\ref{clip} gives the ``only if'' direction for every $N$ and every
+dimension. Theorem~\ref{obstruction} shows that the converse cannot hold
+in each fixed dimension, so we conjecture it in the dimension-free sense,
+which is the sense in which performance estimation poses the question.
+\begin{conjecture}\label{conj}
+For every $N\ge1$, every positive schedule and either metric, with
+$W_\infty$ the score built from $A_\infty$ or $G_\infty$,
+\[
+ \inf_{\sigma\in\Delta_N}W_\infty(\sigma)<W_\infty(e_N)
+ \quad\Longleftrightarrow\quad W_\infty(e_N)>H(s).
+\]
+\end{conjecture}
+The status of the variants is as follows. For $N\le2$, Theorem~\ref{main}
+proves the statement for $W_d$ with every $d\ge1$ and for $W_\infty$.
+For the gradient norm in fixed dimension $d=1$ it is false for every
+$N\ge4$ (Theorem~\ref{obstruction}). Open are Conjecture~\ref{conj} itself
+for $N\ge3$ and both metrics; the objective-gap version in each fixed
+dimension, including $d=1$, for $N\ge3$; the gradient-norm version in each
+fixed dimension $d\ge2$ for $N\ge3$; and the case $d=1$, $N=3$ for the
+norm. The tie mechanism of \S\ref{sec:four} uses the saturation of the
+gradient norm on a plateau and has no evident analogue for the gap.
+
+For $N=3$ we tested Conjecture~\ref{conj} numerically with an independent
+performance-estimation code (\texttt{pepn.py}), which optimizes over an
+unrestricted Gram matrix and so computes $W_\infty$. Its sites are the
+minimizer, $x_0,x_1,x_2$ and the output with its own gradient. For each schedule it computes $W(e_3)$ and,
+when $W(e_3)$ exceeds $H$ by a relative margin above $10^{-5}$, searches
+the weight simplex (edge and random interior starts followed by a local
+search) for a better average. Three experiments were run.
+\begin{itemize}
+\item \emph{Random schedules.} For 120 schedules drawn uniformly from
+$[0.2,3.5]^3$ (seed 11), the last iterate was at the benchmark, to relative
+accuracy $10^{-5}$, in 17 cases for the gap and 12 for the norm, and above
+it in the remaining 103 and 108 cases. Every one of these 211 cases had an
+improving average, with relative gain at least $5.7\%$ (gap) and $1.5\%$
+(norm). No case had a relative excess between $10^{-6}$ and $10^{-3}$. In
+66 and 70 of them the best average found put weight at least $10^{-3}$ on
+all four points.
+\item \emph{Near the boundary by filtering.} Among 400 schedules from
+$[0.6,2.2]^3$ (seed 12), the ten schedule--metric pairs whose relative
+excess lay in $(10^{-5},0.05)$ all had improving averages.
+\item \emph{On the boundary.} Along 40 random rays per metric (seed 21) we
+scaled the schedule by bisection until the relative excess of the last
+iterate was $0.2\%$. All 80 schedules had an improving average, with
+relative gain at least $39\%$ of the excess. For each of the 80 schedules,
+the last-point and average problems (160 formulations) were solved again
+with default Clarabel tolerances and with SCS at tolerance $10^{-9}$; all 80
+gains were reproduced, the smallest being $7.8\times10^{-4}$.
+\end{itemize}
+No schedule above the benchmark without an improving average was found.
+Of the last-iterate solves, 91 of 120 (gap) and 69 of 120 (norm) in the
+random run and 28 of 80 on the boundary reported
+\texttt{optimal\_inaccurate}; 39 of the 320 re-solves did so.
+These are numerical searches with solver tolerances and many
+\texttt{optimal\_inaccurate} statuses; they support the conjecture but do
+not prove it.
+
+\section{Discussion and open problems}\label{sec:discussion}
+For one and two gradient steps, the benchmark of Luner and Grimmer is the
+exact dividing line: averaging the stored iterates helps precisely when the
+worst case of the last iterate is strictly above the benchmark, for both the objective
+gap and the gradient norm and for all positive steps. The proof also
+shows what kinds of averaging suffice. Long steps can be shortened along a
+segment (Proposition~\ref{reduce}); when the first step overshoots and the
+second does not, the proof obtains an improvement by mixing the last point
+with a point of the first segment, and at some pairs every improving
+average uses all three points. With four steps the picture changes in
+one dimension: for the gradient norm the last point can be strictly above
+the benchmark and still be the unique best average on the line, while in
+the plane the same schedule is improved by a fixed average
+(Theorem~\ref{obstruction}). The two scalar witnesses behind this tie
+overshoot the minimizer in different ways and coincide from the third
+point on; the plane offers a worse instance than either, and that
+instance can be averaged away.
+
+Several questions remain. The main one is Conjecture~\ref{conj} for
+$N\ge3$, in the dimension-free form forced by Theorem~\ref{obstruction}; the slack-mixing principle (Proposition~\ref{slack}) suggests a
+route for the gap, through a dual certificate for the last iterate with a
+strictly positive square at a point of the convex hull, but the gradient
+norm needs a substitute for convexity, as in \S\ref{sec:pd}. Any proof for
+the norm must use more than one dimension. Second, which fixed dimensions
+$d\ge2$ already behave like $d=\infty$, whether the objective gap admits a
+one-dimensional obstruction, and whether three steps suffice for one on
+the line are open. Third, the
+theorem decides whether averaging helps, not how much; the optimal average
+and its score remain to be described, even at $N=2$. Fourth, Luner and Grimmer \cite[\S3]{lg} show that several common schedules,
+including periodic long-step schemes, attain the benchmark, so by
+Lemma~\ref{clip} no average improves them; a description of the
+improvement region for large $N$, in the spirit of
+Figure~\ref{fig:regions}, is open. Finally, strongly convex classes and
+affine (extrapolated) outputs, which Luner and Grimmer \cite{lg} show can
+improve on the last iterate, are natural extensions.
+
+\section{What the verification establishes}\label{sec:verify}
+The paper gives a direct proof. The accompanying programs check its algebra
+and its real sign conditions by two different methods; they are redundant
+confirmation of the written argument, not a replacement for it.
+
+\partitle{Identities.}
+The script \texttt{verify.py} starts with the ordered inequalities
+\eqref{interp} and forms \eqref{raw}. It checks the rearrangements,
+the one-step squares, the benchmark congruence, the determinants,
+and the mixed decompositions as rational-function identities.
+For the perturbed norm it reconstructs the entire homogeneous form,
+checks the change to $(U',y,\omega,x)$, and computes its constant and
+restricted first-order blocks. It tests row divisibility and the four
+leading coefficients in each rank case of \S\ref{sec:pd}, using symbolic
+entries for the identified blocks and arbitrary lower-left slopes. At the
+cutoff it computes in $\mathbb Q(\sqrt2)$.
+
+\partitle{Regions.}
+The script \texttt{regions.py} states 98 real polynomial implications and
+looks for counterexamples. For 96 of them it asks the nonlinear real
+arithmetic solver Z3, and only an unsatisfiable counterexample query
+passes; the remaining two (the varying-multiplier identities
+\texttt{G.mix.vary.0} and \texttt{G.mix.vary.1}) reduce to identities that
+SymPy decides before the solver is called. For example, the last row of
+\eqref{rule} has hypotheses
+\[
+ a,b>0,\quad H\ge Q,M,m,\quad Y<0,\quad a^2>2 ,
+\]
+and the conclusions include $c>0$, $\xi Y>0$, $\chi\le H$, feasibility of
+each multiplier and the signs of $\delta$ and $Z^2(H-M)$ in the reduced
+block. The cutoff is encoded by $B>1$ and $2B=3$ or $B^2=2$. Other checks
+cover the zero pivot, both choices of $\lambda$, the signs of the minor
+coefficients and varying multipliers, the quadrant split, both
+shortenings, the edge inequalities, and the inverse, increment and secant
+bounds in \S\ref{sec:cover}. In full mode each implication is paired with
+a deliberately false alternative that must admit a counterexample. These
+checks rely on the encodings, on SymPy and on the solver's decision
+procedure.
+
+\partitle{Finite checks.}
+The calculator \texttt{certificate.py} accepts positive rational steps
+and the literal \texttt{sqrt2}. It compares numbers in $\mathbb Q(\sqrt2)$
+exactly. In the formula for $P$ it uses $\max(c,1/C)^2$, valid since
+$c+1/C=a^2/C>0$. The replay exercises 32 distinct schedule--metric pairs.
+For the four examples it checks all weights and both bounds exactly. For
+the mixed gap it uses the endpoint dual and Proposition~\ref{slack}; for
+the mixed norm it tests the perturbed Gram matrix in $(x,g,j,k)$ directly.
+The one-step reduction uses Proposition~\ref{one}.
+
+\partitle{Four steps.}
+The script \texttt{obstruction.py} uses only integers and standard-library
+fractions. For $h=(2,5/2,1,7/10)$ and its three-step prefix it checks the
+scalar upper bounds $5/26$ and $1/2$ by a different case decomposition
+from the written proof: after reflection to $x_0\ge0$ it sorts the sites
+$x_0,\dots,x_N,0$ in every order with the minimizer before $x_0$, uses that
+$g$ and $x-g$ are nondecreasing along each order, and for each order and
+sign finds nonnegative rational coefficients expressing $Bx_0\pm g_N$ in
+the adjacent differences (720 and 120 identities). A rational phase~I
+simplex method proposes the coefficients and a separate loop recomputes
+every identity. The script also evaluates both witness runs, the shared
+tail, the benchmark comparison, all simplex margins and the arithmetic of
+the explicit penalty; checks the rational multipliers in
+\texttt{obstruction.json} for the bounds $9/49$ (one step of $4/3$),
+$9/19$ and $5/23$, including cancellation of function values and positive
+semidefiniteness by exact Schur complements; and checks every projection
+inequality of the planar instances. The companion
+\texttt{obstruction\_controls.py} requires 17 corrupted inputs and false
+bounds to be rejected, including scalar bounds below the sharp values by
+$10^{-3}$ and $10^{-10}$. Longer tails, monotonicity, continuity and the
+perturbation estimate are covered by the written proof only.
+
+\partitle{Scope.}
+Smooth descent, the realization of the scalar functions, the vector
+interpretation of the forms, the perturbation lemma, the general-$N$
+statements of \S\ref{sec:anyN} and the assembly of the implications are
+mathematical arguments in the text. The programs are neither a
+proof-assistant formalization nor an independent certificate of the solver
+implementation.
+
+\needspace{8\baselineskip}
+\section{Replay, numerical evidence and provenance}\label{sec:replay}
+\subsection*{Replaying the exact tests}
+Use CPython 3.13 or later (tested with 3.13.5) with the pins in
+\texttt{verify/requirements.txt}, and the Z3 5.1.0 executable on the
+search path. The four-step checks need no third-party package. From the release root run
+\begin{verbatim}
+cd verify
+python3 -m pip install -r requirements.txt
+./verify.sh quick
+./verify.sh full
+python3 -B -O certificate.py G 9/5 sqrt2
+\end{verbatim}
+Both modes check file hashes, symbolic identities, the finite cases,
+polynomial regions and the four-step obstruction. Full mode also tests
+false conclusions and deliberately corrupted certificates. On the reference machine \texttt{./verify.sh full}
+took \FULLTIME\ seconds. See \texttt{verify/README.md} for the output
+convention and dependencies.
+
+\subsection*{Optional numerical evidence}
+A separate performance estimation problem maximizes the score over
+a positive semidefinite Gram matrix and function values subject to
+\eqref{interp} and the radius bound. Its sites are $*,x_0,x_1,x_2$
+and $z_\sigma$, including an independent output gradient even when
+$z_\sigma=x_2$. With seed 3, \texttt{crosscheck\_random.py} drew
+200 pairs uniformly on $[0.2,3)^2$ and tested both metrics at the
+last vertex. It compared the numerical condition $W/H-1>10^{-6}$
+with \eqref{test}, flagging as ambiguous a residual of absolute value
+below $10^{-6}$ when $|\max(Q,M,m)/H-1|<10^{-3}$.
+All 400 comparisons agreed, with none ambiguous; 340 had status
+\texttt{optimal} and 60 \texttt{optimal\_inaccurate}.
+An exploratory simplex search with a denominator-16 mesh and local
+refinement produced 8,484 scores across ten pairs per metric, of which 767
+had status \texttt{optimal\_inaccurate}; no global minimum over weights is
+inferred from it. The three-step searches of \S\ref{sec:three} and the
+re-tuning comparison of \S\ref{sec:three-points} are stored with their
+scripts. None of the numerical experiments enters any proof.
+
+\subsection*{Provenance}
+This work was produced with substantial assistance from AI systems, which
+proposed constructions, wrote the verification programs and drafted the
+text. The four-step obstruction of \S\ref{sec:four} was found by a
+follow-up AI-assisted investigation after a draft of this paper had stated
+Conjecture~\ref{conj} for each fixed dimension; that draft was not
+released. The work was checked internally by exact replays of the programs above,
+by independent symbolic recomputation of the load-bearing identities and by
+adversarial review from a separate AI model. It has not been peer reviewed
+and has not been formalized in a proof assistant.
+
+\section*{Summary in plain words}
+Gradient descent takes a fixed number of steps against the gradient and
+usually reports the last point it reached. It could instead report a
+weighted average of all the points it visited, with no additional gradient
+evaluations. For one or two steps we have
+worked out exactly when such an average comes with a better worst-case
+guarantee than the last point, whether success is measured by the
+remaining error in the objective or by the size of the slope. The answer is
+simple to state: averaging helps exactly when the last point's worst case is worse
+than a known benchmark, and for two steps a three-line formula says when
+that happens. The good averages are written down explicitly and depend only
+on the step sizes. Sometimes the best average must use all three points.
+In the examples we tested, choosing better steps in the first place did
+better still, so averaging
+is a repair for steps already taken. With four steps the rule can fail
+when the problem lives on a line: for one explicit schedule the last
+point is worse than the benchmark, yet every average is worse still,
+because two different worst cases pull any average in opposite
+directions. In two or more dimensions the same schedule has an even worse
+last point, and averaging helps again. Computer experiments suggest that,
+counted over all dimensions, the rule holds for three steps; proving it
+for any number of steps is the main open problem.
+
+\begingroup\small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\bibitem{ap} J.\,M. Altschuler and P.\,A. Parrilo.
+Acceleration by stepsize hedging: Silver stepsize schedule for smooth convex
+optimization. \emph{Math. Program.} 213 (2025) 1105--1118.
+\href{https://doi.org/10.1007/s10107-024-02164-2}{doi:10.1007/s10107-024-02164-2}.
+\bibitem{dt} Y. Drori and M. Teboulle. Performance of first-order methods
+for smooth convex minimization: a novel approach. \emph{Math. Program.}
+145 (2014) 451--482.
+\href{https://doi.org/10.1007/s10107-013-0653-0}{doi:10.1007/s10107-013-0653-0}.
+\bibitem{el} D. Eloi. Worst-case functions for the gradient method with
+fixed variable step sizes. Master's thesis, UCLouvain, 2022, Chapter~5.
+\href{https://thesis.dial.uclouvain.be/server/api/core/bitstreams/45ccd8ef-71e0-4895-82fb-d978e7525a61/content}{Thesis record}.
+\bibitem{epfg} Anonymous. The Taylor--Hendrickx--Glineur final-gradient
+conjecture for gradient descent on smooth convex functions. Evidence Press,
+version 0.1.0-candidate, 19 December 2026; unrefereed.
+\href{https://doi.org/10.5281/zenodo.25430945}{doi:10.5281/zenodo.25430945}.
+\bibitem{filtration} Progress record ``When does averaging improve gradient
+descent?'', repository \texttt{Luoxiaogan/filtration}, commit 0d9e583,
+16 December 2026.
+\href{https://github.com/Luoxiaogan/filtration/blob/0d9e583b6d112d60c887fd0e4de3c2071e16e34c/candidates/theory/problems/gradient-descent-averaging-converse/README.md}{GitHub}.
+\bibitem{fnn} E. Fithian, R. Niazadeh and P. Nuti. Solving open problems in
+operations research using AI, Appendix~C (Problem~24), Theorem~C.1 and
+Corollary~1. Working draft, 3 June 2026.
+\href{https://ericfithian.com/papers/Solving_Open_Problems_in_Operations_Research_using_AI.pdf\#page=33}{PDF}.
+\bibitem{grimmer} B. Grimmer. Provably faster gradient descent via long
+steps. arXiv:2307.06324, 2023.
+\href{https://arxiv.org/abs/2307.06324}{arXiv}.
+\bibitem{kim} J. Kim. A proof of the exact convergence rate of gradient
+descent. arXiv:2412.04427v2, 2025.
+\href{https://arxiv.org/abs/2412.04427}{arXiv}.
+\bibitem{lg} A. Luner and B. Grimmer. On averaging and extrapolation for
+gradient descent. \emph{Math. Oper. Res.} 51 (2026) 2158--2188.
+\href{https://doi.org/10.1287/moor.2024.0449}{doi:10.1287/moor.2024.0449};
+section and theorem numbers follow arXiv:2402.12493v4.
+\bibitem{rgp} T. Rotaru, F. Glineur and P. Patrinos. Exact worst-case
+convergence rates of gradient descent: a complete analysis for all constant
+stepsizes over nonconvex and convex functions. arXiv:2406.17506, 2024.
+\href{https://arxiv.org/abs/2406.17506}{arXiv}.
+\bibitem{thg} A.\,B. Taylor, J.\,M. Hendrickx and F. Glineur. Smooth
+strongly convex interpolation and exact worst-case performance of
+first-order methods. \emph{Math. Program.} 161 (2017) 307--345.
+\href{https://doi.org/10.1007/s10107-016-1009-3}{doi:10.1007/s10107-016-1009-3}.
+\end{thebibliography}
+\endgroup
+\end{document}
